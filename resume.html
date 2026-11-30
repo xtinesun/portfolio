@@ -19,7 +19,7 @@
       rel="stylesheet"
     />
     <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Person","name":"Christine Noh","jobTitle":"Senior Product Designer","url":"https://christinenoh.com","email":"mailto:hi@christinenoh.com","sameAs":["https://www.linkedin.com/in/xtinesun/"],"address":{"@type":"PostalAddress","addressLocality":"Irvine","addressRegion":"CA","addressCountry":"US"},"knowsAbout":["Product design","Generative AI","AI UX","Voice and conversational UI","0-to-1 products","Design systems","A/B testing","Figma","Claude","Cursor","Xcode"],"worksFor":{"@type":"Organization","name":"Sunday Product Lab"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Rhode Island School of Design"},{"@type":"CollegeOrUniversity","name":"Parsons School of Design"},{"@type":"CollegeOrUniversity","name":"Pratt Institute"},{"@type":"CollegeOrUniversity","name":"The New School"}]}
+    {"@context":"https://schema.org","@type":"Person","name":"Christine Noh","jobTitle":"Senior Product Designer","url":"https://christinenoh.com","email":"mailto:hi@christinenoh.com","sameAs":["https://www.linkedin.com/in/xtinesun/"],"address":{"@type":"PostalAddress","addressLocality":"Irvine","addressRegion":"CA","addressCountry":"US"},"knowsAbout":["Product design","Generative AI","AI UX","Voice and conversational UI","0-to-1 products","Design systems","A/B testing","Figma","Claude","Grok Build","Cursor","Xcode"],"worksFor":{"@type":"Organization","name":"Sunday Product Lab"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Rhode Island School of Design"},{"@type":"CollegeOrUniversity","name":"Parsons School of Design"},{"@type":"CollegeOrUniversity","name":"Pratt Institute"},{"@type":"CollegeOrUniversity","name":"The New School"}]}
     </script>
     <link rel="stylesheet" href="./styles.css?v=nav1-moda1" />
     <style>
@@ -950,6 +950,13 @@
         .resume .print-only { display: block; }
       }
 
+      /* Print resume.html#full for the 2-page (full) version */
+      @media print {
+        .resume.full-print .screen-only { display: block !important; }
+        .resume.full-print li.screen-only { display: list-item !important; }
+        .resume.full-print .print-only { display: none !important; }
+      }
+
       @page {
         size: letter;
         margin: 0.35in 0.4in 0.35in 0.35in;
@@ -1059,12 +1066,14 @@
         <div class="job">
           <div class="job-main">
             <p class="job-role">Senior Product&nbsp;Designer <span class="sep">·</span> <span class="company">Sunday Product Lab</span></p>
-            <p class="job-meta">Irvine, CA · Independent product design &amp; AI prototyping · Figma, Claude, Xcode, Cursor</p>
+            <p class="job-meta">Irvine, CA · Independent product design &amp; AI prototyping · Figma, Claude, Xcode, Grok Build (previously Cursor)</p>
             <ul>
               <li class="screen-only"><strong>Audire:</strong> An iOS app that gives AI an ear and a voice through Siri, with no extra hardware. I started with Meta’s Muse, then switched to Claude when API limits got in the way. Instead of reinventing voice input, I built on Siri and Shortcuts, so setup works out of the box for anyone with an&nbsp;iPhone.</li>
               <li class="screen-only">Prototyping in code validated feasibility in about 3 days, versus 2–3 weeks with engineering, and surfaced a missing “listening” state before testing. I use it in real life, like hands-free while driving. Next: more AI agents and side-by-side answer&nbsp;comparison.</li>
               <li class="print-only"><strong>Audire:</strong> Built an iOS app that gives AI an ear and a voice through Siri, with no extra hardware. Prototyping in code validated feasibility in about 3 days, versus 2–3 weeks with engineering, and surfaced a missing “listening” state. Switched from Meta’s Muse to Claude over API limits, and built on Siri and Shortcuts so it works out of the box. I use it in real life, like hands-free while&nbsp;driving.</li>
-              <li><strong>christinenoh.com:</strong> Designed and built my portfolio with Cursor and Claude, including on-device hand-tracking navigation (Gesture&nbsp;mode).</li>
+              <li class="screen-only"><strong>Open Loops:</strong> An AI-workflow tool that protects deep thinking and flow during vibe coding by automatically catching unfinished Claude chats, unpushed code, and quick notes, so nothing breaks focus or gets lost. Concept to a live desktop and mobile app in about an hour with Claude, then 30+ iterations of daily&nbsp;use.</li>
+              <li class="print-only"><strong>Open Loops:</strong> Built an AI tool that automatically catches unfinished Claude chats and unpushed code to protect flow; live in about an&nbsp;hour.</li>
+              <li><strong>christinenoh.com:</strong> Designed and built my portfolio with Grok Build (previously Cursor) and Claude, including on-device hand-tracking navigation (Gesture&nbsp;mode).</li>
             </ul>
           </div>
           <p class="job-dates">Sep&nbsp;2026 <span class="ndash">–</span> Present</p>
@@ -1124,7 +1133,7 @@
           <h2>Skills</h2>
         </div>
         <div class="job-main"><ul class="skills-list">
-          <li><strong>AI:</strong> Human-in-the-loop design, AI trust and failure states, voice and conversational UI, prototyping in code with Claude, Xcode, and Cursor, front-end (HTML, CSS, JS), Figma MCP, agentic UX, evals, memory and personalization&nbsp;UX.</li>
+          <li><strong>AI:</strong> Human-in-the-loop design, AI trust and failure states, voice and conversational UI, prototyping in code with Claude, Xcode, and Grok Build (previously Cursor), front-end (HTML, CSS, JS), Figma MCP, agentic UX, evals, memory and personalization&nbsp;UX.</li>
           <li><strong>Product:</strong> Product strategy, 0-to-1, experimentation and A/B testing, pricing and monetization, design systems, interaction design, information architecture, usability&nbsp;testing.</li>
           <li><strong>Craft &amp; leadership:</strong> Brand and visual design, creative direction, mentorship, user research, English and&nbsp;Korean.</li>
         </ul></div>
@@ -1190,5 +1199,6 @@
       <div class="gesture-cursor" data-gesture-cursor hidden aria-hidden="true"><span class="gesture-cursor-label" data-gesture-cursor-label></span></div>
       </div>
     <script type="module" src="./gestures.js?v=gm10"></script>
-  </body>
+  <script>(function(){function f(){var r=document.querySelector(".resume");if(r)r.classList.toggle("full-print",location.hash==="#full")}f();addEventListener("hashchange",f)})();</script>
+</body>
 </html>

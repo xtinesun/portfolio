@@ -7207,6 +7207,9 @@ body.page-deck .deck-hero .hero-scene {
 }
 .now-visual--claudear { background: linear-gradient(160deg, #c95840 0%, #e3a07f 100%); }
 .now-visual--gesture { background: linear-gradient(160deg, #6d7164 0%, #b5b9a6 100%); aspect-ratio: 16 / 7; }
+.now-visual--openloops { background: linear-gradient(160deg, #6f5bd0 0%, #b4a9ee 100%); padding: 22px 22px 0; overflow: hidden; aspect-ratio: 4 / 3; align-items: flex-start; }
+.now-visual--openloops video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 10px 10px 0 0; background: #fff; box-shadow: 0 2px 6px rgba(20, 12, 60, 0.18), 0 14px 34px rgba(20, 12, 60, 0.28); }
+.now-demo { align-self: flex-start; margin-top: 4px; }
 
 .claudear-mock {
   display: flex;

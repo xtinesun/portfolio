@@ -8101,6 +8101,16 @@ body.page-deck .deck-hero .hero-scene {
   background: transparent;
   filter: drop-shadow(0 1.5cqw 3cqw rgba(60, 45, 30, 0.16));
 }
+.case-hero-mockup.case-hero-mockup--c4 {
+  background:
+    radial-gradient(120% 90% at 50% 10%, rgba(255, 255, 255, 0.28), transparent 60%),
+    linear-gradient(180deg, #f2c98f 0%, #f3b996 55%, #efa99b 100%);
+}
+.case-hero-mockup.case-hero-mockup--c5 {
+  background:
+    radial-gradient(120% 90% at 50% 10%, rgba(255, 255, 255, 0.3), transparent 60%),
+    linear-gradient(180deg, #b9cfa6 0%, #cbd9b0 55%, #e3dcb6 100%);
+}
 .case-hero-mockup--pers .case-media-img {
   inset: 0;
   height: 100%;

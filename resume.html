@@ -606,6 +606,7 @@
       .resume .bottom-two .early-item { margin-bottom: 0.07in; }
       .resume .bottom-two .early-main { display: contents; }
       .resume .bottom-two .early-main strong { grid-column: 1; grid-row: 1; }
+      .resume .bottom-two .early-main .sep { display: none; }
       .resume .bottom-two .early-item .job-dates { grid-column: 2; grid-row: 1; }
       .resume .bottom-two .early-main .company { grid-column: 1 / -1; grid-row: 2; margin: 0.02in 0 0; font-size: 8.1pt; white-space: nowrap; }
       @media (max-width: 720px) { .resume .bottom-two { grid-template-columns: 1fr; row-gap: 0.28in; } }
@@ -943,6 +944,12 @@
         }
       }
 
+      .resume .print-only { display: none; }
+      @media print {
+        .resume .screen-only { display: none !important; }
+        .resume .print-only { display: block; }
+      }
+
       @page {
         size: letter;
         margin: 0.35in 0.4in 0.35in 0.35in;
@@ -1037,15 +1044,10 @@
           <li class="loc">Irvine, CA · Open to remote</li>
         </ul>
         <p class="summary">
-          Senior product designer taking Gen AI products from ambiguity to launch, then turning what works into reusable patterns.
-          Now designing and building hands-on with Figma, Claude, and&nbsp;Xcode.
+          Senior product designer taking Gen AI products from ambiguity to launch.
+          As the only designer on an 11-person team, took Kajabi’s first paid AI product to 109% of its launch goal and doubled usage after a pivot.
         </p>
-        <ul class="impact">
-          <li><strong>First</strong> paid AI&nbsp;product</li>
-          <li><strong>109%</strong> of launch&nbsp;goal</li>
-          <li><strong>2×</strong> usage after the&nbsp;pivot</li>
-          <li><strong>Led design</strong>, 11-person XFN&nbsp;team</li>
-        </ul>
+        
       </header>
 
       <div class="experience">
@@ -1056,10 +1058,12 @@
 
         <div class="job">
           <div class="job-main">
-            <p class="job-role">Sunday Product Lab <span class="sep">·</span> <span class="company">Independent Product Design &amp; AI&nbsp;Prototyping</span></p>
-            <p class="job-meta">Irvine, CA · Figma, Claude, Xcode, Cursor</p>
+            <p class="job-role">Senior Product&nbsp;Designer <span class="sep">·</span> <span class="company">Sunday Product Lab</span></p>
+            <p class="job-meta">Irvine, CA · Independent product design &amp; AI prototyping · Figma, Claude, Xcode, Cursor</p>
             <ul>
-              <li><strong>Audire:</strong> Building a proof of concept for an iOS app that gives AI an ear and a voice through Siri, starting with Claude, with no extra hardware. Prototyping in code surfaced a missing “listening” state before user testing. Next: support for other AI agents, side-by-side comparison of their answers in the app, and iOS Shortcuts as a fallback for API&nbsp;limits.</li>
+              <li class="screen-only"><strong>Audire:</strong> An iOS app that gives AI an ear and a voice through Siri, with no extra hardware. I started with Meta’s Muse, then switched to Claude when API limits got in the way. Instead of reinventing voice input, I built on Siri and Shortcuts, so setup works out of the box for anyone with an&nbsp;iPhone.</li>
+              <li class="screen-only">Prototyping in code validated feasibility in about 3 days, versus 2–3 weeks with engineering, and surfaced a missing “listening” state before testing. I use it in real life, like hands-free while driving. Next: more AI agents and side-by-side answer&nbsp;comparison.</li>
+              <li class="print-only"><strong>Audire:</strong> Built an iOS app that gives AI an ear and a voice through Siri, with no extra hardware. Prototyping in code validated feasibility in about 3 days, versus 2–3 weeks with engineering, and surfaced a missing “listening” state. Switched from Meta’s Muse to Claude over API limits, and built on Siri and Shortcuts so it works out of the box. I use it in real life, like hands-free while&nbsp;driving.</li>
               <li><strong>christinenoh.com:</strong> Designed and built my portfolio with Cursor and Claude, including on-device hand-tracking navigation (Gesture&nbsp;mode).</li>
             </ul>
           </div>
@@ -1071,8 +1075,7 @@
             <p class="job-role">Career break <span class="sep">·</span> <span class="company">Parental leave and family care</span></p>
             <p class="job-subrole"><strong>Creative Director (volunteer), Church of&nbsp;Southland</strong> · Anaheim, CA · Sep 2025 <span class="ndash">–</span> Feb&nbsp;2026</p>
             <ul>
-              <li><strong>25th anniversary, 2,000 attendees:</strong> Directed brand and experience. Ran a leadership workshop to define the vision, aligned leaders on one direction, and guided the team through every touchpoint, down to logo hats and cookies for&nbsp;guests.</li>
-              <li><strong>Team operations:</strong> Relieved an overloaded team lead by introducing a kanban board, workload sizing, and weekly standups; also refreshed the church logo and café&nbsp;signage.</li>
+              <li><strong>25th anniversary, 2,000 attendees:</strong> Directed brand and experience, ran a leadership workshop to align leaders on one vision, and introduced a kanban board and weekly standups to relieve an overloaded team&nbsp;lead.</li>
             </ul>
           </div>
           <p class="job-dates">Aug&nbsp;2025 <span class="ndash">–</span> Aug&nbsp;2026</p>
@@ -1081,35 +1084,35 @@
         <div class="job">
           <div class="job-main">
             <p class="job-role">Senior Product&nbsp;Designer <span class="sep">·</span> <span class="company">Kajabi</span></p>
-            <p class="job-meta">Irvine, CA · Remote · Design lead, Marketing Tools</p>
+            <p class="job-meta">Irvine, CA · Remote · Marketing Tools, for a platform where creators have earned $10B+</p>
+            <p class="job-subrole"><strong>Senior Product Designer</strong> · Aug 2023 <span class="ndash">–</span> Jul 2025 <span class="sep">·</span> <strong>Product Designer</strong> · Apr 2020 <span class="ndash">–</span> Aug&nbsp;2023</p>
             <ul>
-              <li><strong>Creator Studio (Gen AI, 0-to-1):</strong> As the only designer on an 11-person cross-functional team (PM, PMM, research, eng), took Kajabi’s first paid AI product to GA with <strong>Adobe</strong>: 131 paid customers in ~2&nbsp;weeks, <strong>109% of launch&nbsp;goal</strong>.</li>
-              <li><strong>Product direction:</strong> Pushed the pivot from clip maker to full-funnel content, which <strong>doubled monthly usage</strong>; 43% of surveyed beta users replaced outside tools. Created Kajabi’s first AI design system patterns, reused across its AI&nbsp;features.</li>
+              <li><strong>Creator Studio (Gen AI, 0-to-1):</strong> AI tool that turns 1 video into 40+ pieces of marketing content. As the only designer on an 11-person cross-functional team (PM, PMM, research, eng), took Kajabi’s first paid AI product to GA with <strong>Adobe</strong>: 131 paid customers in ~2&nbsp;weeks, <strong>109% of launch&nbsp;goal</strong>; Kajabi reported 90%+ less time spent creating&nbsp;content.</li>
+              <li><strong>Product direction:</strong> Pushed the pivot from clip maker to full-funnel content, which <strong>doubled monthly usage</strong>; 43% of surveyed beta users replaced outside tools. Created AI design patterns reused across Kajabi’s AI&nbsp;features.</li>
               <li><strong>Messaging &amp; CRM:</strong> Shipped email A/B testing, a gap <strong>84% of creators</strong> expected Kajabi to fill; resend-to-unopened, expected by 74%; event email analytics, which lifted event email creation <strong>21% in week one</strong>; and a contact preview drawer that drew <strong>83% of contact views</strong> (goal:&nbsp;50%).</li>
               <li><strong>Automations &amp; growth:</strong> Shipped Comment to DM for Instagram lead capture, designed the first Visual Editor (up to 50 actions per flow), and replaced a manual domain setup behind <strong>~14K support tickets a year</strong> with 1-click&nbsp;setup.</li>
-              <li><strong>Design leadership:</strong> Grew from email and automation into CRM and analytics, then led design for Marketing Tools, including a new marketing homepage that got <strong>19.3% more creators</strong> to their 5th contact within 30&nbsp;days.</li>
+              <li><strong>Design leadership:</strong> Led design for Marketing Tools, including a new marketing homepage that got <strong>19.3% more creators</strong> to their 5th contact within 30&nbsp;days.</li>
             </ul>
           </div>
           <p class="job-dates">Apr&nbsp;2020 <span class="ndash">–</span> Jul&nbsp;2025</p>
         </div>
 
         <div class="early">
-          <p class="early-label">Earlier</p>
-          <div class="early-item">
-            <p class="early-main"><strong>Product Design Consultant</strong> <span class="sep">·</span> <span class="company">Gig Finance</span> <span class="sep">·</span> <span class="early-desc">Freelance alongside Kajabi; 0-to-1 fintech direction and&nbsp;IA.</span></p>
-            <p class="job-dates">Remote · 2021 <span class="ndash">–</span> 2022</p>
+                    <div class="early-item">
+            <p class="early-main"><strong>Product Design Consultant</strong> <span class="sep">·</span> <span class="company">Gig Finance (KW Analytics)</span> <span class="sep">·</span> <span class="early-desc">0-to-1 fintech direction and&nbsp;IA.</span></p>
+            <p class="job-dates">Remote · Jul 2021 <span class="ndash">–</span> Aug&nbsp;2022</p>
           </div>
           <div class="early-item">
-            <p class="early-main"><strong>Product Designer</strong> <span class="sep">·</span> <span class="company">JaneTech</span> <span class="sep">·</span> <span class="early-desc">Web and mobile products for healthcare and fashion&nbsp;clients.</span></p>
-            <p class="job-dates">New York, NY · 2019 <span class="ndash">–</span> 2020</p>
+            <p class="early-main"><strong>Product Designer</strong> <span class="sep">·</span> <span class="company">JaneTech</span> <span class="sep">·</span> <span class="early-desc">Healthcare and fashion&nbsp;clients.</span></p>
+            <p class="job-dates">New York, NY · Aug 2019 <span class="ndash">–</span> Apr&nbsp;2020</p>
           </div>
           <div class="early-item">
-            <p class="early-main"><strong>Product Designer</strong> <span class="sep">·</span> <span class="company">Moda Operandi</span> <span class="sep">·</span> <span class="early-desc">Led navigation, personalization, and IA for luxury&nbsp;e-commerce.</span></p>
-            <p class="job-dates">New York, NY · 2018 <span class="ndash">–</span> 2019</p>
+            <p class="early-main"><strong>Product Designer</strong> <span class="sep">·</span> <span class="company">Moda Operandi</span> <span class="sep">·</span> <span class="early-desc">Personalization and IA, luxury&nbsp;e-commerce.</span></p>
+            <p class="job-dates">New York, NY · Jan 2018 <span class="ndash">–</span> May&nbsp;2019</p>
           </div>
           <div class="early-item">
-            <p class="early-main"><strong>Associate Designer</strong> <span class="sep">·</span> <span class="company">Edelman</span> <span class="sep">·</span> <span class="early-desc">Samsung, eBay, Citi; D&amp;AD and One Show winner, <strong>62 Million&nbsp;Girls</strong>.</span></p>
-            <p class="job-dates">New York, NY · 2013 <span class="ndash">–</span> 2017</p>
+            <p class="early-main"><strong>Associate Designer</strong> <span class="sep">·</span> <span class="company">Edelman</span> <span class="sep">·</span> <span class="early-desc">Samsung, Citi; D&amp;AD winner, <strong>62 Million&nbsp;Girls</strong>.</span></p>
+            <p class="job-dates">New York, NY · Jun 2013 <span class="ndash">–</span> Jul&nbsp;2017</p>
           </div>
         </div>
       </div>
@@ -1122,8 +1125,8 @@
         </div>
         <div class="job-main"><ul class="skills-list">
           <li><strong>AI:</strong> Human-in-the-loop design, AI trust and failure states, voice and conversational UI, prototyping in code with Claude, Xcode, and Cursor, front-end (HTML, CSS, JS), Figma MCP, agentic UX, evals, memory and personalization&nbsp;UX.</li>
-          <li><strong>Product:</strong> Product strategy, 0-to-1, experimentation and A/B testing, pricing and monetization, design systems, interaction&nbsp;design.</li>
-          <li><strong>Craft &amp; leadership:</strong> Brand and visual design, creative direction, facilitation, mentorship, user research, English and&nbsp;Korean.</li>
+          <li><strong>Product:</strong> Product strategy, 0-to-1, experimentation and A/B testing, pricing and monetization, design systems, interaction design, information architecture, usability&nbsp;testing.</li>
+          <li><strong>Craft &amp; leadership:</strong> Brand and visual design, creative direction, mentorship, user research, English and&nbsp;Korean.</li>
         </ul></div>
       </div>
 
@@ -1133,6 +1136,7 @@
           <img class="section-icon section-icon--education" src="assets/resume-icons/education.svg?v=oct6-latest" alt="" width="256" height="256" />
           <h2>Education</h2>
         </div>
+        
         <div class="early-item">
           <p class="early-main"><strong>The New School</strong> <span class="sep">·</span> <span class="company">Cognitive Psychology, toward&nbsp;M.S.</span></p>
           <p class="job-dates">2019 <span class="ndash">–</span> 2020</p>
@@ -1184,6 +1188,7 @@
         <p class="gesture-note">Video is processed on your device and never uploaded.</p>
       </div>
       <div class="gesture-cursor" data-gesture-cursor hidden aria-hidden="true"><span class="gesture-cursor-label" data-gesture-cursor-label></span></div>
+      </div>
     <script type="module" src="./gestures.js?v=gm10"></script>
   </body>
 </html>

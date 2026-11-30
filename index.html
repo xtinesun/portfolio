@@ -328,7 +328,8 @@
             </a>
           </li>
         </ul>
-        <div class="projects-head projects-subhead reveal" data-reveal id="earlier">
+        <div class="earlier-work" id="earlier" hidden>
+        <div class="projects-head projects-subhead reveal" data-reveal>
           <h2 id="earlier-heading">Earlier · Moda Operandi</h2>
           <p>Luxury e-commerce, before AI.</p>
         </div>
@@ -422,6 +423,7 @@
             </a>
           </li>
         </ul>
+        </div>
       </section>
 
       <section class="voices-band container" id="words" aria-labelledby="voices-heading">
@@ -500,21 +502,21 @@
               <div class="now-body">
                 <p class="now-status">In progress · Proof of concept · iOS · Voice AI</p>
                 <h3 class="now-title">Audire</h3>
-                <p class="now-hook">Audire gives AI an ear and a voice through Siri, starting with Claude, straight from your iPhone with no separate hardware to buy. Say “Hey Siri, ask Claude,” speak, and hear Claude answer&nbsp;back.</p>
+                <p class="now-hook">Audire gives AI an ear and a voice through Siri, straight from your iPhone with no extra hardware. Say “Hey Siri, ask Claude,” speak, and hear Claude answer back. I use it in real life, like hands-free while&nbsp;driving.</p>
                 <details class="now-more">
                   <summary>Read more <span aria-hidden="true"></span></summary>
                 <dl class="now-notes">
                   <div>
                     <dt>What it taught me</dt>
-                    <dd>In my first build, I couldn’t tell if Audire was actually listening. Designing and coding at the same time caught that missing “listening” indicator, a gap I’d normally only find after real users tried it.</dd>
+                    <dd>Don’t reinvent the wheel. Siri and Shortcuts already handle the hard parts, and building on them is what makes Audire work. It also means anyone can set it up out of the box. Coding it myself caught a missing “listening” indicator I’d normally only find after real users tried&nbsp;it.</dd>
                   </div>
                   <div>
                     <dt>How I’m building it</dt>
-                    <dd>Feasibility first. I’m coding and testing the core loop (call, speak, hear back) in Xcode with Claude. Once the proof of concept works, I’ll connect Claude to Figma through MCP to design the UX properly. If it doesn’t, I fail fast and move to the next&nbsp;idea.</dd>
+                    <dd>Feasibility first. I validated the core loop (ask, speak, hear back) in about 3 days in Xcode with Claude, versus the 2–3 weeks it would take with engineering. I started with Meta’s Muse, then switched to Claude when API limits got in the&nbsp;way.</dd>
                   </div>
                   <div>
                     <dt>What’s next</dt>
-                    <dd>Expanding beyond the proof of concept to support other AI agents, using iOS Shortcuts as a fallback to work around API&nbsp;limitations.</dd>
+                    <dd>Support for more AI agents and side-by-side comparison of their answers, then designing the full experience in Figma through&nbsp;MCP.</dd>
                   </div>
                 </dl>
                 </details>
@@ -558,7 +560,7 @@
           </div>
           <div class="about-body">
             <p class="about-hello">Hi, I’m Christine.</p>
-            <p class="about-text">I’m a product designer in Irvine, a mom of two, and a goldendoodle’s favorite person. I trained as a graphic designer at RISD, and I fell for product design because of the messy beginning: the part where nobody has the answer yet and every opinion is in the room. Off-screen, you’ll find me at the pottery wheel, in an escape room, or down a research rabbit hole with a spreadsheet for everything.</p>
+            <p class="about-text">I’m an AI product designer in Southern California, a mom of two, and a goldendoodle’s favorite person. I trained in graphic design at RISD and information experience design at Pratt, and I fell for product design because of the messy beginning: the part where nobody has the answer yet and every opinion is in the room. Today I design products where AI does the making and people stay in charge, and I build with AI every day. What I bring is what AI can’t: taste, judgment, and knowing which trade-off is worth making. Off-screen, you’ll find me at the pottery wheel, in an escape room, or down a research rabbit hole with a spreadsheet for everything.</p>
             <h3 class="about-subhead">How I work</h3>
             <ul class="about-list">
               <li><strong>Five opinions, one direction.</strong> I run workshops and crits that turn a debate into a decision people actually feel good about.</li>

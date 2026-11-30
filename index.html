@@ -527,8 +527,16 @@
 
           <li class="reveal" data-reveal data-delay="2">
             <article class="now-card now-card--featured">
-              <div class="now-visual now-visual--openloops">
-                <video src="./assets/open-loops-demo.mp4" poster="./assets/open-loops-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Open Loops demo: checking off to-dos, dragging a mid-thought into WIP, sending a note line to To-dos, and undo"></video>
+              <div class="now-visual now-visual--openloops" aria-hidden="true">
+                <div class="openloops-mock">
+                  <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg>
+                  <ul class="openloops-rows">
+                    <li class="is-done"><i></i><span></span></li>
+                    <li><i></i><span></span></li>
+                    <li><i></i><span></span></li>
+                  </ul>
+                  <span class="openloops-pill"><span class="openloops-dot"></span>2 open loops</span>
+                </div>
               </div>
               <div class="now-body">
                 <p class="now-status">Live · Daily use · AI workflow</p>
@@ -551,8 +559,16 @@
                   </div>
                 </dl>
                 </details>
-                <div class="now-actions">
-                  <a class="btn btn--secondary now-demo" href="https://claude.ai/artifact/68LzWkBbgpQwNwT6qRa5xx" target="_blank" rel="noopener">Try the demo <span aria-hidden="true">↗</span></a>
+                <div class="now-actions now-actions--openloops">
+                  <button type="button" class="now-preview" data-media-expand data-media-type="video" data-media-src="./assets/open-loops-demo.mp4" data-media-poster="./assets/open-loops-poster.jpg" data-media-alt="Open Loops demo: checking off to-dos, dragging a mid-thought into WIP, and a list that fills itself" aria-label="Play the Open Loops demo video full size">
+                    <video src="./assets/open-loops-demo.mp4" poster="./assets/open-loops-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+                    <span class="now-preview-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+                  </button>
+                  <button type="button" class="now-toggle now-watch" data-media-expand data-media-type="video" data-media-src="./assets/open-loops-demo.mp4" data-media-poster="./assets/open-loops-poster.jpg" data-media-alt="Open Loops demo: checking off to-dos, dragging a mid-thought into WIP, and a list that fills itself">
+                    <span class="now-watch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+                    Watch the demo <span class="now-watch-time">0:50</span>
+                  </button>
+                  <a class="now-live" href="https://claude.ai/artifact/68LzWkBbgpQwNwT6qRa5xx" target="_blank" rel="noopener">Try it live <span aria-hidden="true">↗</span></a>
                 </div>
               </div>
             </article>
@@ -695,6 +711,15 @@
         window.addEventListener("scroll", () => { if (scrollY < 200) set(""); }, { passive: true });
       })();
     </script>
+    <div class="media-modal" data-media-modal hidden aria-hidden="true">
+      <div class="media-modal-backdrop" data-media-modal-close tabindex="-1" aria-hidden="true"></div>
+      <div class="media-modal-dialog" role="dialog" aria-modal="true" aria-label="Expanded media view">
+        <button type="button" class="media-modal-close" data-media-modal-close aria-label="Close expanded view">Close</button>
+        <img class="media-modal-image" data-media-modal-image alt="" hidden />
+        <video class="media-modal-video" data-media-modal-video muted loop playsinline controls hidden></video>
+      </div>
+    </div>
+
     <script src="./script.js?v=copyemail3"></script>
     <script type="module" src="./gestures.js?v=gm10"></script>
   </body>

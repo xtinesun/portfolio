@@ -53,6 +53,7 @@
     "Figma",
     "Claude",
     "Xcode",
+    "Grok Build",
     "Cursor"
   ],
   "alumniOf": [
@@ -502,17 +503,17 @@
               <div class="now-body">
                 <p class="now-status">In progress · Proof of concept · iOS · Voice AI</p>
                 <h3 class="now-title">Audire</h3>
-                <p class="now-hook">Audire gives AI an ear and a voice through Siri, straight from your iPhone with no extra hardware. Say “Hey Siri, ask Claude,” speak, and hear Claude answer back. I use it in real life, like hands-free while&nbsp;driving.</p>
+                <p class="now-hook">Audire gives AI an ear and a voice through Siri, straight from the iPhone with no extra hardware. Say “Hey Siri, ask Claude,” speak, and hear Claude answer back. Already in daily use, like hands-free while&nbsp;driving.</p>
                 <details class="now-more">
                   <summary>Read more <span aria-hidden="true"></span></summary>
                 <dl class="now-notes">
                   <div>
-                    <dt>What it taught me</dt>
-                    <dd>Don’t reinvent the wheel. Siri and Shortcuts already handle the hard parts, and building on them is what makes Audire work. It also means anyone can set it up out of the box. Coding it myself caught a missing “listening” indicator I’d normally only find after real users tried&nbsp;it.</dd>
+                    <dt>What it taught</dt>
+                    <dd>Don’t reinvent the wheel. Siri and Shortcuts already handle the hard parts, and building on them is what makes Audire work. It also means anyone can set it up out of the box. Coding it directly caught a missing “listening” indicator that would normally surface only after real users tried&nbsp;it.</dd>
                   </div>
                   <div>
-                    <dt>How I’m building it</dt>
-                    <dd>Feasibility first. I validated the core loop (ask, speak, hear back) in about 3 days in Xcode with Claude, versus the 2–3 weeks it would take with engineering. I started with Meta’s Muse, then switched to Claude when API limits got in the&nbsp;way.</dd>
+                    <dt>How it’s built</dt>
+                    <dd>Feasibility first. The core loop (ask, speak, hear back) was validated in about 3 days in Xcode with Claude, versus the 2–3 weeks it would take with engineering. It started on Meta’s Muse, then switched to Claude when API limits got in the&nbsp;way.</dd>
                   </div>
                   <div>
                     <dt>What’s next</dt>
@@ -525,6 +526,39 @@
           </li>
 
           <li class="reveal" data-reveal data-delay="2">
+            <article class="now-card now-card--featured">
+              <div class="now-visual now-visual--openloops">
+                <video src="./assets/open-loops-demo.mp4" poster="./assets/open-loops-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Open Loops demo: checking off to-dos, dragging a mid-thought into WIP, sending a note line to To-dos, and undo"></video>
+              </div>
+              <div class="now-body">
+                <p class="now-status">Live · Daily use · AI workflow</p>
+                <h3 class="now-title">Open Loops</h3>
+                <p class="now-hook">Open Loops protects deep thinking and flow during AI work. It automatically catches every unfinished thread from Claude chats and vibe coding, so nothing breaks focus and nothing gets&nbsp;lost.</p>
+                <details class="now-more">
+                  <summary>Read more <span aria-hidden="true"></span></summary>
+                <dl class="now-notes">
+                  <div>
+                    <dt>What it taught</dt>
+                    <dd>The best capture is no capture. Every manual step to log a thought breaks flow, so the list fills itself: Claude logs unanswered questions, git flags unpushed code, and a note becomes a to-do in one&nbsp;keystroke.</dd>
+                  </div>
+                  <div>
+                    <dt>How it’s built</dt>
+                    <dd>Concept to a live desktop and mobile app in about an hour with Claude, then 30+ iterations of daily use. Each change came from friction felt in real use: “Mid-thought” above WIP, done items greyed until midnight, one ⋯ menu per row, undo&nbsp;everything.</dd>
+                  </div>
+                  <div>
+                    <dt>What’s next</dt>
+                    <dd>Grok Build (previously Cursor) chat capture, reminders that pop up when work is parked, and a shareable&nbsp;version.</dd>
+                  </div>
+                </dl>
+                </details>
+                <div class="now-actions">
+                  <a class="btn btn--secondary now-demo" href="https://claude.ai/artifact/68LzWkBbgpQwNwT6qRa5xx" target="_blank" rel="noopener">Try the demo <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="reveal" data-reveal data-delay="3">
             <article class="now-card now-card--compact">
               <div class="now-visual now-visual--gesture" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11.5v-7a1.5 1.5 0 0 1 3 0V12M14 6.5a1.5 1.5 0 0 1 3 0V12M17 8.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7l-2.8-4.3a1.5 1.5 0 0 1 2.5-1.7L8 14"/></svg>

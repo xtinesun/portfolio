@@ -14,7 +14,8 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css?v=nav1" />
-  </head>
+  <style>.deck-trust-media{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}.deck-trust-media .deck-media{margin:0}</style>
+</head>
   <body class="page-deck" data-deck>
     <div class="grain" aria-hidden="true"></div>
 
@@ -116,7 +117,7 @@
           Breaking the marketing barrier for creators by turning content they already have into full marketing&nbsp;funnels.
           Kajabi’s first monetized AI-generation&nbsp;product.
         </p>
-        <p class="deck-meta">Christine Noh · Senior Product Designer · Feb 2023 – Apr 2024 · Pre-beta · Beta · GA</p>
+        <p class="deck-meta">Christine Noh · Senior Product Designer · Problem framing → launch &amp; iteration · Pre-beta · Beta · GA</p>
         <aside class="deck-notes" data-deck-notes hidden>
           <p class="deck-notes-label">Speaker notes</p>
           <p>Story: why it mattered → pre-beta bet → who led it → research → pre-beta product &amp; feedback → beta funnel &amp; feedback → GA rebuild → outcome → what’s next → reflection → AI thoughts.</p>
@@ -127,27 +128,40 @@
       <section class="deck-slide" data-slide hidden aria-label="Slide 2 · Why it mattered">
         <p class="deck-tag">Why it mattered</p>
         <h2 class="deck-h2">Earn = stay</h2>
-        <p class="deck-story">
-          Creators who never earn were Kajabi’s largest churn risk. Expertise didn’t become<br />
-          contacts or revenue.
-        </p>
-        <ul class="deck-bullets">
-          <li>According to our Marketing Experience Survey (Feb 2022, n=578),<br />~60% weren’t highly confident in marketing their business</li>
-          <li>It took creators 8+ hrs to build a funnel</li>
-          <li>At <strong>3.8%</strong> monthly churn, most of it came from that unprofitable segment</li>
-        </ul>
-        <div class="deck-stats">
-          <div class="deck-stat"><span class="deck-stat-num">70%</span><span class="deck-stat-cap">of all churned had never earned</span></div>
-          <div class="deck-stat"><span class="deck-stat-num">85%</span><span class="deck-stat-cap">of 3.8% monthly churn came from<br />the unprofitable segment</span></div>
-          <div class="deck-stat"><span class="deck-stat-num">65%</span><span class="deck-stat-cap">lower churn with 1 contact / 30 days</span></div>
+        <div class="deck-cols">
+          <div class="deck-card">
+            <p class="deck-card-label">User problems</p>
+            <ul class="deck-bullets">
+              <li><strong>Can’t turn audience into contacts or revenue</strong> — expertise didn’t translate to marketing</li>
+              <li><strong>Not confident marketers</strong> — ~60% weren’t highly confident (n=578)</li>
+              <li><strong>Too slow, too many tools</strong> — 8+ hrs to build a funnel, even with templates</li>
+            </ul>
+          </div>
+          <div class="deck-card">
+            <p class="deck-card-label">Business problems</p>
+            <ul class="deck-bullets">
+              <li><strong>Non-earners churn</strong> — 70% of churned creators never earned</li>
+              <li><strong>Contacts cut churn</strong> — 1 contact / 30 days → 65% lower churn</li>
+              <li><strong>New revenue</strong> — Kajabi’s first paid AI-generation add-on</li>
+            </ul>
+          </div>
+          <div class="deck-card">
+            <p class="deck-card-label">Risks we designed against</p>
+            <ul class="deck-bullets">
+              <li><strong>Unit cost at scale</strong> — drove the GA vendor switch (Pictory → Picsart)</li>
+              <li><strong>Add-on pricing resistance</strong> — free monthly project before the ask</li>
+              <li><strong>Hard-to-see ROI</strong> — performance analytics on the post-GA roadmap</li>
+            </ul>
+          </div>
         </div>
-        <p class="deck-story">
-          Creator Studio was a bet that marketing help on content they already had would move activation and retention.
+        <p class="deck-story" style="margin-top:24px">
+          Creator Studio was a bet that reducing that cognitive drag (8+ hours to build a funnel) would move activation and retention.
         </p>
-        <ul class="deck-bullets">
-          <li>Prior Kajabi AI already moved activation, but 3–10 word prompts<br />capped personalization.</li>
-          <li>Creator Studio started from content creators already had — roughly<br /><strong>12,000 words</strong> of expertise per hour of course video — with <strong>10.5k</strong> on<br />the waitlist before&nbsp;Beta&nbsp;launch.</li>
-        </ul>
+        <aside class="deck-notes" data-deck-notes hidden>
+          <p class="deck-notes-label">Speaker notes</p>
+          <p>Churn: 3.8% monthly; 85% of it came from the unprofitable segment. 70% of all churned had never earned.</p>
+          <p>Prior Kajabi AI already moved activation, but 3–10 word prompts capped personalization. Creator Studio started from content creators already had — roughly 12,000 words of expertise per hour of course video — with 10.5k on the waitlist before Beta launch.</p>
+        </aside>
       </section>
 
       <!-- 3 Role -->
@@ -161,35 +175,38 @@
             <ul class="deck-bullets">
               <li>End-to-end UX</li>
               <li>Assistive AI principle</li>
-              <li>First AI Design System patterns</li>
+              <li>Kajabi’s first AI pattern library</li>
+              <li>Led user interviews</li>
             </ul>
           </div>
           <div class="deck-card">
             <p class="deck-card-label">Co-led</p>
             <ul class="deck-bullets">
-              <li>Strategy + funnel pivot</li>
-              <li>Research direction</li>
+              <li>Influenced the roadmap: clip → funnel pivot</li>
+              <li>Survey research questions</li>
               <li>First paid AI pricing</li>
             </ul>
           </div>
           <div class="deck-card">
-            <p class="deck-card-label">Constraints</p>
+            <p class="deck-card-label">Risks</p>
             <ul class="deck-bullets">
-              <li>No AI Design System precedent</li>
-              <li>Pictory-capped stack (editing &amp; unit price)</li>
-              <li>Mid-flight re-scope</li>
+              <li>Inconsistent AI UX: no AI pattern library to build on</li>
+              <li>Vendor limits: Pictory capped editing and unit price</li>
+              <li>Losing momentum in a mid-flight re-scope: social clip → marketing funnel</li>
             </ul>
           </div>
         </div>
-        <p class="deck-subhead">First AI Design System patterns</p>
-        <ul class="deck-bullets">
+        <aside class="deck-notes" data-deck-notes hidden>
+          <p class="deck-notes-label">Speaker notes</p>
+          <p>Kajabi’s first AI pattern library (later reused across Kajabi’s AI surfaces):</p>
+          <ul>
           <li><strong>AI intake</strong> — one flow for video, audio, blog, PDF, web page, and YouTube — without prompt-engineering</li>
           <li><strong>Generation states</strong> — loading, progress, success, error, and retry for long-running AI jobs</li>
           <li><strong>Async toasts</strong> — “3 of 4 files ready” with a CTA back to the project</li>
           <li><strong>Editable AI outputs</strong> — every highlight/output can be added, removed, or edited</li>
           <li><strong>Media-type picker</strong> — select from 37+ generated output types</li>
-        </ul>
-        <p class="deck-quiet">Later reused across Kajabi’s AI surfaces.</p>
+          </ul>
+        </aside>
       </section>
 
       <!-- 4 Pre-beta section -->
@@ -200,22 +217,17 @@
 
       <!-- 5 Research -->
       <section class="deck-slide" data-slide hidden aria-label="Slide 5 · Research">
-        <p class="deck-tag">01 Pre-beta · Research findings</p>
+        <p class="deck-tag">01 Pre-beta · Research findings · Evidence</p>
         <h2 class="deck-h2">Marketing was the barrier,<br />not content creation</h2>
+        <p class="deck-story">
+          Before we built Creator Studio, three studies framed the opportunity: creators had plenty of expertise and content,
+          but marketing was the barrier. Once it was in creators’ hands, we validated flows with interviews and usability tests.
+        </p>
         <ul class="deck-bullets">
-          <li>
-            <strong>Marketing was the hard part</strong>
-            <span class="deck-quiet"> (Marketing Experience Survey · Feb 2022 · n=578)</span>
-          </li>
-          <li>
-            <strong>Creators wanted help from content they already had</strong>
-            <span class="deck-quiet"> (AI Content Creation Survey · Nov 2022 · n=356)</span>
-          </li>
-          <li>
-            <strong>They were already paying a stack outside Kajabi,</strong>
-            ~9 tools on average, spending roughly $1,300/mo on extras
-            <span class="deck-quiet"> (Third Party Tool Usage · Aug 2023 · n=534)</span>
-          </li>
+          <li><strong>Marketing was the hard part</strong> — only about 2 in 5 creators felt highly confident marketing their business <span class="deck-quiet">(Marketing Experience Survey · Feb 2022 · n=578)</span></li>
+          <li><strong>Help from content they already had</strong> — creators preferred AI built from their own content over blank-page AI <span class="deck-quiet">(AI Content Creation Survey · Nov 2022 · n=356)</span></li>
+          <li><strong>Already paying for a stack</strong> — ~9 tools outside Kajabi, roughly $1,300/mo on extras <span class="deck-quiet">(Third Party Tool Usage · Aug 2023 · n=534)</span></li>
+          <li><strong>Validated with creators</strong> — interviews and usability tests on the flows</li>
         </ul>
       </section>
 
@@ -343,8 +355,7 @@
                   muted
                   loop
                   playsinline
-                  aria-hidden="true"
-                ></video>
+                  aria-hidden="true"></video>
                 <img data-deck-carousel-image hidden alt="" />
               </button>
             </figure>
@@ -358,8 +369,7 @@
         <h2 class="deck-h2">Give me the whole funnel</h2>
         <div class="deck-body">
           <p class="deck-story">
-            I ran creator sessions after pre-beta. Repurposing was validated, but a social clip was too small a slice of the problem.
-            What surfaced next reframed the product:
+            I ran creator sessions after pre-beta to several hundred creators at Kajabi’s annual creator conference (Kajabi Hero Live). What surfaced next reframed the product:
           </p>
           <ul class="deck-bullets">
             <li><strong>Give me the whole funnel, not just a clip</strong> — matched earlier demand: <strong>61%</strong> wanted AI support designing funnels, automations, and pricing.</li>
@@ -371,14 +381,37 @@
         </div>
       </section>
 
+      <!-- 8b Pushback -->
+      <section class="deck-slide" data-slide hidden aria-label="Slide 9 · Leading through disagreement">
+        <p class="deck-tag">Pre-beta → Beta · Alignment</p>
+        <h2 class="deck-h2">Leading through disagreement</h2>
+        <div class="deck-cols">
+          <div class="deck-card">
+            <p class="deck-card-label">The disagreement</p>
+            <p>Engineering and product wanted to keep deepening the clip editor.</p>
+          </div>
+          <div class="deck-card">
+            <p class="deck-card-label">My position</p>
+            <p>A better clip still left creators with nothing to send. The real problem was the empty funnel.</p>
+          </div>
+          <div class="deck-card">
+            <p class="deck-card-label">How I aligned the team with evidence</p>
+            <p>I went back to the data we’d placed our bets on: <strong>earn = stay</strong>. <strong>70%</strong> of churned creators never earned, and gaining <strong>1 contact every 30 days</strong> meant <strong>65% lower churn</strong>. Creators needed tools that convert, to cut the largest churn driver.</p>
+          </div>
+        </div>
+        <p class="deck-story" style="margin-top:24px">
+          <strong>Result:</strong> we widened to full-funnel assets in Beta. GA reached <strong>131 paid users</strong>, 109% of goal.
+        </p>
+      </section>
+
       <!-- 9 Beta section -->
-      <section class="deck-slide deck-slide--thanks" data-slide hidden aria-label="Slide 9 · 02 Beta">
+      <section class="deck-slide deck-slide--thanks" data-slide hidden aria-label="Slide 10 · 02 Beta">
         <p class="deck-tag deck-tag--spacer" aria-hidden="true">&nbsp;</p>
         <h2 class="deck-h1 deck-h1--accent">02 Beta</h2>
       </section>
 
       <!-- 10 Beta strategy -->
-      <section class="deck-slide" data-slide hidden aria-label="Slide 10 · Beta strategy">
+      <section class="deck-slide" data-slide hidden aria-label="Slide 11 · Beta strategy">
         <p class="deck-tag">02 Beta · Strategy</p>
         <h2 class="deck-h2">Roadmap</h2>
         <ul class="deck-bullets">
@@ -398,7 +431,7 @@
       </section>
 
       <!-- 11 Beta design -->
-      <section class="deck-slide" data-slide hidden aria-label="Slide 11 · Beta design">
+      <section class="deck-slide" data-slide hidden aria-label="Slide 12 · Beta design">
         <p class="deck-tag">02 Beta · design</p>
         <h2 class="deck-h2">Expand from one clip<br>to the entire funnel</h2>
         <div class="deck-split deck-split--media">
@@ -504,8 +537,7 @@
                   muted
                   loop
                   playsinline
-                  aria-hidden="true"
-                ></video>
+                  aria-hidden="true"></video>
                 <img data-deck-carousel-image hidden alt="" />
               </button>
             </figure>
@@ -514,8 +546,8 @@
       </section>
 
       <!-- 12 Beta feedback -->
-      <section class="deck-slide" data-slide hidden aria-label="Slide 12 · Beta user feedback">
-        <p class="deck-tag">02 Beta · User feedback</p>
+      <section class="deck-slide" data-slide hidden aria-label="Slide 13 · Beta user feedback">
+        <p class="deck-tag">02 Beta · User feedback, Findings</p>
         <h2 class="deck-h2">More editing control</h2>
         <div class="deck-body">
           <p class="deck-story">
@@ -534,13 +566,13 @@
       </section>
 
       <!-- 13 GA section -->
-      <section class="deck-slide deck-slide--thanks" data-slide hidden aria-label="Slide 13 · 03 GA">
+      <section class="deck-slide deck-slide--thanks" data-slide hidden aria-label="Slide 14 · 03 GA">
         <p class="deck-tag deck-tag--spacer" aria-hidden="true">&nbsp;</p>
         <h2 class="deck-h1 deck-h1--accent">03 GA</h2>
       </section>
 
       <!-- 14 GA -->
-      <section class="deck-slide" data-slide hidden aria-label="Slide 14 · GA rebuild">
+      <section class="deck-slide" data-slide hidden aria-label="Slide 15 · GA rebuild">
         <p class="deck-tag">03 GA</p>
         <h2 class="deck-h2">Rebuild the stack underneath: new vendors, a real editor</h2>
         <p class="deck-story">
@@ -549,14 +581,14 @@
         </p>
         <ul class="deck-bullets">
           <li>
-            <strong>Switch to Picsart</strong> — lower unit cost at scale and widen generation capability
+            <strong>Switch to Picsart</strong> — lowered unit cost at scale and widened generation capability
           </li>
           <li>
-            <strong>Adobe Express editing</strong> — professional-grade control inside Creator Studio, beyond Beta’s light editor;
-            the integration also opened opportunities and integrations across other parts of Kajabi
+            <strong>Adobe Express editing</strong> — added professional-grade editing inside Creator Studio, beyond Beta’s light editor,
+            and opened integrations across other parts of Kajabi
           </li>
           <li>
-            <strong>Generation status messaging</strong> — toasts (and optional email) keep creators informed as assets finish
+            <strong>Generation status messaging</strong> — kept creators informed with toasts (and optional email) as assets finished
           </li>
         </ul>
         <div class="deck-media-row deck-media-row--3">
@@ -605,8 +637,83 @@
         </div>
       </section>
 
+      <!-- 14b Trust -->
+      <section class="deck-slide" data-slide hidden aria-label="Slide 16 · Designing AI people can trust">
+        <p class="deck-tag">03 GA · Trust</p>
+        <h2 class="deck-h2">Designing AI people can trust</h2>
+        <div class="deck-split deck-split--media">
+          <div class="deck-split-copy">
+            <ul class="deck-bullets">
+              <li><strong>Assistive, not autonomous</strong> — creators could edit or remove anything the AI made, including transcript highlights. The person stays the author.</li>
+              <li><strong>No prompt-writing</strong> — AI started from creators’ own content, so the output sounded like them.</li>
+              <li><strong>Transparent status and recovery</strong> — loading, progress, success, error, and retry states, because with 37+ media types generating, silence read as failure.</li>
+              <li><strong>Tell me when it’s ready</strong> — toasts like “3 of 4 files ready” (plus optional email) brought creators back when the work was done.</li>
+            </ul>
+            <p class="deck-quiet">These became Kajabi’s first AI pattern library, reused across products and raising the quality bar for its AI.</p>
+          </div>
+          <div class="deck-trust-media">
+            <figure class="deck-media deck-media--thumb">
+              <button
+                type="button"
+                class="case-media-trigger"
+                data-deck-media-expand
+                data-media-type="image"
+                data-media-src="./assets/cs-d1-highlights.webp?v=w1"
+                data-media-alt="Creator Studio — AI-highlighted transcript passages the creator can add to or remove"
+                aria-label="View editable AI highlights larger"
+              >
+                <img src="./assets/cs-d1-highlights.webp?v=w1" alt="" loading="lazy" />
+              </button>
+              <figcaption>Editable AI highlights</figcaption>
+            </figure>
+            <figure class="deck-media deck-media--thumb">
+              <button
+                type="button"
+                class="case-media-trigger"
+                data-deck-media-expand
+                data-media-type="image"
+                data-media-src="./assets/cs-ga-retry.webp?v=1"
+                data-media-alt="Creator Studio — ready files available while others process; one failed file shows an error with a Retry button"
+                aria-label="View partial results and retry larger"
+              >
+                <img src="./assets/cs-ga-retry.webp?v=1" alt="" loading="lazy" />
+              </button>
+              <figcaption>Partial results + retry</figcaption>
+            </figure>
+            <figure class="deck-media deck-media--thumb">
+              <button
+                type="button"
+                class="case-media-trigger"
+                data-deck-media-expand
+                data-media-type="image"
+                data-media-src="./assets/cs-ga-outage.webp?v=1"
+                data-media-alt="Creator Studio — banner explaining the generation system is down and files will resume automatically"
+                aria-label="View outage banner larger"
+              >
+                <img src="./assets/cs-ga-outage.webp?v=1" alt="" loading="lazy" />
+              </button>
+              <figcaption>Outage → auto-resume</figcaption>
+            </figure>
+            <figure class="deck-media deck-media--thumb">
+              <button
+                type="button"
+                class="case-media-trigger"
+                data-deck-media-expand
+                data-media-type="image"
+                data-media-src="./assets/cs-ga-error.webp?v=1"
+                data-media-alt="Creator Studio — generated email with an inline error, Regenerate button, and thumbs up/down feedback"
+                aria-label="View error and regenerate larger"
+              >
+                <img src="./assets/cs-ga-error.webp?v=1" alt="" loading="lazy" />
+              </button>
+              <figcaption>Error → regenerate + feedback</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
       <!-- 15 Outcome -->
-      <section class="deck-slide" data-slide hidden aria-label="Slide 15 · Outcome">
+      <section class="deck-slide" data-slide hidden aria-label="Slide 17 · Outcome">
         <p class="deck-tag">After GA</p>
         <h2 class="deck-h2">Outcome</h2>
         <div class="deck-stats">
@@ -628,7 +735,7 @@
       </section>
 
       <!-- 16 What's next -->
-      <section class="deck-slide" data-slide hidden aria-label="Slide 16 · What's next">
+      <section class="deck-slide" data-slide hidden aria-label="Slide 18 · What's next">
         <p class="deck-tag">What's next</p>
         <h2 class="deck-h2">Once creators can build the funnel, how do we make it work automatically?</h2>
         <ul class="deck-bullets">
@@ -642,7 +749,7 @@
       </section>
 
       <!-- 17 Reflection -->
-      <section class="deck-slide" data-slide hidden aria-label="Slide 17 · Reflection">
+      <section class="deck-slide" data-slide hidden aria-label="Slide 19 · Reflection">
         <p class="deck-tag">Reflection</p>
         <h2 class="deck-h2">What worked · what I’d change</h2>
         <div class="deck-body">
@@ -659,27 +766,73 @@
             <li>Test editing-control needs earlier — we replaced the light editor with Adobe Express at GA</li>
             <li>Create dashboards to see insights from week 1: activation, completion, repeat use</li>
           </ul>
+          <aside class="case-today" aria-label="If I built this today">
+            <p class="case-today-label">If I built this today</p>
+            <p>I’d build the editor as a working prototype in code with Claude in week one, and put it in front of creators before we picked a vendor. Beta feedback showed the light editor wasn’t enough, so we replaced it at GA. A real prototype would have shown that months earlier.</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 19b How I work -->
+      <section class="deck-slide" data-slide hidden aria-label="Slide 20 · How I work">
+        <p class="deck-tag">How I work</p>
+        <h2 class="deck-h2">How I work with AI, and with teams</h2>
+        <div class="deck-cols">
+          <div class="deck-card">
+            <p class="deck-card-label">With AI: explore fast, decide together</p>
+            <ul class="deck-bullets">
+              <li><strong>Explore in code, decide in Figma</strong> — AI agents test directions fast; the team picks and refines the best together</li>
+              <li><strong>Shared Claude Skills</strong> — one set of rules for how we work and what good looks like</li>
+              <li><strong>Ask “is it worth building?”</strong> — real problem, fits the product, do we need it?</li>
+            </ul>
+          </div>
+          <div class="deck-card">
+            <p class="deck-card-label">With teams</p>
+            <ul class="deck-bullets">
+              <li><strong>Align with evidence, not opinion</strong> — data moved the team from clip to funnel</li>
+              <li><strong>Share brains</strong> — pairing, brainstorms, critiques, and workshops with PM and eng</li>
+              <li><strong>Partner beyond pixels</strong> — strategy, pricing, vendors, and creator demos with PM and PMM</li>
+            </ul>
+          </div>
+          <div class="deck-card">
+            <p class="deck-card-label">How I build</p>
+            <ul class="deck-bullets">
+              <li><strong>Prototype in code, not just mockups</strong> — so teams react to real behavior and edge cases</li>
+              <li><strong>Check the AI’s work</strong> — facts, numbers, and voice verified before anything ships</li>
+            </ul>
+          </div>
         </div>
       </section>
 
       <!-- 18 AI thoughts -->
-      <section class="deck-slide" data-slide hidden aria-label="Slide 18 · Thoughts on AI">
+      <section class="deck-slide" data-slide hidden aria-label="Slide 21 · Thoughts on AI">
         <p class="deck-tag">Appendix</p>
         <h2 class="deck-h2">My thoughts on AI</h2>
         <ul class="deck-bullets">
-          <li><strong>A tool, not a replacement.</strong> AI is a great tool — and it should stay a tool, not a replacement for the human brain. Anything the model wrote or highlighted had to stay editable, because AI was never meant to be the final content producer. The person stays the author and makes the final call.</li>
-          <li><strong>Best for getting started.</strong> AI is most helpful when it helps you do something you don’t know how to do yet — getting information, exploring ideas, and getting a first draft started.</li>
-          <li><strong>Strong at language tasks.</strong> It’s genuinely useful for writing text, summarizing context, capturing the main idea, and analyzing data.</li>
-          <li><strong>Weaker at complex, detail-heavy work.</strong> It’s less helpful on complex tasks that require many details.</li>
-          <li><strong>Words are the friction.</strong> AI has to be instructed with words, but sometimes an action is much faster than putting it into words — and clarifying what to do, and what <em>not</em> to do, can take a lot of extra words. Good AI products shouldn’t force people to become prompt writers: they should use the context people already have, offer guided choices, and let people edit directly.</li>
-          <li><strong>It can be confidently wrong.</strong> AI can sound right and still be wrong, so a human has to verify what’s true.</li>
-          <li><strong>Only as good as its input.</strong> A generic prompt in gets generic output out; a creator’s own long-form content in gets output in their voice.</li>
-          <li><strong>AI drafts, humans judge.</strong> AI can offer drafts, options, and speed — but it doesn’t know your audience, your business, or your taste. The human still brings the judgment, the voice, and the responsibility for what ships.</li>
+          <li>A tool, not a replacement.</li>
+          <li>Best for getting started.</li>
+          <li>Strong at language tasks.</li>
+          <li>Words are the friction.</li>
+          <li>It can be confidently wrong.</li>
+          <li>Only as good as its input.</li>
+          <li>AI drafts, humans judge.</li>
+          <li>Automation needs an override.</li>
         </ul>
+        <aside class="deck-notes" data-deck-notes hidden>
+          <p class="deck-notes-label">Speaker notes</p>
+          <p><strong>A tool, not a replacement.</strong> AI is a great tool — and it should stay a tool, not a replacement for the human brain. Anything the model wrote or highlighted had to stay editable, because AI was never meant to be the final content producer. The person stays the author and makes the final call.</p>
+          <p><strong>Best for getting started.</strong> AI is most helpful when it helps you do something you don’t know how to do yet — getting information, exploring ideas, and getting a first draft started.</p>
+          <p><strong>Strong at language tasks.</strong> It’s genuinely useful for writing text, summarizing context, capturing the main idea, and analyzing data.</p>
+          <p><strong>Words are the friction.</strong> AI has to be instructed with words, but sometimes an action is much faster than putting it into words — and clarifying what to do, and what <em>not</em> to do, can take a lot of extra words. Good AI products shouldn’t force people to become prompt writers: they should use the context people already have, offer guided choices, and let people edit directly.</p>
+          <p><strong>It can be confidently wrong.</strong> AI can sound right and still be wrong, so a human has to verify what’s true.</p>
+          <p><strong>Only as good as its input.</strong> A generic prompt in gets generic output out; a creator’s own long-form content in gets output in their voice.</p>
+          <p><strong>AI drafts, humans judge.</strong> AI can offer drafts, options, and speed — but it doesn’t know your audience, your business, or your taste. The human still brings the judgment, the voice, and the responsibility for what ships.</p>
+          <p><strong>Automation needs an override.</strong> The best automation removes manual steps, but people still need a way to pause it and a way to step in by hand. Open Loops has an auto-capture switch that truly stops capture, plus a one-word /mt command for what automation misses.</p>
+        </aside>
       </section>
 
-      <!-- 19 Thank you -->
-      <section class="deck-slide deck-slide--thanks" data-slide hidden aria-label="Slide 19 · Thank you">
+      <!-- 21 Thank you -->
+      <section class="deck-slide deck-slide--thanks" data-slide hidden aria-label="Slide 22 · Thank you">
         <p class="deck-tag deck-tag--spacer" aria-hidden="true">&nbsp;</p>
         <h2 class="deck-h1">Thank you.</h2>
         <p class="deck-meta">

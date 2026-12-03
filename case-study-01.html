@@ -183,18 +183,18 @@
             <li><a href="#outcome" data-nav-link>Outcome</a></li>
             <li><a href="#future" data-nav-link>What's next</a></li>
             <li><a href="#reflection" data-nav-link>Reflection</a></li>
-            <li><a href="#ai-thoughts" data-nav-link>How I work with AI</a></li>
+            <li><a href="#ai-thoughts" data-nav-link>How I work</a></li>
           </ul>
         </nav>
 
         <div class="case-content">
           <section class="case-block reveal" id="role" data-reveal data-delay="1" data-section>
-            <h2>My role &amp; constraints</h2>
+            <h2>My role &amp; risks</h2>
                 <p><strong>Senior Product Designer, design lead</strong> — end-to-end on a net-new product line, from problem framing through pre-beta, beta, and GA. Co-authored the Creator Studio strategy with PM and PMM. Cross-functional team of 11: 1 designer, 1 PM, 1 PMM, 2 researchers, 5 eng, 1 QA.</p>
                             <details class="case-accordion case-deeper">
               <summary class="case-accordion-summary">
                 <span class="case-accordion-title">Go deeper: what I owned</span>
-                <span class="case-accordion-meta">Owned · co-led with PM · constraints</span>
+                <span class="case-accordion-meta">Owned · co-led with PM · risks</span>
                 <span class="case-accordion-icon" aria-hidden="true"></span>
               </summary>
               <div class="case-accordion-body">
@@ -202,22 +202,23 @@
                 <ul class="case-constraints">
                   <li>End-to-end design across pre-beta, beta, and GA</li>
                   <li><strong>Assistive AI — not autonomous AI.</strong> I drove the principle that creators must be able to edit what AI created or highlighted (including transcript highlights), so the model stayed a tool they could work with and tweak — never the ultimate content producer.</li>
-                  <li><strong>Creator sessions</strong> — I ran sessions with creators (on top of formal studies with Research). Findings informed the roadmap, including <strong>YouTube import</strong>, because creators' best footage already lived there, not only on their desktop.</li>
-                  <li><strong>Created Kajabi’s first AI Design System patterns, where none existed for a tool like Creator Studio.</strong> Designed net-new components: <strong>AI intake</strong> — one flow for video, audio, blog, PDF, web page, and YouTube import, without prompt-engineering; <strong>generation states</strong> — loading, progress, success, error, and retry for long-running AI jobs; <strong>async toasts</strong> — “3 of 4 files ready” with a CTA back to the project; <strong>editable AI outputs</strong> — every AI highlight/output can be added, removed, or edited (assistive, not autonomous); and a <strong>media-type picker</strong> — selecting from 37+ generated output types. These patterns were later reused across Kajabi’s AI surfaces.</li>
-                  <li>Co-ran 4 research studies and creator interviews with Research, PMM, and PM; co-wrote interview scripts and synthesized findings into design direction</li>
+                  <li><strong>Led user interviews and creator sessions</strong> — on top of formal studies with Research, and demoed Creator Studio with my PM to several hundred creators at Kajabi’s annual creator conference (Kajabi Hero Live). Findings informed the roadmap, including <strong>YouTube import</strong>, because creators' best footage already lived there, not only on their desktop.</li>
+                  <li><strong>Created Kajabi’s first AI pattern library, where none existed for a tool like Creator Studio.</strong> Designed net-new components: <strong>AI intake</strong> — one flow for video, audio, blog, PDF, web page, and YouTube import, without prompt-engineering; <strong>generation states</strong> — loading, progress, success, error, and retry for long-running AI jobs; <strong>async toasts</strong> — “3 of 4 files ready” with a CTA back to the project; <strong>editable AI outputs</strong> — every AI highlight/output can be added, removed, or edited (assistive, not autonomous); and a <strong>media-type picker</strong> — selecting from 37+ generated output types. These patterns were later reused across Kajabi’s AI surfaces.</li>
+                  <li>Co-ran 4 research studies with Research, PMM, and PM; co-wrote interview scripts and synthesized findings into design direction</li>
                 </ul>
                 <p><strong>What I co-led with PM:</strong></p>
                 <ul class="case-constraints">
-                  <li>Product strategy (co-authored) and roadmap prioritization — including the pre-beta → beta scope pivot</li>
-                  <li>Formal user research with Research, PMM, and PM — prioritized questions and translated findings into roadmap direction</li>
+                  <li>Product strategy (co-authored) and roadmap — influenced the clip → funnel pivot between pre-beta and beta</li>
+                  <li>Survey research questions with Research, PMM, and PM across 4 studies — and translated findings into roadmap direction</li>
+                  <li>Evaluated and integrated vendors — Pictory → Picsart, Adobe Express</li>
                   <li>Pricing model — 1 free project per month plus paid usage, Kajabi's first paid AI add-on</li>
                 </ul>
-                <p><strong>Constraints:</strong></p>
+                <p><strong>Risks:</strong></p>
                 <ul class="case-constraints">
-                  <li>Net-new product line — no codebase precedent, no DS components, no patterns for AI-rich-input flows</li>
-                  <li>Creator skill range from total novice to seasoned marketer — the flow had to serve both</li>
-                  <li>Pre-beta → beta pivot meant re-scoping mid-flight without losing team momentum</li>
-                  <li>Third-party video tooling — transcription, clipping, and light edits ran through Pictory, so depth was capped by what the vendor could do</li>
+                  <li><strong>Inconsistent AI UX</strong> — a net-new product line with no AI pattern library, design system components, or codebase precedent to build on</li>
+                  <li><strong>Losing novices or experts</strong> — creators ranged from total novice to seasoned marketer, and one flow had to serve both</li>
+                  <li><strong>Vendor limits</strong> — transcription, clipping, and light edits ran through Pictory, which capped editing depth and unit price</li>
+                  <li><strong>Losing momentum in a mid-flight re-scope</strong> — the pre-beta → beta pivot from social clip to marketing funnel</li>
                 </ul>
               </div>
             </details>
@@ -390,8 +391,7 @@
                       loop
                       playsinline
                       preload="metadata"
-                      aria-hidden="true"
-                    ></video>
+                      aria-hidden="true"></video>
                   </button>
                 </figure>
 
@@ -511,7 +511,7 @@
                             <aside class="case-feedback reveal" data-reveal id="feedback-1" aria-label="User findings after Decision 1" style="margin-top: clamp(28px, 4vw, 40px)">
                 <p class="case-feedback-label">Findings 01 · after Pre-beta</p>
                 <p class="case-feedback-takeaway">Repurposing was validated, but a social clip was too small a slice of the problem.</p>
-                <p class="case-feedback-synthesis">I ran creator sessions after pre-beta. What surfaced next reframed the product:</p>
+                <p class="case-feedback-synthesis">I ran creator sessions after pre-beta with several hundred creators at Kajabi’s annual creator conference (Kajabi Hero Live). What surfaced next reframed the product:</p>
                 <ul class="case-constraints case-feedback-list">
                   <li><strong>Give me the whole funnel, not just a clip</strong> — matched earlier demand: <strong>61%</strong> wanted AI support designing funnels, automations, and pricing.</li>
                   <li><strong>Let me pull from YouTube</strong> — best footage already lived there; that finding drove YouTube import in Beta.</li>
@@ -531,7 +531,7 @@
                 </header>
                 <div class="case-decision-body">
                 <p><strong>The decision:</strong> stop treating Creator Studio as a video tool. A better clip didn’t solve the real problem: creators struggled to <em>market</em>, and marketing is a funnel, not a format. So Beta let creators turn one source video into <strong>37+ media types</strong>, pull footage from <strong>YouTube</strong>, and search their course library. More AI meant more cost, so Beta also brought Kajabi’s <strong>first AI pricing</strong>: to cover generation costs, prove creators would pay before GA, and open a new revenue line. The trade-off was scope; the payoff was aiming at the business problem, not just the editing one.</p>
-                <p class="case-decision-vignette"><strong>Disagreement:</strong> Eng and product could have kept deepening the clip editor. I argued a better clip still left creators with nothing to send. We widened to funnel assets instead — more scope, clearer business problem.</p>
+                <p class="case-decision-vignette"><strong>Disagreement:</strong> Eng and product could have kept deepening the clip editor. I argued a better clip still left creators with nothing to send. <strong>How I aligned the team:</strong> I went back to the evidence we’d bet on — earn = stay. 70% of churned creators never earned, and gaining 1 contact every 30 days meant 65% lower churn. Creators needed tools that convert. We widened to funnel assets instead — more scope, clearer business problem.</p>
 
                 <figure class="case-paths reveal" data-reveal aria-label="Paths considered after Findings 01">
                   <p class="case-paths-label">Paths considered</p>
@@ -580,8 +580,7 @@
                       loop
                       playsinline
                       preload="metadata"
-                      aria-hidden="true"
-                    ></video>
+                      aria-hidden="true"></video>
                   </button>
                 </figure>
 
@@ -695,8 +694,7 @@
                           loop
                           playsinline
                           preload="metadata"
-                          aria-hidden="true"
-                        ></video>
+                          aria-hidden="true"></video>
                       </button>
                     </figure>
                     <aside class="case-segments case-segments--page-bg case-pricing-segments" aria-label="Pricing model">
@@ -856,6 +854,68 @@
                       </button>
                     </figure>
                   </div>
+                  <div class="case-feature">
+                    <div class="case-feature-text">
+                      <h4>Recovery when generation fails</h4>
+                      <p><strong>Why:</strong> long AI jobs fail in different ways, and each needed an honest, recoverable state. <strong>Partial results</strong> stay usable while one failed file gets its own <strong>Retry</strong>; a <strong>system outage</strong> banner explains the problem and files <strong>resume automatically</strong>; a failed generation shows an inline error with <strong>Regenerate</strong> plus thumbs up/down feedback. Errors use an icon and text, not color alone.</p>
+                    </div>
+                    <div class="case-feature-media-stack">
+                      <figure class="case-feature-media">
+                        <button
+                          type="button"
+                          class="case-media-trigger"
+                          data-media-expand
+                          data-media-src="./assets/cs-ga-retry.webp?v=1"
+                          data-media-alt="Creator Studio — ready files stay usable while others process; one failed file shows an error with a Retry button"
+                          aria-label="View partial results and retry full size"
+                        >
+                          <img
+                            src="./assets/cs-ga-retry.webp?v=1"
+                            alt="Creator Studio — ready files stay usable while others process; one failed file shows an error with a Retry button"
+                            loading="lazy"
+                            width="1440"
+                            height="944"
+                          />
+                        </button>
+                      </figure>
+                      <figure class="case-feature-media">
+                        <button
+                          type="button"
+                          class="case-media-trigger"
+                          data-media-expand
+                          data-media-src="./assets/cs-ga-outage.webp?v=1"
+                          data-media-alt="Creator Studio — banner explaining the generation system is down and files will resume automatically"
+                          aria-label="View the outage banner full size"
+                        >
+                          <img
+                            src="./assets/cs-ga-outage.webp?v=1"
+                            alt="Creator Studio — banner explaining the generation system is down and files will resume automatically"
+                            loading="lazy"
+                            width="1440"
+                            height="944"
+                          />
+                        </button>
+                      </figure>
+                      <figure class="case-feature-media">
+                        <button
+                          type="button"
+                          class="case-media-trigger"
+                          data-media-expand
+                          data-media-src="./assets/cs-ga-error.webp?v=1"
+                          data-media-alt="Creator Studio — generated email with an inline error, Regenerate button, and thumbs up/down feedback"
+                          aria-label="View the error and regenerate screen full size"
+                        >
+                          <img
+                            src="./assets/cs-ga-error.webp?v=1"
+                            alt="Creator Studio — generated email with an inline error, Regenerate button, and thumbs up/down feedback"
+                            loading="lazy"
+                            width="1440"
+                            height="944"
+                          />
+                        </button>
+                      </figure>
+                    </div>
+                  </div>
                 </div>
                   </div>
                 </details>
@@ -921,27 +981,27 @@
 
                 <ul class="case-roadmap">
                   <li class="case-roadmap-item">
-                    <h4>Auto-syndication &amp; scheduling (activation + revenue)</h4>
+                    <h4 role="heading" aria-level="3">Auto-syndication &amp; scheduling (activation + revenue)</h4>
                     <p>Publish and schedule generated posts to a creator's social channels from Creator Studio, using the <strong>Adobe SDK</strong> for scheduling.</p>
                   </li>
                   <li class="case-roadmap-item">
-                    <h4>Performance analytics (Retention + GMV)</h4>
+                    <h4 role="heading" aria-level="3">Performance analytics (Retention + GMV)</h4>
                     <p>Show which repurposed assets actually convert, closing the loop from generation to GMV.</p>
                   </li>
                   <li class="case-roadmap-item">
-                    <h4>Multi-language repurposing (revenue)</h4>
+                    <h4 role="heading" aria-level="3">Multi-language repurposing (revenue)</h4>
                     <p>Turn one asset into funnels in multiple languages without new filming.</p>
                   </li>
                   <li class="case-roadmap-item">
-                    <h4>Remove filler words (revenue)</h4>
+                    <h4 role="heading" aria-level="3">Remove filler words (revenue)</h4>
                     <p>Auto-strip ums, uhs, and dead air so clips feel polished without manual cleanup.</p>
                   </li>
                   <li class="case-roadmap-item">
-                    <h4>Bulk create projects (revenue)</h4>
+                    <h4 role="heading" aria-level="3">Bulk create projects (revenue)</h4>
                     <p>Select multiple source videos (e.g. 10 lessons) and create 10 projects at once.</p>
                   </li>
                   <li class="case-roadmap-item">
-                    <h4>Video to audio — podcast episodes (revenue)</h4>
+                    <h4 role="heading" aria-level="3">Video to audio — podcast episodes (revenue)</h4>
                     <p>Turn course or coaching video into podcast-ready audio from the same source.</p>
                   </li>
                 </ul>
@@ -959,32 +1019,48 @@
               <li>Test how much editing control creators really need earlier — we had to replace the light editor with Adobe Express at GA.</li>
               <li>Build dashboards for early success signals (activation, completion, repeat use) from week one — don’t wait until launch to start measuring.</li>
             </ul>
-            <p><strong>What I did beyond design:</strong> co-authored strategy and pricing with PM/PMM; co-ran formal research; created Kajabi’s first AI Design System patterns, later reused across its AI surfaces; influenced roadmap calls through disagreement — widening from a clip tool to the full funnel — and helped hold alignment through a mid-flight scope pivot.</p>
+            <p><strong>What I did beyond design:</strong> co-authored strategy and pricing with PM/PMM; co-ran formal research; created Kajabi’s first AI pattern library, later reused across its AI surfaces; influenced roadmap calls through disagreement — widening from a clip tool to the full funnel — and helped hold alignment through a mid-flight scope pivot.</p>
             <aside class="case-today" aria-label="If I built this today">
               <p class="case-today-label">If I built this today</p>
-              <p>I’d build the editor as a working prototype in code with Claude in week one, and put it in front of creators before we picked a vendor. We only learned at GA that the light editor wasn’t enough. A real prototype would have shown it months earlier.</p>
+              <p>I’d build the editor as a working prototype in code with Claude in week one, and put it in front of creators before we picked a vendor. Beta feedback showed the light editor wasn’t enough, so we replaced it at GA. A real prototype would have shown that months earlier.</p>
             </aside>
           </section>
 
           <section class="case-block reveal" id="ai-thoughts" data-reveal data-delay="4" data-section>
-            <h2>How I work with AI</h2>
+            <h2>How I work with AI, and with teams</h2>
+            <p><strong>With AI: explore fast, decide together</strong></p>
             <ul class="case-constraints">
-              <li><strong>Context beats prompting.</strong> The best AI products don’t make people become prompt engineers. They use the material people already have — a creator’s own videos, writing, and voice — plus guided choices and direct editing, so the output sounds like <em>them</em>, not like everyone else.</li>
-              <li><strong>Design for the assist.</strong> Long-running generation, progress, errors, and retry are design problems. So is editability: every AI output should be something a person can tweak, remove, or build on — speed with a review loop, not a black box.</li>
-              <li><strong>AI drafts, humans own it.</strong> AI brings speed and range. The human brings voice, judgment, and responsibility for what ships. That combination is where the leverage is — and it’s the combination I design for.</li>
+              <li><strong>Explore in code, decide in Figma.</strong> AI agents test directions fast; the team picks and refines the best together, then we move back to code. That shared step is where we catch what shouldn’t ship.</li>
+              <li><strong>Shared Claude Skills.</strong> One set of rules for how we work, what good looks like, and what to check, instead of everyone pasting their own long prompts.</li>
+              <li><strong>Ask “is it worth building?”</strong> Does it solve a real problem, does it fit the product, do we even need it? Building is getting easier; deciding what’s worth building isn’t.</li>
+            </ul>
+            <p><strong>With teams</strong></p>
+            <ul class="case-constraints">
+              <li><strong>Align with evidence, not opinion.</strong> Data moved the team from clip to funnel.</li>
+              <li><strong>Share brains.</strong> Pairing, brainstorms, critiques, and workshops with PM and eng.</li>
+              <li><strong>Partner beyond pixels.</strong> Strategy, pricing, vendors, and creator demos with PM and PMM.</li>
+            </ul>
+            <p><strong>How I build</strong></p>
+            <ul class="case-constraints">
+              <li><strong>Prototype in code, not just mockups.</strong> So teams react to real behavior and the edge cases static mocks miss.</li>
+              <li><strong>Check the AI’s work.</strong> Facts, numbers, and voice verified before anything ships.</li>
             </ul>
             <details class="case-accordion case-deeper">
               <summary class="case-accordion-summary">
-                <span class="case-accordion-title">Go deeper: more on how I use AI</span>
-                <span class="case-accordion-meta">4 more principles</span>
+                <span class="case-accordion-title">Go deeper: my thoughts on AI</span>
+                <span class="case-accordion-meta">8 principles</span>
                 <span class="case-accordion-icon" aria-hidden="true"></span>
               </summary>
               <div class="case-accordion-body">
                 <ul class="case-constraints">
+                  <li><strong>Context beats prompting.</strong> The best AI products don’t make people become prompt engineers. They use the material people already have — a creator’s own videos, writing, and voice — plus guided choices and direct editing, so the output sounds like <em>them</em>, not like everyone else.</li>
+                  <li><strong>Design for the assist.</strong> Long-running generation, progress, errors, and retry are design problems. So is editability: every AI output should be something a person can tweak, remove, or build on — speed with a review loop, not a black box.</li>
+                  <li><strong>AI drafts, humans own it.</strong> AI brings speed and range. The human brings voice, judgment, and responsibility for what ships. That combination is where the leverage is — and it’s the combination I design for.</li>
                   <li><strong>Lean in, don’t sit out.</strong> AI is changing how products get designed and built, and I’m here for it. I learn it the way it actually moves — by prototyping with it, shipping with it, and testing each new capability as it lands.</li>
                   <li><strong>AI raises the starting line.</strong> It’s great at first drafts, summarizing, exploring variations, and turning raw material into options fast — so humans can spend their time on the decisions that matter instead of the blank page.</li>
                   <li><strong>Human taste matters more, not less.</strong> As generation gets cheaper, judgment becomes the differentiator: knowing your audience, your business, and what “good” looks like. AI can produce a hundred options; taste picks the one worth shipping.</li>
                   <li><strong>The frontier moves monthly.</strong> What AI is “bad at” this quarter is often a workflow or context problem, not a permanent limit. I’d rather break complex work into steps, give the model better input, verify the output, and keep testing than write AI off.</li>
+                  <li><strong>Automation needs an override.</strong> The best automation removes manual steps, but people still need a way to pause it and a way to step in by hand.</li>
                 </ul>
               </div>
             </details>

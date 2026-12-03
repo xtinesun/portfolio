@@ -5,7 +5,7 @@
   --bg-elevated: #fdfbf7;
   --text: #1e1c19;
   --text-muted: #5c5952;
-  --text-subtle: #877f75;
+  --text-subtle: #6b645b;
   --border: #e3dfd6;
   --border-hover: #ccc8be;
 
@@ -17,8 +17,8 @@
   --accent-glow: color-mix(in srgb, var(--accent) 7%, var(--bg));
 
   /* Terracotta coral — hierarchy & emphasis */
-  --accent-bold: #c95840;
-  --accent-bold-hover: #b04a35;
+  --accent-bold: #a8432e;
+  --accent-bold-hover: #8f3826;
   --accent-bold-soft: color-mix(in srgb, var(--accent-bold) 9%, var(--bg));
   --accent-bold-medium: color-mix(in srgb, var(--accent-bold) 15%, var(--bg));
   --accent-bold-glow: color-mix(in srgb, var(--accent-bold) 8%, var(--bg));
@@ -4191,7 +4191,7 @@ body.page-case .case-hero-mockup .hero-chip:hover .hero-chip-inner {
   font-weight: 400;
   line-height: 1.5;
   letter-spacing: 0;
-  color: color-mix(in srgb, var(--text-muted) 78%, transparent);
+  color: var(--text-muted);
 }
 
 .case-feature-media {

@@ -592,3 +592,40 @@ html.at-intro .rail-nav {
     margin-left: 0;
   }
 }
+
+/* Lab: one project per row, top to bottom (visual left, words right) */
+.lab-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 48px);
+}
+.lab-card {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.lab-card .panel {
+  grid-row: 1 / span 3;
+}
+.lab-card .lab-name {
+  margin-top: 0;
+  align-self: end;
+  padding-top: clamp(8px, 3vw, 40px);
+  font-size: clamp(24px, 2.4vw, 32px);
+}
+.lab-card .lab-hook {
+  max-width: 46ch;
+  font-size: 16px;
+}
+@media (max-width: 860px) {
+  .lab-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lab-card .panel {
+    grid-row: auto;
+  }
+  .lab-card .lab-name {
+    padding-top: 18px;
+  }
+}

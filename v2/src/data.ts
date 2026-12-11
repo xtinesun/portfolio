@@ -91,7 +91,7 @@ export const lab: LabItem[] = [
     name: 'Gesture mode',
     status: 'Live · On-device ML',
     hook: 'Browse this site with your hands: point to move, thumbs up to click, open palm and fist to scroll. Try the ✋ button at the bottom left.',
-    glyph: 'G',
+    video: { src: 'assets/gesture-mode-reel.mp4', poster: 'assets/gesture-mode-reel-poster.jpg', alt: 'Gesture mode: a hand points, clicks and scrolls through this site' },
   },
 ];
 

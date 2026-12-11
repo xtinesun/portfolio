@@ -4,6 +4,7 @@ import { about, contact, intro, lab, principles, projects } from './data';
 import type { LabItem, Project } from './data';
 import { esc, footerHtml, initShell, overlaysHtml, railHtml } from './shell';
 import { initHeadline, initReveal, initVideos } from './motion';
+import { funIcons } from './icons';
 
 const pad = (n: number): string => String(n).padStart(2, '0');
 
@@ -64,9 +65,15 @@ function page(): string {
 
   <main class="content">
     <section class="intro" id="intro" aria-labelledby="intro-title">
-      <p class="eyebrow">${esc(intro.eyebrow)}</p>
       <h1 id="intro-title" class="intro-title" data-fill>${words(intro.lead, 0)} <em>${words(intro.accent, leadCount)}</em></h1>
       <div class="intro-foot">
+        <ul class="fun" aria-label="A few things about me">
+          ${funIcons
+            .map(
+              (f, i) => `<li class="fun-item" style="--i:${i}" tabindex="0" aria-label="${esc(f.label)}">${f.svg}<span class="fun-label">${esc(f.label)}</span></li>`,
+            )
+            .join('')}
+        </ul>
         <a class="intro-arrow" href="#work" aria-label="Jump to work">↓</a>
         <p class="intro-sub">${esc(intro.sub)}</p>
       </div>

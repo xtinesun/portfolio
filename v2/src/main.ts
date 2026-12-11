@@ -45,6 +45,7 @@ function labHtml(item: LabItem): string {
     </div>
     <h3 class="lab-name">${esc(item.name)}</h3>
     <p class="lab-hook">${esc(item.hook)}</p>
+    ${item.link ? `<a class="lab-link" href="${esc(item.link.href)}" target="_blank" rel="noopener">${esc(item.link.label)} <span aria-hidden="true">↗</span></a>` : ''}
   </article>`;
 }
 

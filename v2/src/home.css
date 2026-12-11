@@ -651,3 +651,17 @@ html.at-intro .rail-nav {
   border-radius: 0;
   box-shadow: none;
 }
+
+.lab-link {
+  justify-self: start;
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1.5px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  transition: border-color 0.25s;
+}
+.lab-link:hover {
+  border-color: var(--accent);
+}

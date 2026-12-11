@@ -21,6 +21,8 @@ export interface LabItem {
   /** cover: the video fills the card edge to edge (videos made at the card's 4:3 size). */
   video?: { src: string; poster: string; alt: string; cover?: boolean };
   glyph?: string;
+  /** Optional link under the description, e.g. a live demo. */
+  link?: { href: string; label: string };
 }
 
 export interface Principle {
@@ -87,6 +89,7 @@ export const lab: LabItem[] = [
     status: 'Live · Daily use · AI workflow',
     hook: 'Nothing falls through the cracks, even when your brain moves faster than your tools. When I’m vibe coding across several Claude chats, Open Loops catches every unanswered question and unfinished thread on its own, with the exact line where I stopped, so I can switch tasks and jump right back in. The rule I designed around: the best capture is no capture.',
     video: { src: 'assets/open-loops-reel.mp4', poster: 'assets/open-loops-reel-poster.jpg', alt: 'Open Loops catching unfinished threads' },
+    link: { href: 'https://claude.ai/artifact/68LzWkBbgpQwNwT6qRa5xx', label: 'Try the demo' },
   },
   {
     name: 'Gesture mode',

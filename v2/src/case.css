@@ -52,6 +52,16 @@ body.page-case {
   margin: clamp(64px, 8vw, 120px) var(--side) 0;
 }
 
+/* Header image: the homepage's laptop image, sitting right on the page (Robin Clediere) */
+.case-hero-stage {
+  margin: 0 0 clamp(24px, 4vw, 40px);
+}
+.case-hero-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* Headings in Inter, set tight (Kyson Dana) */
 .case-header h1 {
   font-family: var(--display);

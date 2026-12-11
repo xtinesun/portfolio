@@ -10,6 +10,7 @@ For each ../case-study-0N.html it keeps all the content, media and interactions,
   - points styles and scripts at the shared copies in public/
   - sends links that don't exist in 2.0 to christinenoh.com
   - drops Add to Bag and Personalization from "More projects"
+  - swaps each header visual for the same crisp laptop image used on the homepage
 
 Edit the original case study, then run this again. Don't edit the generated files by hand.
 """
@@ -21,6 +22,13 @@ V2 = Path(__file__).resolve().parent.parent
 ROOT = V2.parent
 PAGES = ["case-study-01.html", "case-study-02.html", "case-study-03.html"]
 SITE = "https://christinenoh.com"
+
+# Header image per case study: the homepage's laptop "stage" image (assets/stage/).
+HEROES = {
+    "case-study-01.html": ("stage-cs.webp", "Creator Studio picking AI-suggested highlights from a video, with the finished social post beside it"),
+    "case-study-02.html": ("stage-ab.webp", "Two email versions side by side, with the A, B and winner split in front"),
+    "case-study-03.html": ("stage-ctd.webp", "Setting up a Comment to DM automation, with the keyword trigger card in front"),
+}
 
 FONTS = (
     '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500'
@@ -47,6 +55,21 @@ def cut(html: str, pattern: str) -> tuple[str, str]:
     return html[: m.start()] + html[m.end() :], m.group(0)
 
 
+def replace_element(html: str, class_name: str, new: str) -> str:
+    """Replace the whole element (with everything nested in it) whose class list includes class_name."""
+    m = re.search(r'<(div|figure)\b[^>]*class="[^"]*\b' + re.escape(class_name) + r'\b[^"]*"[^>]*>', html)
+    if not m:
+        raise SystemExit(f"Element not found: {class_name}")
+    tag = m.group(1)
+    depth, pos = 0, m.start()
+    for t in re.finditer(rf"<(/?){tag}\b[^>]*>", html[m.start():]):
+        depth += -1 if t.group(1) else 1
+        if depth == 0:
+            end = m.start() + t.end()
+            return html[: m.start()] + new + html[end:]
+    raise SystemExit(f"Unclosed element: {class_name}")
+
+
 def build(name: str) -> None:
     html = (ROOT / name).read_text(encoding="utf-8")
 
@@ -71,6 +94,15 @@ def build(name: str) -> None:
         {"id": m.group(1), "label": re.sub(r"<[^>]+>", "", m.group(2)).replace("&amp;", "&").replace("&#39;", "’").replace("'", "’").strip()}
         for m in re.finditer(r'<a href="#([^"]+)" data-nav-link>(.*?)</a>', nav, flags=re.S)
     ]
+
+    # Header visual: the crisp laptop image, like the homepage.
+    img, alt = HEROES[name]
+    html = replace_element(
+        html,
+        "case-hero-mockup",
+        f'<figure class="case-hero-stage reveal" data-reveal><img src="./assets/stage/{img}" alt="{alt}" '
+        'width="2112" height="1320" decoding="async" fetchpriority="high" /></figure>',
+    )
 
     # Scripts and links.
     html = re.sub(r'src="\./(script|media)\.js[^"]*"', r'src="/\1.js"', html)

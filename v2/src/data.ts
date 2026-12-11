@@ -79,7 +79,7 @@ export const lab: LabItem[] = [
     name: 'Audire',
     status: 'In progress · iOS · Voice AI',
     hook: 'Gives AI an ear and a voice through Siri, straight from the iPhone with no extra hardware. Say “Hey Siri, ask Claude,” speak, and hear Claude answer back.',
-    glyph: 'A',
+    video: { src: 'assets/audire-reel.mp4', poster: 'assets/audire-reel-poster.jpg', alt: 'Audire: asking Claude a question through Siri and hearing the answer' },
   },
   {
     name: 'Open Loops',

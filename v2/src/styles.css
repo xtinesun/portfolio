@@ -701,6 +701,10 @@ html[data-grid='on'] .grid-overlay span {
   font-size: 14px;
   color: var(--muted);
 }
+.footer-a11y {
+  flex-basis: 100%;
+  font-size: 13px;
+}
 .footer time {
   color: var(--text);
   font-variant-numeric: tabular-nums;

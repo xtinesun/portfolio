@@ -15,7 +15,7 @@ export const STOPS: Stop[] = [
   { name: 'White', bg: '#ffffff', panel: '#f2f1ef', text: '#111111', muted: '#5f5f5f', line: '#e6e6e6', accent: '#a8432e' },
   { name: 'Cream', bg: '#f8f6f1', panel: '#efe3da', text: '#1e1c19', muted: '#5c5952', line: '#e3dfd6', accent: '#a8432e' },
   { name: 'Sand', bg: '#eee4d4', panel: '#e3d3bd', text: '#241f1a', muted: '#62584c', line: '#d9cbb6', accent: '#9a3c28' },
-  { name: 'Terracotta', bg: '#a8432e', panel: '#b9563f', text: '#fdf5ef', muted: '#f3d2c5', line: '#bd6853', accent: '#ffe2d3' },
+  { name: 'Terracotta', bg: '#a8432e', panel: '#9c3c28', text: '#fdf5ef', muted: '#fbe6dd', line: '#bd6853', accent: '#ffe2d3' },
   { name: 'Charcoal', bg: '#1b1816', panel: '#2a2420', text: '#f3eee8', muted: '#a59d94', line: '#36302b', accent: '#e58a6e' },
   { name: 'Black', bg: '#000000', panel: '#141414', text: '#f5f5f5', muted: '#9a9a9a', line: '#262626', accent: '#e58a6e' },
 ];
@@ -92,6 +92,7 @@ export function initTone(): void {
     thumb.setAttribute('aria-valuenow', String(Math.round(pos * 100)));
     thumb.setAttribute('aria-valuetext', nearestName(pos));
   };
+  pos = Math.round(pos * (STOPS.length - 1)) / (STOPS.length - 1);
   render(false);
 
   const fromPointer = (clientY: number): void => {
@@ -108,9 +109,27 @@ export function initTone(): void {
   track.addEventListener('pointermove', (e) => {
     if (track.hasPointerCapture(e.pointerId)) fromPointer(e.clientY);
   });
+  // Blends smoothly while dragging, then settles on the nearest color, so the page never
+  // rests on an in-between shade with weak contrast.
+  const span = STOPS.length - 1;
+  const snap = (): void => {
+    const from = pos;
+    const to = Math.round(pos * span) / span;
+    if (from === to) return render(true);
+    const t0 = performance.now();
+    const step = (now: number): void => {
+      const k = Math.min((now - t0) / 260, 1);
+      pos = from + (to - from) * (1 - Math.pow(1 - k, 3));
+      render(k === 1);
+      if (k < 1) window.requestAnimationFrame(step);
+    };
+    window.requestAnimationFrame(step);
+  };
   const end = (e: PointerEvent): void => {
-    if (track.hasPointerCapture(e.pointerId)) track.releasePointerCapture(e.pointerId);
+    if (!track.hasPointerCapture(e.pointerId)) return;
+    track.releasePointerCapture(e.pointerId);
     control.classList.remove('is-dragging');
+    snap();
   };
   track.addEventListener('pointerup', end);
   track.addEventListener('pointercancel', end);
@@ -132,11 +151,12 @@ export function initTone(): void {
     { capture: true },
   );
 
-  // Keyboard: arrows nudge, Home/End jump, number keys pick a stop (1 = White … 6 = Black).
+  // Keyboard: arrows move one color, Home/End jump, number keys pick a stop (1 = White … 6 = Black).
   thumb.addEventListener('keydown', (e) => {
-    const step = 1 / (STOPS.length - 1);
-    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') pos = Math.min(1, pos + step / 4);
-    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') pos = Math.max(0, pos - step / 4);
+    const step = 1 / span;
+    const here = Math.round(pos * span);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') pos = Math.min(span, here + 1) * step;
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') pos = Math.max(0, here - 1) * step;
     else if (e.key === 'Home') pos = 0;
     else if (e.key === 'End') pos = 1;
     else if (/^[1-9]$/.test(e.key) && Number(e.key) <= STOPS.length) pos = (Number(e.key) - 1) * step;

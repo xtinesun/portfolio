@@ -815,3 +815,43 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* How I work is its own section, so the side nav can point to it */
+.about {
+  padding-bottom: 0;
+}
+.how-work {
+  padding-block: 100px 120px;
+}
+.how-work .how-label {
+  margin-top: 0;
+}
+
+/* Bigger project images: the laptop grows and bleeds further off the right edge */
+@media (min-width: 861px) {
+  .project .stage {
+    width: 150%;
+    max-width: none;
+    margin-left: -22%;
+  }
+}
+
+/* The hover arrow takes no width, so it never pushes a name onto an extra line */
+.p-arrow {
+  width: 0;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+/* Small four-point diamond before the intro eyebrow */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.eyebrow-mark {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  fill: var(--accent);
+}

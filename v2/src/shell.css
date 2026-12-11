@@ -36,7 +36,7 @@
 }
 .rail-logo {
   display: block;
-  width: 40px;
+  width: 32px;
   color: var(--text);
   transition: transform 0.35s var(--ease);
 }

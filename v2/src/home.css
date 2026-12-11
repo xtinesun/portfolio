@@ -830,9 +830,9 @@ body {
 /* Bigger project images: the laptop grows and bleeds further off the right edge */
 @media (min-width: 861px) {
   .project .stage {
-    width: 150%;
+    width: 132%;
     max-width: none;
-    margin-left: -22%;
+    margin-left: -18%;
   }
 }
 

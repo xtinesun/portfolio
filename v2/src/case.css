@@ -36,6 +36,13 @@ body.page-case {
 .case-layout {
   grid-template-columns: minmax(0, 1fr);
 }
+/* Resume: the page sits centered in the window; the rail only holds the logo and controls there,
+   so it just needs to clear those. */
+body.page-resume .case-wrap.container {
+  width: min(8.5in, calc(100% - 2 * 104px));
+  margin-left: auto;
+  margin-right: auto;
+}
 .case-wrap .back-link,
 .case-toolbar {
   display: none;
@@ -98,6 +105,13 @@ body.page-case {
 @media (max-width: 1080px) {
   .case-wrap.container {
     padding-top: 88px;
+  }
+}
+@media (max-width: 860px) {
+  body.page-resume .case-wrap.container {
+    width: auto;
+    margin-left: var(--gutter);
+    margin-right: var(--gutter);
   }
 }
 

@@ -17,6 +17,8 @@
   --maxw: 1120px;
   --radius: 18px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* The left nav's first item and the intro's first line share this top edge. */
+  --align-top: clamp(150px, 24vh, 260px);
 }
 
 /* ───────── Base ───────── */
@@ -113,7 +115,10 @@ section[id] {
   color: var(--muted);
 }
 .rail-nav {
-  margin-top: 56px;
+  position: absolute;
+  /* -4px lines up the text of "Intro" with the eyebrow text (different line heights). */
+  top: calc(var(--align-top) - 4px);
+  left: 28px;
   display: grid;
   gap: 2px;
 }
@@ -316,8 +321,8 @@ html[data-grid='on'] .grid-overlay span {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding-block: 120px 64px;
+  justify-content: flex-start;
+  padding-block: var(--align-top) 64px;
 }
 .eyebrow {
   font-size: 13px;

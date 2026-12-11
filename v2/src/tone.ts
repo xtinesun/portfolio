@@ -11,9 +11,9 @@ interface Stop {
   accent: string;
 }
 
-// White and Black are true monochrome: their accent is the text color, so there's no terracotta.
+// Black is true monochrome: its accent is the text color, so there's no terracotta.
 export const STOPS: Stop[] = [
-  { name: 'White', bg: '#ffffff', panel: '#f2f2f2', text: '#111111', muted: '#5f5f5f', line: '#e6e6e6', accent: '#111111' },
+  { name: 'White', bg: '#ffffff', panel: '#f2f2f2', text: '#111111', muted: '#5f5f5f', line: '#e6e6e6', accent: '#a8432e' },
   { name: 'Cream', bg: '#f8f6f1', panel: '#efe3da', text: '#1e1c19', muted: '#5c5952', line: '#e3dfd6', accent: '#a8432e' },
   { name: 'Sand', bg: '#eee4d4', panel: '#e3d3bd', text: '#241f1a', muted: '#62584c', line: '#d9cbb6', accent: '#9a3c28' },
   { name: 'Terracotta', bg: '#a8432e', panel: '#9c3c28', text: '#fdf5ef', muted: '#fbe6dd', line: '#bd6853', accent: '#ffe2d3' },

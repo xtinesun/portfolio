@@ -415,6 +415,20 @@ html[data-grid='on'] .grid-overlay span {
   white-space: nowrap;
 }
 
+/* Email icon, top right on every page: copies the address */
+.mail-corner {
+  position: fixed;
+  top: 24px;
+  right: 28px;
+  z-index: 45;
+  width: 40px;
+  height: 40px;
+}
+.mail-corner svg {
+  width: 18px;
+  height: 18px;
+}
+
 /* ───────── Responsive ───────── */
 @media (max-width: 1080px) {
   :root {
@@ -449,6 +463,10 @@ html[data-grid='on'] .grid-overlay span {
     top: 16px;
     right: 16px;
     gap: 18px;
+  }
+  .mail-corner {
+    top: 16px;
+    right: 16px;
   }
 }
 @media (max-width: 860px) {

@@ -22,6 +22,7 @@ const SUN = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12"
   { length: 8 },
   (_, i) => `<line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(${i * 45} 12 12)"/>`,
 ).join('')}</g></svg>`;
+const MAIL = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4.5 7l7.5 6 7.5-6" stroke-linejoin="round"/></svg>`;
 const GRID = `<svg viewBox="0 0 24 24" aria-hidden="true">${[6, 10, 14, 18]
   .map((x) => `<line x1="${x}" y1="5" x2="${x}" y2="19"/>`)
   .join('')}</svg>`;
@@ -78,6 +79,8 @@ export function footerHtml(extraClass = ''): string {
 /** Gesture legend + cursor (read by gestures.js) and the copy toast. */
 export function overlaysHtml(opts: { back?: boolean } = {}): string {
   return `
+  <button class="ctl mail-corner" type="button" data-copy-email="${esc(contact.email)}"
+    aria-label="Copy my email address, ${esc(contact.email)}" title="Copy email">${MAIL}</button>
   <div class="gesture-panel" data-gesture-panel hidden>
     <button type="button" class="gesture-panel-close" data-gesture-close aria-label="Close gesture legend">×</button>
     <div data-gesture-live hidden>
@@ -105,7 +108,7 @@ function initCopyEmail(): void {
       try {
         await navigator.clipboard.writeText(email);
         if (toast) {
-          toast.textContent = 'Email copied';
+          toast.textContent = `${email} copied`;
           toast.classList.add('is-on');
           window.setTimeout(() => toast.classList.remove('is-on'), 1800);
         }

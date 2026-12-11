@@ -805,3 +805,13 @@ body {
   width: 100%;
   height: auto;
 }
+
+/* Wider text column for each project */
+.project {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+@media (max-width: 860px) {
+  .project {
+    grid-template-columns: 1fr;
+  }
+}

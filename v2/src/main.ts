@@ -58,7 +58,7 @@ function projectHtml(p: Project, i: number): string {
   <article class="project" id="${p.id}" data-reveal>
     <div class="p-copy">
       <p class="p-num">${pad(i + 1)}</p>
-      <h3 class="p-name">${esc(p.name)}</h3>
+      <h3 class="p-name"><a href="${esc(p.href)}">${esc(p.name)}<span class="p-arrow" aria-hidden="true">↗</span></a></h3>
       <p class="p-meta">${esc(p.role)} <span>·</span> ${esc(p.years)}</p>
       <p class="p-title">${esc(p.title)}</p>
       <p class="p-hook">${esc(p.hook)}</p>

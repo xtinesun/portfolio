@@ -485,6 +485,37 @@ html[data-grid='on'] .grid-overlay span {
   line-height: 1;
   letter-spacing: -0.06em;
 }
+.p-name a {
+  text-decoration: none;
+  background: linear-gradient(var(--accent), var(--accent)) 0 92% / 0% 2px no-repeat;
+  transition: color 0.3s var(--ease), background-size 0.5s var(--ease);
+}
+.p-name a:hover,
+.p-name a:focus-visible {
+  color: var(--accent);
+  background-size: 100% 2px;
+}
+.p-arrow {
+  display: inline-block;
+  margin-left: 0.12em;
+  font-size: 0.5em;
+  vertical-align: 0.7em;
+  color: var(--accent);
+  opacity: 0;
+  transform: translate(-6px, 6px);
+  transition: opacity 0.3s var(--ease), transform 0.4s var(--ease);
+}
+.p-name a:hover .p-arrow,
+.p-name a:focus-visible .p-arrow {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  .p-arrow {
+    opacity: 1;
+    transform: none;
+  }
+}
 .p-meta {
   margin-top: 12px;
   font-size: 14px;

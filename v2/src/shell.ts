@@ -50,7 +50,7 @@ export function railHtml(items: NavItem[], opts: { nameHref: string; back?: { hr
   <div class="grid-overlay" aria-hidden="true">${'<span></span>'.repeat(12)}</div>`;
 }
 
-/** Top-right links (Kyson Dana's header). Case study pages only. */
+/** Top-right links (Kyson Dana's header). Not used right now; kept in case they come back. */
 export function toplinksHtml(): string {
   return `
   <nav class="toplinks" aria-label="Contact">

@@ -18,9 +18,6 @@ html:root {
   --font-sans: var(--sans);
   --font-serif: var(--serif);
 
-  /* Robin Clediere's spacing: one 960px column, centered, equal margins.
-     The side rail sits in the left margin. */
-  --side: max(calc(var(--rail) + 16px), calc((100vw - 960px) / 2));
 }
 
 body.page-case {
@@ -29,16 +26,18 @@ body.page-case {
 }
 
 /* Layout */
+/* Full page width: from the side rail to the right edge */
 .case-wrap.container {
   width: auto;
-  margin-left: var(--side);
-  margin-right: var(--side);
+  margin-left: calc(var(--rail) + var(--gutter));
+  margin-right: var(--gutter);
   padding-top: calc(var(--align-top) - 10px);
 }
 .case-layout {
   grid-template-columns: minmax(0, 1fr);
 }
-.case-wrap .back-link {
+.case-wrap .back-link,
+.case-toolbar .btn--deck {
   display: none;
 }
 /* Top links scroll away with the page so they never sit on top of the text */
@@ -49,7 +48,7 @@ body.page-case {
   justify-content: flex-end;
 }
 .case-footer {
-  margin: clamp(64px, 8vw, 120px) var(--side) 0;
+  margin: clamp(64px, 8vw, 120px) var(--gutter) 0 calc(var(--rail) + var(--gutter));
 }
 
 /* Header image: the homepage's laptop image, sitting right on the page (Robin Clediere) */

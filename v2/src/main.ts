@@ -37,15 +37,33 @@ function labHtml(item: LabItem): string {
   const visual = item.video
     ? `<video class="lab-media${item.video.cover ? ' lab-media--cover' : ''}" muted loop playsinline preload="none" poster="${esc(item.video.poster)}" aria-label="${esc(item.video.alt)}" data-autoplay><source src="${esc(item.video.src)}" type="video/mp4" /></video>`
     : `<span class="lab-glyph" aria-hidden="true">${esc(item.glyph ?? '')}</span>`;
+  const more = item.more?.length
+    ? `<details class="lab-more">
+        <summary>Read more <span class="lab-more-icon" aria-hidden="true"></span></summary>
+        <dl>${item.more.map((m) => `<div><dt>${esc(m.title)}</dt><dd>${esc(m.body)}</dd></div>`).join('')}</dl>
+      </details>`
+    : '';
+  const link = item.link
+    ? `<a class="lab-link" href="${esc(item.link.href)}" target="_blank" rel="noopener">${esc(item.link.label)} <span aria-hidden="true">↗</span></a>`
+    : '';
+  const tryGesture = item.tryGesture
+    ? `<button type="button" class="lab-link lab-try" data-gesture-toggle aria-pressed="false" data-label-off="Try the beta" data-label-on="Turn off gesture mode"><span data-gesture-toggle-label>Try the beta</span></button>
+       <p class="lab-note lab-note--desktop">Uses your camera. Video stays on your device and is never uploaded. Press Esc to stop.</p>
+       <p class="lab-note lab-note--mobile">Best on a laptop or desktop with a webcam. Open this page there to try it.</p>`
+    : '';
   return `
   <article class="lab-card" data-reveal>
     <div class="panel panel--lab">
       <span class="peek" aria-hidden="true"><span>${esc(item.status)}</span></span>
       <div class="lab-visual">${visual}</div>
     </div>
-    <h3 class="lab-name">${esc(item.name)}</h3>
-    <p class="lab-hook">${esc(item.hook)}</p>
-    ${item.link ? `<a class="lab-link" href="${esc(item.link.href)}" target="_blank" rel="noopener">${esc(item.link.label)} <span aria-hidden="true">↗</span></a>` : ''}
+    <div class="lab-text">
+      <p class="lab-status">${esc(item.status)}</p>
+      <h3 class="lab-name">${esc(item.name)}</h3>
+      <p class="lab-hook">${esc(item.hook)}</p>
+      ${more}
+      <div class="lab-actions">${link}${tryGesture}</div>
+    </div>
   </article>`;
 }
 
@@ -78,8 +96,7 @@ function page(): string {
 
     <section class="lab" id="lab" aria-labelledby="lab-title">
       <div class="head" data-reveal>
-        <h2 id="lab-title" class="label">Lab</h2>
-        <p class="head-title">Building with <em>Claude</em>.</p>
+        <h2 id="lab-title" class="head-title">Lab: Building with <em>Claude</em>.</h2>
       </div>
       <div class="lab-grid">${lab.map(labHtml).join('')}</div>
     </section>

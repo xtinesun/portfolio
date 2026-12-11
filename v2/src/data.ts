@@ -23,6 +23,10 @@ export interface LabItem {
   glyph?: string;
   /** Optional link under the description, e.g. a live demo. */
   link?: { href: string; label: string };
+  /** "Read more": extra notes that expand under the description. */
+  more?: { title: string; body: string }[];
+  /** Gesture mode: a button that turns it on, right in the card. */
+  tryGesture?: boolean;
 }
 
 export interface Principle {
@@ -81,21 +85,32 @@ export const lab: LabItem[] = [
   {
     name: 'Audire',
     status: 'Proof of concept · iOS · Voice AI',
-    hook: 'Brings AI agents to the tip of your tongue, without your hands or extra hardware. Say “Hey Siri, ask Claude,” speak, and hear the answer back. Claude is the first agent; Audire is built so you can connect the AI agents you use, with one switch each, and soon compare their answers.',
+    hook: 'Brings AI agents to the tip of your tongue, without your hands or extra hardware. Say “Hey Siri, ask Claude,” speak, and hear the answer back. Claude is the first agent; Audire is built so you can connect the AI agents you use, with one switch each, and soon compare their answers. Already in daily use, like hands-free while driving.',
     video: { src: 'assets/audire-reel.mp4', poster: 'assets/audire-reel-poster.jpg', alt: 'Audire: asking Claude a question through Siri and hearing the answer', cover: true },
+    more: [
+      { title: 'What it taught', body: 'Don’t reinvent the wheel. Siri and Shortcuts already handle the hard parts, and building on them is what makes Audire work. It also means anyone can set it up out of the box. Coding it directly caught a missing “listening” indicator that would normally surface only after real users tried it.' },
+      { title: 'How it’s built', body: 'Feasibility first. The core loop (ask, speak, hear back) was validated in about 3 days in Xcode with Claude, versus the 2–3 weeks it would take with engineering. It started on Meta’s Muse, then switched to Claude when API limits got in the way.' },
+      { title: 'What’s next', body: 'Support for more AI agents and side-by-side comparison of their answers, then designing the full experience in Figma through MCP.' },
+    ],
   },
   {
     name: 'Open Loops',
     status: 'Live · Daily use · AI workflow',
     hook: 'Nothing falls through the cracks, even when your brain moves faster than your tools. When I’m vibe coding across several Claude chats, Open Loops catches every unanswered question and unfinished thread on its own, with the exact line where I stopped, so I can switch tasks and jump right back in. The rule I designed around: the best capture is no capture.',
     video: { src: 'assets/open-loops-reel.mp4', poster: 'assets/open-loops-reel-poster.jpg', alt: 'Open Loops catching unfinished threads' },
-    link: { href: 'https://claude.ai/artifact/68LzWkBbgpQwNwT6qRa5xx', label: 'Try the demo' },
+    link: { href: 'https://claude.ai/artifact/68LzWkBbgpQwNwT6qRa5xx', label: 'Try it live' },
+    more: [
+      { title: 'What it taught', body: 'The best capture is no capture. Every manual step to log a thought breaks flow, so the list fills itself: Claude logs unanswered questions, git flags unpushed code, and a note becomes a to-do in one keystroke. Automation still needs an override: a one-word /mt command saves what auto-capture misses, and a switch pauses it entirely.' },
+      { title: 'How it’s built', body: 'Concept to a live desktop and mobile app in about an hour with Claude, then 30+ iterations of daily use. Each change came from friction felt in real use: “Mid-thought” above WIP, done items greyed until midnight, one ⋯ menu per row, undo everything.' },
+      { title: 'What’s next', body: 'Grok Build (previously Cursor) chat capture, reminders that pop up when work is parked, and a shareable version.' },
+    ],
   },
   {
     name: 'Gesture mode',
     status: 'Live · On-device ML',
-    hook: 'Browse this site with your hands: point to move, thumbs up to click, open palm and fist to scroll. Try the ✋ button at the bottom left.',
+    hook: 'Browse this site with your hands: point to move, thumbs up to click, open palm to scroll down, fist to scroll up. Hand tracking runs entirely on your device.',
     video: { src: 'assets/gesture-mode-reel.mp4', poster: 'assets/gesture-mode-reel-poster.jpg', alt: 'Gesture mode: a hand points, clicks and scrolls through this site', cover: true },
+    tryGesture: true,
   },
 ];
 

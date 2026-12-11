@@ -65,7 +65,7 @@ export function footerHtml(extraClass = ''): string {
   <footer class="footer ${extraClass}">
     <p>Designed in Figma, built with Claude and Cursor in Irvine, CA.</p>
     <p>It’s <time data-clock></time> here · © ${new Date().getFullYear()} Christine Noh</p>
-    <p class="footer-a11y">Accessibility checked: all six colors meet WCAG 2.2 AA contrast, with keyboard support, screen reader labels and reduced motion.</p>
+    <p class="footer-a11y">Accessibility checked: WCAG 2.2 AA in every color.</p>
   </footer>`;
 }
 

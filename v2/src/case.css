@@ -49,6 +49,19 @@ body.page-resume .resume-toolbar {
   justify-content: flex-end;
   margin-bottom: 20px;
 }
+/* Secondary (outlined) button */
+body.page-resume .resume-download {
+  background: transparent;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+}
+body.page-resume .resume-download:hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  transform: translateY(-1px);
+}
+body.page-resume .resume-download:focus-visible {
+  outline-color: var(--accent);
+}
 .case-wrap .back-link,
 .case-toolbar {
   display: none;

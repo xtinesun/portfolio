@@ -52,7 +52,7 @@ export const projects: Project[] = [
     stats: ['131 paid in ~2 weeks', '109% of launch goal', '2× usage after pivot'],
     href: './case-study-01.html',
     stage: 'assets/stage/stage-cs-bleed.webp',
-    alt: 'Creator Studio picking AI-suggested highlights from a video, with the finished social post beside it',
+    alt: 'Creator Studio picking AI-suggested highlights from a video',
   },
   {
     id: 'comment-to-dm',

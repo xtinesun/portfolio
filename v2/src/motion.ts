@@ -1,6 +1,17 @@
 const reduceMotion = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Fades sections in as they scroll into view. */
+/** Headline fills in word by word, from faint to full ink (inspired by Kyson Dana's intro). */
+export function initHeadline(): void {
+  const h = document.querySelector<HTMLElement>('[data-fill]');
+  if (!h) return;
+  if (reduceMotion()) {
+    h.classList.add('is-filled');
+    return;
+  }
+  window.requestAnimationFrame(() => window.setTimeout(() => h.classList.add('is-filled'), 250));
+}
+
+/** Sections rise in as they scroll into view; inside a project, text leads and the image follows (inspired by Robin Clediere's). */
 export function initReveal(): void {
   const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
   if (reduceMotion() || !('IntersectionObserver' in window)) {
@@ -16,15 +27,14 @@ export function initReveal(): void {
         }
       });
     },
-    { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+    { rootMargin: '0px 0px -10% 0px', threshold: 0.15 },
   );
   items.forEach((el) => io.observe(el));
 }
 
-/** Plays project videos only while they're on screen, to save battery and data. */
+/** Videos play only while on screen. */
 export function initVideos(): void {
-  const videos = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]');
-  if (reduceMotion()) return; // posters only
+  if (reduceMotion()) return;
   const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => {
@@ -32,12 +42,10 @@ export function initVideos(): void {
         if (e.isIntersecting) {
           if (v.preload === 'none') v.preload = 'auto';
           void v.play().catch(() => undefined);
-        } else {
-          v.pause();
-        }
+        } else v.pause();
       });
     },
     { threshold: 0.35 },
   );
-  videos.forEach((v) => io.observe(v));
+  document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => io.observe(v));
 }

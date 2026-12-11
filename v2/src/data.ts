@@ -1,26 +1,25 @@
 // All site content lives here. Add a project by adding one entry to `projects`.
 
-export type Media =
-  | { kind: 'image'; src: string; alt: string }
-  | { kind: 'video'; src: string; poster: string; alt: string };
-
 export interface Project {
   id: string;
   name: string;
   title: string;
-  tags: string[];
   role: string;
+  years: string;
   hook: string;
   stats: string[];
   href: string;
-  media: Media;
+  /** Transparent "stage" image: screens + detail card, shadows baked in. The page paints the panel color. */
+  stage: string;
+  alt: string;
 }
 
 export interface LabItem {
   name: string;
   status: string;
   hook: string;
-  media?: Media;
+  video?: { src: string; poster: string; alt: string };
+  glyph?: string;
 }
 
 export interface Principle {
@@ -42,56 +41,37 @@ export const projects: Project[] = [
     id: 'creator-studio',
     name: 'Creator Studio',
     title: 'Turning creator content into a marketing funnel',
-    tags: ['Gen AI', '0→1', 'Kajabi'],
-    role: 'Senior Product Designer · 2023–2024',
+    role: 'Senior Product Designer',
+    years: '2023–2024',
     hook: 'Kajabi’s first paid AI product. Creators turn one video or post into a full marketing funnel that still sounds like them.',
     stats: ['131 paid in ~2 weeks', '109% of launch goal', '2× usage after pivot'],
     href: `${SITE}/case-study-01.html`,
-    media: { kind: 'image', src: 'assets/cs-hero-browser-3x.webp', alt: 'Creator Studio turning one video into marketing content' },
+    stage: 'assets/stage/stage-cs.webp',
+    alt: 'Creator Studio picking AI-suggested highlights from a video, with the finished social post beside it',
   },
   {
     id: 'comment-to-dm',
     name: 'Comment to DM',
     title: 'Turning Instagram engagement into multi-channel nurture',
-    tags: ['Automation', 'Workflows', 'Kajabi'],
-    role: 'Senior Product Designer · 2024–2025',
+    role: 'Senior Product Designer',
+    years: '2024–2025',
     hook: 'Instagram comments become contacts without getting creators flagged, and the whole follow-up, from DM to email to SMS, lives on one canvas.',
     stats: ['Comment to DM shipped', 'Visual Editor, up to 50 actions per flow'],
     href: `${SITE}/case-study-03.html`,
-    media: { kind: 'video', src: 'assets/cs3-ctd-fullflow.mp4', poster: 'assets/cs3-ctd-fullflow-poster.png', alt: 'Comment to DM automation flow from comment to DM to email' },
+    stage: 'assets/stage/stage-ctd.webp',
+    alt: 'Setting up a Comment to DM automation, with the keyword trigger card in front',
   },
   {
     id: 'ab-testing',
     name: 'Email A/B Testing',
     title: 'A/B testing as a learning loop for small lists',
-    tags: ['Experimentation', 'Email', 'Kajabi'],
-    role: 'Senior Product Designer · 2024',
+    role: 'Senior Product Designer',
+    years: '2024',
     hook: 'Small lists can’t prove much, so creators decide what counts as a win and what happens when a test is too close to call.',
     stats: ['84% of creators expected it', 'Pattern reused on landing pages'],
     href: `${SITE}/case-study-02.html`,
-    media: { kind: 'video', src: 'assets/cs2-project-card-v2.mp4', poster: 'assets/cs2-project-card-v2-poster.jpg', alt: 'Email A/B test picking a winning version' },
-  },
-  {
-    id: 'add-to-bag',
-    name: 'Add to Bag',
-    title: 'Stopping accidental duplicate orders at checkout',
-    tags: ['E-commerce', 'Moda Operandi'],
-    role: 'UX/UI Designer · 2019',
-    hook: 'A three-second button state was sending shoppers to support. I made “already in your bag” impossible to miss.',
-    stats: ['~18% fewer duplicate-order contacts'],
-    href: `${SITE}/case-study-04.html`,
-    media: { kind: 'image', src: 'assets/moda/cart-design-3.webp', alt: 'Moda Operandi add to bag design' },
-  },
-  {
-    id: 'personalization',
-    name: 'Personalization Sprint',
-    title: 'Personalization before the data was ready',
-    tags: ['Design sprint', 'Moda Operandi'],
-    role: 'Product Designer · 2019',
-    hook: 'A five-day sprint across seven teams to decide what a luxury retailer could personalize now, and what had to wait for data.',
-    stats: ['3-month roadmap', '2 concepts tested'],
-    href: `${SITE}/case-study-05.html`,
-    media: { kind: 'image', src: 'assets/moda/pers-pdp-prototype.webp', alt: 'Personalized product page prototype' },
+    stage: 'assets/stage/stage-ab.webp',
+    alt: 'Two email versions side by side, with the A, B and winner split in front',
   },
 ];
 
@@ -100,17 +80,19 @@ export const lab: LabItem[] = [
     name: 'Audire',
     status: 'In progress · iOS · Voice AI',
     hook: 'Gives AI an ear and a voice through Siri, straight from the iPhone with no extra hardware. Say “Hey Siri, ask Claude,” speak, and hear Claude answer back.',
+    glyph: 'A',
   },
   {
     name: 'Open Loops',
     status: 'Live · Daily use · AI workflow',
     hook: 'Catches every unfinished thread from Claude chats and vibe coding, so I can switch tasks without dropping anything.',
-    media: { kind: 'video', src: 'assets/open-loops-reel.mp4', poster: 'assets/open-loops-reel-poster.jpg', alt: 'Open Loops app catching unfinished threads' },
+    video: { src: 'assets/open-loops-reel.mp4', poster: 'assets/open-loops-reel-poster.jpg', alt: 'Open Loops catching unfinished threads' },
   },
   {
     name: 'Gesture mode',
     status: 'Live · On-device ML',
-    hook: 'Browse my site with your hands: point to move, thumbs up to click, open palm and fist to scroll. Hand tracking runs entirely on your device.',
+    hook: 'Browse this site with your hands: point to move, thumbs up to click, open palm and fist to scroll. Try the ✋ button at the bottom left.',
+    glyph: 'G',
   },
 ];
 
@@ -142,10 +124,8 @@ export const principles: Principle[] = [
 export const contact = {
   email: 'hi@christinenoh.com',
   links: [
-    { label: 'Email', href: 'mailto:hi@christinenoh.com' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/xtinesun' },
     { label: 'Resume', href: `${SITE}/resume.html` },
   ],
-  city: 'Irvine, CA',
   timeZone: 'America/Los_Angeles',
 };

@@ -1,130 +1,171 @@
 import './styles.css';
 import { about, contact, intro, lab, principles, projects } from './data';
-import type { LabItem, Media, Project } from './data';
-import { initTheme } from './theme';
+import type { LabItem, Project } from './data';
+import { initTone, STOPS } from './tone';
+import { initGestures, initGrid } from './controls';
 import { initClock } from './clock';
-import { initReveal, initVideos } from './motion';
+import { initHeadline, initReveal, initVideos } from './motion';
 import { initNav } from './nav';
 
 const esc = (s: string): string =>
   s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c] ?? c);
-
 const pad = (n: number): string => String(n).padStart(2, '0');
 
-function mediaHtml(m: Media, cls: string): string {
-  if (m.kind === 'video') {
-    return `<video class="${cls}" muted loop playsinline preload="none" poster="${esc(m.poster)}" aria-label="${esc(m.alt)}" data-autoplay>
-      <source src="${esc(m.src)}" type="video/mp4" />
-    </video>`;
-  }
-  return `<img class="${cls}" src="${esc(m.src)}" alt="${esc(m.alt)}" loading="lazy" decoding="async" />`;
+/** Wraps each word so the headline can fill in one word at a time. */
+function words(text: string, start: number): string {
+  return text
+    .split(' ')
+    .map((w, i) => `<span class="w" style="--i:${start + i}">${esc(w)}</span>`)
+    .join(' ');
+}
+
+const SUN = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g>${Array.from(
+  { length: 8 },
+  (_, i) => `<line x1="12" y1="2.2" x2="12" y2="4.6" transform="rotate(${i * 45} 12 12)"/>`,
+).join('')}</g></svg>`;
+const GRID = `<svg viewBox="0 0 24 24" aria-hidden="true">${[6, 10, 14, 18]
+  .map((x) => `<line x1="${x}" y1="5" x2="${x}" y2="19"/>`)
+  .join('')}</svg>`;
+
+function rail(): string {
+  return `
+  <aside class="rail">
+    <a class="rail-name" href="#intro">Christine Noh<span>Senior Product Designer</span></a>
+    <nav class="rail-nav" aria-label="Sections">
+      <a href="#intro" data-nav="intro">Intro</a>
+      <a href="#work" data-nav="work">Work</a>
+      <a href="#lab" data-nav="lab">Lab</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <div class="controls">
+      <div class="tone" data-tone>
+        <div class="tone-track" data-tone-track>
+          <span class="tone-stops" aria-hidden="true">${STOPS.map((s) => `<i title="${s.name}"></i>`).join('')}</span>
+          <span class="ctl tone-thumb" data-tone-thumb role="slider" tabindex="0" aria-label="Page color"
+            aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-orientation="vertical">${SUN}</span>
+        </div>
+      </div>
+      <button class="ctl" type="button" data-grid-toggle aria-pressed="false" aria-label="Show my layout grid">${GRID}</button>
+      <button class="ctl gesture-toggle" type="button" data-gesture-toggle aria-pressed="false"
+        data-label-off="✋" data-label-on="✋" aria-label="Gesture mode">✋</button>
+    </div>
+  </aside>`;
 }
 
 function projectHtml(p: Project, i: number): string {
   return `
   <article class="project" id="${p.id}" data-reveal>
-    <div class="project-copy">
-      <p class="project-num">${pad(i + 1)} <span>/ ${pad(projects.length)}</span></p>
-      <h3 class="project-name">${esc(p.name)}</h3>
-      <p class="project-role">${esc(p.role)}</p>
-      <p class="project-title">${esc(p.title)}</p>
-      <p class="project-hook">${esc(p.hook)}</p>
-      <ul class="project-stats">${p.stats.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
-      <a class="btn" href="${esc(p.href)}">Read the story <span aria-hidden="true">→</span></a>
+    <div class="p-copy">
+      <p class="p-num">${pad(i + 1)}</p>
+      <h3 class="p-name">${esc(p.name)}</h3>
+      <p class="p-meta">${esc(p.role)} <span>·</span> ${esc(p.years)}</p>
+      <p class="p-title">${esc(p.title)}</p>
+      <p class="p-hook">${esc(p.hook)}</p>
+      <ul class="p-stats">${p.stats.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
     </div>
-    <a class="project-media" href="${esc(p.href)}" tabindex="-1" aria-hidden="true">
-      <div class="media-frame">${mediaHtml(p.media, 'media')}</div>
+    <a class="panel" href="${esc(p.href)}" aria-label="Read the ${esc(p.name)} case study">
+      <span class="peek" aria-hidden="true"><span>Read the story</span><span class="arrow">↗</span></span>
+      <img class="stage" src="${esc(p.stage)}" alt="${esc(p.alt)}" loading="lazy" decoding="async" />
     </a>
   </article>`;
 }
 
 function labHtml(item: LabItem): string {
-  const visual = item.media
-    ? mediaHtml(item.media, 'media')
-    : `<div class="lab-glyph" aria-hidden="true">${esc(item.name.charAt(0))}</div>`;
+  const visual = item.video
+    ? `<video class="lab-media" muted loop playsinline preload="none" poster="${esc(item.video.poster)}" aria-label="${esc(item.video.alt)}" data-autoplay><source src="${esc(item.video.src)}" type="video/mp4" /></video>`
+    : `<span class="lab-glyph" aria-hidden="true">${esc(item.glyph ?? '')}</span>`;
   return `
   <article class="lab-card" data-reveal>
-    <div class="lab-visual">${visual}</div>
-    <p class="lab-status">${esc(item.status)}</p>
+    <div class="panel panel--lab">
+      <span class="peek" aria-hidden="true"><span>${esc(item.status)}</span></span>
+      <div class="lab-visual">${visual}</div>
+    </div>
     <h3 class="lab-name">${esc(item.name)}</h3>
     <p class="lab-hook">${esc(item.hook)}</p>
   </article>`;
 }
 
-function render(): string {
+function page(): string {
+  const leadCount = intro.lead.split(' ').length;
   return `
-  <header class="topbar">
-    <a class="mark" href="#top" aria-label="Christine Noh, back to top">CN</a>
-    <nav class="pill" aria-label="Sections">
-      <a href="#work" data-nav="work">Work</a>
-      <a href="#lab" data-nav="lab">Lab</a>
-      <a href="#about" data-nav="about">About</a>
-      <a href="#connect" data-nav="connect">Connect</a>
-    </nav>
-    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode">
-      <span class="icon-sun" aria-hidden="true">☀</span><span class="icon-moon" aria-hidden="true">☾</span>
-    </button>
-  </header>
+  ${rail()}
+  <div class="grid-overlay" aria-hidden="true">${'<span></span>'.repeat(12)}</div>
 
-  <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="glow" aria-hidden="true"></div>
-      <p class="eyebrow" data-reveal>${esc(intro.eyebrow)}</p>
-      <h1 id="hero-title" class="hero-title" data-reveal>${esc(intro.lead)} <em>${esc(intro.accent)}</em></h1>
-      <p class="hero-sub" data-reveal>${esc(intro.sub)}</p>
-      <a class="scroll-cue" href="#work" aria-label="Scroll to work"><span></span></a>
+  <main class="content">
+    <section class="intro" id="intro" aria-labelledby="intro-title">
+      <p class="eyebrow">${esc(intro.eyebrow)}</p>
+      <h1 id="intro-title" class="intro-title" data-fill>${words(intro.lead, 0)} <em>${words(intro.accent, leadCount)}</em></h1>
+      <div class="intro-foot">
+        <a class="intro-arrow" href="#work" aria-label="Jump to work">↓</a>
+        <p class="intro-sub">${esc(intro.sub)}</p>
+      </div>
     </section>
 
     <section class="work" id="work" aria-labelledby="work-title">
-      <h2 id="work-title" class="section-label">Selected work</h2>
+      <h2 id="work-title" class="label">Selected work</h2>
       ${projects.map(projectHtml).join('')}
     </section>
 
     <section class="lab" id="lab" aria-labelledby="lab-title">
-      <div class="section-head" data-reveal>
-        <h2 id="lab-title" class="section-label">Lab</h2>
-        <p class="section-title">Building with Claude.</p>
+      <div class="head" data-reveal>
+        <h2 id="lab-title" class="label">Lab</h2>
+        <p class="head-title">Building with <em>Claude</em>.</p>
       </div>
-      <div class="lab-strip">${lab.map(labHtml).join('')}</div>
+      <div class="lab-grid">${lab.map(labHtml).join('')}</div>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">
-      <div class="about-grid">
-        <img class="about-photo" src="${esc(about.photo)}" alt="Christine Noh" loading="lazy" data-reveal />
-        <div class="about-copy" data-reveal>
-          <h2 id="about-title" class="section-label">About</h2>
-          <p class="about-hello">${esc(about.hello)}</p>
+      <div class="about-top" data-reveal>
+        <img class="about-photo" src="${esc(about.photo)}" alt="Christine Noh" loading="lazy" />
+        <div>
+          <h2 id="about-title" class="label">About</h2>
+          <p class="head-title">${esc(about.hello)}</p>
           <p class="about-text">${esc(about.text)}</p>
         </div>
       </div>
-      <div class="principles">
-        <h3 class="section-label" data-reveal>How I work</h3>
-        <ol class="principle-list">
-          ${principles
-            .map(
-              (p, i) => `<li data-reveal><span class="principle-num">${pad(i + 1)}</span>
-            <div><p class="principle-title">${esc(p.title)}</p><p class="principle-body">${esc(p.body)}</p></div></li>`,
-            )
-            .join('')}
-        </ol>
+      <h3 class="label how-label" data-reveal>How I work</h3>
+      <ol class="rows">
+        ${principles
+          .map(
+            (p, i) => `<li class="row" data-reveal>
+              <p class="row-label"><span>${pad(i + 1)}</span>${esc(p.title)}</p>
+              <p class="row-body">${esc(p.body)}</p>
+            </li>`,
+          )
+          .join('')}
+      </ol>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="contact-title" data-reveal>Got a <em>messy problem</em>? That’s my favorite part.</h2>
+      <div class="contact-actions" data-reveal>
+        <button class="btn" type="button" data-copy-email="${esc(contact.email)}">${esc(contact.email)} <span class="btn-tag">Copy</span></button>
+        ${contact.links.map((l) => `<a class="text-link" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}
       </div>
     </section>
 
-    <section class="connect" id="connect" aria-labelledby="connect-title">
-      <div class="glow glow--low" aria-hidden="true"></div>
-      <h2 id="connect-title" class="connect-title" data-reveal>If something here sparks a thought, I’d love to talk.</h2>
-      <button class="btn btn--big" type="button" data-copy-email="${esc(contact.email)}" data-reveal>
-        ${esc(contact.email)} <span class="copy-hint">Copy</span>
-      </button>
-    </section>
+    <footer class="footer">
+      <p>Designed in Figma, built with Claude and Cursor in Irvine, CA.</p>
+      <p>It’s <time data-clock></time> here · © ${new Date().getFullYear()} Christine Noh</p>
+    </footer>
   </main>
 
-  <footer class="footer">
-    <nav class="footer-links" aria-label="Contact">
-      ${contact.links.map((l) => `<a href="${esc(l.href)}"${l.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(l.label)}</a>`).join('')}
-    </nav>
-    <p class="footer-meta">${esc(contact.city)} · <time data-clock></time> · © ${new Date().getFullYear()} Christine Noh</p>
-  </footer>
+  <div class="gesture-panel" data-gesture-panel hidden>
+    <button type="button" class="gesture-panel-close" data-gesture-close aria-label="Close gesture legend">×</button>
+    <div data-gesture-live hidden>
+      <video class="gesture-video" data-gesture-video autoplay muted playsinline aria-label="Camera preview for hand gestures"></video>
+      <p class="gesture-status" data-gesture-status>Starting…</p>
+    </div>
+    <ul class="gesture-legend">
+      <li>☝️ Point your finger: move cursor (pauses scroll)</li>
+      <li>👍 Thumbs up: click</li>
+      <li>✋ Open palm: scroll down</li>
+      <li>✊ Fist: scroll up</li>
+    </ul>
+    <p class="gesture-note">Video is processed on your device and never uploaded.</p>
+  </div>
+  <div class="gesture-cursor" data-gesture-cursor hidden aria-hidden="true"><span class="gesture-cursor-label" data-gesture-cursor-label></span></div>
   <div class="toast" role="status" aria-live="polite" data-toast></div>`;
 }
 
@@ -149,11 +190,14 @@ function initCopyEmail(): void {
 
 const app = document.querySelector<HTMLDivElement>('#app');
 if (app) {
-  app.innerHTML = render();
-  initTheme();
+  app.innerHTML = page();
+  initTone();
+  initGrid();
   initNav();
+  initHeadline();
   initReveal();
   initVideos();
   initClock(contact.timeZone);
   initCopyEmail();
+  initGestures();
 }

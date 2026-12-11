@@ -193,7 +193,7 @@ section[id] {
 .tone:hover,
 .tone:focus-within,
 .tone.is-dragging {
-  height: 220px;
+  height: 260px;
 }
 .tone-track {
   position: absolute;

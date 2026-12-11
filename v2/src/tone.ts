@@ -1,5 +1,5 @@
 // Color slider (inspired by Billy Sweeney's): drag through Christine's palette.
-// The page blends smoothly between four stops. Position and colors are remembered in this browser.
+// The page blends smoothly from White through Cream, Sand, Terracotta and Charcoal to Black. Position and colors are remembered in this browser.
 
 interface Stop {
   name: string;
@@ -12,11 +12,16 @@ interface Stop {
 }
 
 export const STOPS: Stop[] = [
+  { name: 'White', bg: '#ffffff', panel: '#f2f1ef', text: '#111111', muted: '#5f5f5f', line: '#e6e6e6', accent: '#a8432e' },
   { name: 'Cream', bg: '#f8f6f1', panel: '#efe3da', text: '#1e1c19', muted: '#5c5952', line: '#e3dfd6', accent: '#a8432e' },
   { name: 'Sand', bg: '#eee4d4', panel: '#e3d3bd', text: '#241f1a', muted: '#62584c', line: '#d9cbb6', accent: '#9a3c28' },
   { name: 'Terracotta', bg: '#a8432e', panel: '#b9563f', text: '#fdf5ef', muted: '#f3d2c5', line: '#bd6853', accent: '#ffe2d3' },
   { name: 'Charcoal', bg: '#1b1816', panel: '#2a2420', text: '#f3eee8', muted: '#a59d94', line: '#36302b', accent: '#e58a6e' },
+  { name: 'Black', bg: '#000000', panel: '#141414', text: '#f5f5f5', muted: '#9a9a9a', line: '#262626', accent: '#e58a6e' },
 ];
+
+/** Where the slider starts for a first-time visitor: Cream. */
+const DEFAULT_POS = 1 / (STOPS.length - 1);
 
 const KEYS: (keyof Omit<Stop, 'name'>)[] = ['bg', 'panel', 'text', 'muted', 'line', 'accent'];
 const POS_KEY = 'cn-tone-pos';
@@ -73,11 +78,12 @@ export function initTone(): void {
   const thumb = document.querySelector<HTMLElement>('[data-tone-thumb]');
   if (!control || !track || !thumb) return;
 
-  let pos = 0;
+  let pos = DEFAULT_POS;
   try {
-    pos = Number(localStorage.getItem(POS_KEY) ?? 0) || 0;
+    const saved = localStorage.getItem(POS_KEY);
+    if (saved !== null && !Number.isNaN(Number(saved))) pos = Number(saved);
   } catch {
-    pos = 0;
+    pos = DEFAULT_POS;
   }
 
   const render = (save: boolean): void => {
@@ -126,14 +132,14 @@ export function initTone(): void {
     { capture: true },
   );
 
-  // Keyboard: arrows nudge, Home/End jump, number keys 1–4 pick a stop.
+  // Keyboard: arrows nudge, Home/End jump, number keys pick a stop (1 = White … 6 = Black).
   thumb.addEventListener('keydown', (e) => {
     const step = 1 / (STOPS.length - 1);
     if (e.key === 'ArrowDown' || e.key === 'ArrowRight') pos = Math.min(1, pos + step / 4);
     else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') pos = Math.max(0, pos - step / 4);
     else if (e.key === 'Home') pos = 0;
     else if (e.key === 'End') pos = 1;
-    else if (/^[1-4]$/.test(e.key)) pos = (Number(e.key) - 1) * step;
+    else if (/^[1-9]$/.test(e.key) && Number(e.key) <= STOPS.length) pos = (Number(e.key) - 1) * step;
     else return;
     e.preventDefault();
     render(true);

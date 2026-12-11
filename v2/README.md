@@ -1,6 +1,6 @@
 # Portfolio 2.0
 
-Vite + TypeScript rebuild of christinenoh.com: left rail nav, a color slider (Cream → Sand → Terracotta → Charcoal), a show-my-grid toggle and gesture mode.
+Vite + TypeScript rebuild of christinenoh.com: left rail nav, a color slider (White → Cream → Sand → Terracotta → Charcoal → Black), a show-my-grid toggle and gesture mode.
 
 ## Run it
 
@@ -22,7 +22,7 @@ Add a project by adding one entry to the `projects` list.
 - `src/data.ts`: all content
 - `src/main.ts`: builds the page from the content
 - `src/styles.css`: look and feel (dark and light colors are at the top)
-- `src/tone.ts`: the color slider and its four color stops
+- `src/tone.ts`: the color slider and its six color stops
 - `src/controls.ts`: grid toggle and gesture mode
 - `src/nav.ts`: left rail highlighting
 - `src/motion.ts`: headline word fill, scroll reveals, video play/pause

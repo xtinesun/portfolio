@@ -151,12 +151,15 @@ section[id] {
   transform: scaleX(1);
 }
 
-/* Controls stack: color slider, grid, gesture */
+/* Controls: color slider, grid, gesture — top right, like Kyson Dana's header buttons */
 .controls {
-  margin-top: auto;
-  display: grid;
+  position: fixed;
+  top: 24px;
+  right: var(--gutter);
+  z-index: 45;
+  display: flex;
+  align-items: flex-start;
   gap: 10px;
-  width: 44px;
 }
 .ctl {
   width: 44px;
@@ -188,7 +191,7 @@ section[id] {
   background: color-mix(in srgb, var(--accent) 14%, var(--bg));
 }
 
-/* Color slider: a sun that grows into a dotted track (Billy Sweeney) */
+/* Color slider: a sun that drops down into a dotted track (Billy Sweeney) */
 .tone {
   position: relative;
   width: 44px;
@@ -202,7 +205,7 @@ section[id] {
 }
 .tone-track {
   position: absolute;
-  inset: auto 0 0 0;
+  inset: 0 0 auto 0;
   height: 100%;
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -746,8 +749,8 @@ html[data-grid='on'] .grid-overlay span {
 }
 .gesture-panel {
   position: fixed;
-  left: 84px;
-  bottom: 24px;
+  top: 80px;
+  right: var(--gutter);
   z-index: 10000;
   width: 220px;
   padding: 12px;
@@ -836,18 +839,13 @@ html[data-dark='true'] .lab-media {
   :root {
     --rail: 0px;
   }
-  .rail {
-    inset: auto auto 16px 16px;
-    width: auto;
-    padding: 0;
-  }
   .rail-name,
   .rail-nav {
     display: none;
   }
   .controls {
-    grid-auto-flow: column;
-    width: auto;
+    top: 16px;
+    right: 16px;
   }
   .tone:hover,
   .tone:focus-within,
@@ -858,8 +856,8 @@ html[data-dark='true'] .lab-media {
     inset: 0;
   }
   .gesture-panel {
-    left: 16px;
-    bottom: 72px;
+    top: 72px;
+    right: 16px;
   }
 }
 @media (max-width: 860px) {

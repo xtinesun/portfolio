@@ -34,6 +34,21 @@
   flex-direction: column;
   padding: 28px 28px 24px;
 }
+.rail-logo {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  transition: transform 0.35s var(--ease);
+}
+.rail-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.rail-logo:hover {
+  transform: rotate(-6deg) scale(1.05);
+}
 .rail-name {
   color: var(--text);
   font-weight: 700;
@@ -408,7 +423,7 @@ html[data-grid='on'] .grid-overlay span {
     width: auto;
     padding: 0;
   }
-  .rail-name,
+  .rail-logo,
   .rail-nav {
     display: none;
   }

@@ -1,0 +1,90 @@
+/* ─────────────────────────────────────────────────────────────
+   Portfolio 2.0 · case study pages
+   The case-study content keeps the main site's styles (public/styles.css).
+   This file maps those styles onto the 2.0 colors and fonts, and sets the layout.
+   ───────────────────────────────────────────────────────────── */
+
+/* Old style tokens → 2.0 color slider tokens */
+html:root {
+  --text-muted: var(--muted);
+  --text-subtle: var(--muted);
+  --border: var(--line);
+  --border-hover: color-mix(in srgb, var(--line) 65%, var(--text));
+  --accent-bold: var(--accent);
+  --accent-bold-hover: color-mix(in srgb, var(--accent) 85%, var(--text));
+  --bg-soft: var(--panel);
+  --bg-elevated: color-mix(in srgb, var(--bg) 55%, var(--panel));
+  --on-accent: var(--bg);
+  --font-sans: var(--sans);
+  --font-serif: var(--serif);
+
+  /* Robin Clediere's spacing: one 960px column, centered, equal margins.
+     The side rail sits in the left margin. */
+  --side: max(calc(var(--rail) + 16px), calc((100vw - 960px) / 2));
+}
+
+body.page-case {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* Layout */
+.case-wrap.container {
+  width: auto;
+  margin-left: var(--side);
+  margin-right: var(--side);
+  padding-top: calc(var(--align-top) - 10px);
+}
+.case-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+.case-wrap .back-link {
+  display: none;
+}
+/* Top links scroll away with the page so they never sit on top of the text */
+.toplinks {
+  position: absolute;
+}
+.case-toolbar {
+  justify-content: flex-end;
+}
+.case-footer {
+  margin: clamp(64px, 8vw, 120px) var(--side) 0;
+}
+
+/* Headings in Inter, set tight (Kyson Dana) */
+.case-header h1 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 5vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+
+/* The old site's floating gesture button styles also match the rail button: undo them */
+.rail .gesture-toggle {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  padding: 0;
+  box-shadow: none;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 70%, var(--panel));
+  color: var(--text);
+  font: 600 18px/1 var(--sans);
+}
+.rail .gesture-toggle:hover,
+.rail .gesture-toggle[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--bg) 70%, var(--panel));
+}
+.gesture-panel {
+  right: auto;
+}
+
+@media (max-width: 1080px) {
+  .case-wrap.container {
+    padding-top: 88px;
+  }
+}

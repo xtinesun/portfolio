@@ -35,6 +35,7 @@
   padding: 28px 28px 24px;
 }
 .rail-name {
+  color: var(--text);
   font-weight: 700;
   font-size: 15px;
   line-height: 1.35;
@@ -74,6 +75,13 @@
   transform-origin: left;
   transition: transform 0.35s var(--ease);
 }
+.rail-nav {
+  transition: opacity 0.35s var(--ease), transform 0.45s var(--ease);
+}
+/* While the color slider is open, the section list steps back so they don't overlap */
+.rail:has(.tone:hover, .tone:focus-within, .tone.is-dragging) .rail-nav {
+  opacity: 0.12;
+}
 .rail-nav a:hover,
 .rail-nav a.is-active {
   color: var(--text);
@@ -88,6 +96,41 @@
   display: grid;
   gap: 10px;
   width: 44px;
+}
+
+/* Top-right links: Resume, LinkedIn, Email (case study pages only; Kyson Dana's header) */
+.toplinks {
+  position: fixed;
+  top: 26px;
+  right: var(--gutter);
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.toplinks a {
+  text-decoration: none;
+  color: var(--text);
+  transition: color 0.2s;
+}
+.toplinks a:hover {
+  color: var(--accent);
+}
+.pill {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font: 600 14px/1 var(--sans);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), filter 0.25s;
+}
+.pill:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
 }
 
 .ctl {
@@ -384,6 +427,11 @@ html[data-grid='on'] .grid-overlay span {
   .gesture-panel {
     left: 16px;
     bottom: 72px;
+  }
+  .toplinks {
+    top: 16px;
+    right: 16px;
+    gap: 18px;
   }
 }
 @media (max-width: 860px) {

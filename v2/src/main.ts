@@ -121,11 +121,24 @@ function page(): string {
   ${overlaysHtml()}`;
 }
 
+/** Hides the side nav list while the intro fills the screen (Kyson Dana); it fades in from Work. */
+function initIntroNav(): void {
+  const intro = document.getElementById('intro');
+  if (!intro) return;
+  const sync = (): void => {
+    document.documentElement.classList.toggle('at-intro', window.scrollY < intro.offsetHeight * 0.55);
+  };
+  sync();
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+}
+
 const app = document.querySelector<HTMLDivElement>('#app');
 if (app) {
   app.innerHTML = page();
   initShell('intro');
   initHeadline();
+  initIntroNav();
   initReveal();
   initVideos();
 }

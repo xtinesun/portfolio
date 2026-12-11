@@ -105,6 +105,9 @@ section[id] {
 
 /* ───────── Intro (Kyson Dana) ───────── */
 .intro {
+  /* Full width, like Kyson Dana's intro: lines up with the name in the top-left corner */
+  margin-left: calc(28px - var(--rail) - var(--gutter));
+  max-width: none !important;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -119,8 +122,8 @@ section[id] {
 }
 .intro-title {
   margin-top: 22px;
-  font-size: clamp(46px, 6.6vw, 104px);
-  line-height: 1;
+  font-size: clamp(46px, 7.8vw, 150px);
+  line-height: 0.98;
   letter-spacing: -0.065em;
 }
 .intro-title .w {
@@ -575,5 +578,17 @@ html[data-dark='true'] .lab-media {
   .project .panel:hover .stage,
   .project .panel:focus-visible .stage {
     transform: translateY(-8px);
+  }
+}
+
+/* The side nav list waits until Work; the intro has the page to itself */
+html.at-intro .rail-nav {
+  opacity: 0;
+  transform: translateX(-10px);
+  pointer-events: none;
+}
+@media (max-width: 1080px) {
+  .intro {
+    margin-left: 0;
   }
 }

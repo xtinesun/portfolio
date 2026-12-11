@@ -79,7 +79,7 @@ export const lab: LabItem[] = [
   {
     name: 'Audire',
     status: 'Proof of concept · iOS · Voice AI',
-    hook: 'Gives AI an ear and a voice through Siri, straight from the iPhone with no extra hardware. Say “Hey Siri, ask Claude,” speak, and hear Claude answer back.',
+    hook: 'Gives AI an ear and a voice through Siri, straight from the iPhone with no extra hardware. Say “Hey Siri, ask Claude,” speak, and hear the answer back. Claude is the first agent; Audire is built so you can connect the AI agents you use, with one switch each, and soon compare their answers.',
     video: { src: 'assets/audire-reel.mp4', poster: 'assets/audire-reel-poster.jpg', alt: 'Audire: asking Claude a question through Siri and hearing the answer', cover: true },
   },
   {

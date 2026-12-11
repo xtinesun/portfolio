@@ -34,7 +34,6 @@ export interface Principle {
   body: string;
 }
 
-const SITE = 'https://christinenoh.com';
 
 export const intro = {
   lead: 'Hi, I’m Christine – I design for complex products, from ambiguity to',
@@ -52,20 +51,20 @@ export const projects: Project[] = [
     hook: 'Kajabi’s first paid AI product. Creators turn one video or post into a full marketing funnel that still sounds like them.',
     stats: ['131 paid in ~2 weeks', '109% of launch goal', '2× usage after pivot'],
     href: './case-study-01.html',
-    stage: 'assets/stage/stage-cs.webp',
+    stage: 'assets/stage/stage-cs-bleed.webp',
     alt: 'Creator Studio picking AI-suggested highlights from a video, with the finished social post beside it',
   },
   {
     id: 'comment-to-dm',
-    name: 'Comment to DM',
-    title: 'Turning Instagram engagement into multi-channel nurture',
+    name: 'Automations 2.0',
+    title: 'Making complex workflows simple to build and easy to see',
     role: 'Senior Product Designer',
     years: '2024–2025',
-    hook: 'Instagram comments become contacts without getting creators flagged, and the whole follow-up, from DM to email to SMS, lives on one canvas.',
-    stats: ['Comment to DM shipped', 'Visual Editor, up to 50 actions per flow'],
+    hook: 'A visual editor that lays out every trigger, branch and action on one canvas, so creators can build, follow and manage complex workflows at a glance, from Instagram comments to DMs, email and SMS.',
+    stats: ['Visual Editor, up to 50 actions per flow', 'Comment to DM for Instagram shipped'],
     href: './case-study-03.html',
-    stage: 'assets/stage/stage-ctd.webp',
-    alt: 'Setting up a Comment to DM automation, with the keyword trigger card in front',
+    stage: 'assets/stage/stage-ctd-bleed.webp',
+    alt: 'The automations visual editor, with the Instagram keyword trigger card in front',
   },
   {
     id: 'ab-testing',
@@ -76,7 +75,7 @@ export const projects: Project[] = [
     hook: 'Small lists can’t prove much, so creators decide what counts as a win and what happens when a test is too close to call.',
     stats: ['84% of creators expected it', 'Pattern reused on landing pages'],
     href: './case-study-02.html',
-    stage: 'assets/stage/stage-ab.webp',
+    stage: 'assets/stage/stage-ab-bleed.webp',
     alt: 'Two email versions side by side, with the A, B and winner split in front',
   },
 ];
@@ -142,7 +141,7 @@ export const principles: Principle[] = [
 export const contact = {
   email: 'hi@christinenoh.com',
   links: [
-    { label: 'Resume', href: `${SITE}/resume.html` },
+    { label: 'Resume', href: './resume.html' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/xtinesun' },
   ],
   timeZone: 'America/Los_Angeles',

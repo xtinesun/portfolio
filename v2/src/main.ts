@@ -75,6 +75,7 @@ function page(): string {
       { id: 'work', label: 'Work' },
       { id: 'lab', label: 'Lab' },
       { id: 'about', label: 'About' },
+      { id: 'how-i-work', label: 'How I work' },
       { id: 'contact', label: 'Contact' },
     ],
     { nameHref: '#intro' },
@@ -82,7 +83,7 @@ function page(): string {
 
   <main class="content">
     <section class="intro" id="intro" aria-labelledby="intro-title">
-      <p class="eyebrow">Senior Product Designer</p>
+      <p class="eyebrow"><svg class="eyebrow-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C8.6 4.6 11.4 7.4 16 8 11.4 8.6 8.6 11.4 8 16 7.4 11.4 4.6 8.6 0 8 4.6 7.4 7.4 4.6 8 0Z"/></svg>Senior Product Designer</p>
       <h1 id="intro-title" class="intro-title" data-fill>${words(intro.lead, 0)} <em>${words(intro.accent, leadCount)}</em></h1>
       <div class="intro-foot">
         <a class="intro-arrow" href="#work" aria-label="Jump to work">↓</a>
@@ -111,7 +112,10 @@ function page(): string {
           <p class="about-text">${esc(about.text)}</p>
         </div>
       </div>
-      <h3 class="label how-label" data-reveal>How I work</h3>
+    </section>
+
+    <section class="how-work" id="how-i-work" aria-labelledby="how-title">
+      <h2 id="how-title" class="label how-label" data-reveal>How I work</h2>
       <ol class="rows">
         ${principles
           .map(
@@ -128,7 +132,13 @@ function page(): string {
       <h2 id="contact-title" class="contact-title" data-reveal>Let’s build something <em>together.</em></h2>
       <div class="contact-actions" data-reveal>
         <button class="btn" type="button" data-copy-email="${esc(contact.email)}">${esc(contact.email)} <span class="btn-tag">Copy</span></button>
-        ${contact.links.map((l) => `<a class="text-link" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}
+        ${contact.links
+          .map((l) =>
+            l.href.startsWith('http')
+              ? `<a class="text-link" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`
+              : `<a class="text-link" href="${esc(l.href)}">${esc(l.label)}</a>`,
+          )
+          .join('')}
       </div>
     </section>
 

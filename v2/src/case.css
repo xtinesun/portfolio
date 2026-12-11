@@ -36,6 +36,46 @@ body.page-case {
 .case-layout {
   grid-template-columns: minmax(0, 1fr);
 }
+/* Resume: the page sits centered in the window; the rail only holds the logo and controls there,
+   so it just needs to clear those. */
+body.page-resume .case-wrap.container {
+  width: min(8.5in, calc(100% - 2 * 104px));
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 88px;
+}
+/* Download button sits at the resume's right edge */
+body.page-resume .resume-toolbar {
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+/* Back to the homepage, across from the Download button */
+body.page-resume .case-wrap .back-link {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+body.page-resume .case-wrap .back-link:hover {
+  color: var(--accent);
+}
+/* Secondary (outlined) button */
+body.page-resume .resume-download {
+  background: transparent;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+}
+body.page-resume .resume-download:hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  transform: translateY(-1px);
+}
+body.page-resume .resume-download:focus-visible {
+  outline-color: var(--accent);
+}
 .case-wrap .back-link,
 .case-toolbar {
   display: none;
@@ -98,6 +138,13 @@ body.page-case {
 @media (max-width: 1080px) {
   .case-wrap.container {
     padding-top: 88px;
+  }
+}
+@media (max-width: 860px) {
+  body.page-resume .case-wrap.container {
+    width: auto;
+    margin-left: var(--gutter);
+    margin-right: var(--gutter);
   }
 }
 

@@ -415,6 +415,28 @@ html[data-grid='on'] .grid-overlay span {
   white-space: nowrap;
 }
 
+/* Email icon, top right on every page: copies the address */
+.mail-corner {
+  position: fixed;
+  top: 24px;
+  right: 28px;
+  z-index: 45;
+  width: 40px;
+  height: 40px;
+}
+.mail-corner,
+.mail-corner:hover {
+  border: 0;
+  background: transparent;
+}
+.mail-corner:hover {
+  color: var(--accent);
+}
+.mail-corner svg {
+  width: 22px;
+  height: 22px;
+}
+
 /* ───────── Responsive ───────── */
 @media (max-width: 1080px) {
   :root {
@@ -449,6 +471,10 @@ html[data-grid='on'] .grid-overlay span {
     top: 16px;
     right: 16px;
     gap: 18px;
+  }
+  .mail-corner {
+    top: 16px;
+    right: 16px;
   }
 }
 @media (max-width: 860px) {
@@ -490,4 +516,16 @@ html[data-grid='on'] .grid-overlay span {
 }
 .rail-back:hover {
   color: var(--accent);
+}
+
+/* Printing (e.g. the resume): only the page content */
+@media print {
+  .rail,
+  .grid-overlay,
+  .footer,
+  .toast,
+  .gesture-panel,
+  .gesture-cursor {
+    display: none !important;
+  }
 }

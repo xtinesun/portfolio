@@ -90,6 +90,10 @@ function page(): string {
   const leadCount = intro.lead.split(' ').length;
   return `
   ${rail()}
+  <nav class="toplinks" aria-label="Contact">
+    ${contact.links.map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
+    <button class="pill" type="button" data-copy-email="${esc(contact.email)}" aria-label="Copy my email address">Email</button>
+  </nav>
   <div class="grid-overlay" aria-hidden="true">${'<span></span>'.repeat(12)}</div>
 
   <main class="content">

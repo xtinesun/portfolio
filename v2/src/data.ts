@@ -124,8 +124,8 @@ export const principles: Principle[] = [
 export const contact = {
   email: 'hi@christinenoh.com',
   links: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/xtinesun' },
     { label: 'Resume', href: `${SITE}/resume.html` },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/xtinesun' },
   ],
   timeZone: 'America/Los_Angeles',
 };

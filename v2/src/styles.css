@@ -12,6 +12,8 @@
 
   --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --serif: 'Lora', Georgia, 'Times New Roman', serif;
+  /* Big headings: Inter Medium, set tight (Kyson Dana's headline style) */
+  --display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --rail: 232px;
   --gutter: clamp(20px, 4.5vw, 64px);
   --maxw: 1120px;
@@ -151,15 +153,47 @@ section[id] {
   transform: scaleX(1);
 }
 
-/* Controls: color slider, grid, gesture — top right, like Kyson Dana's header buttons */
+/* Controls stack: color slider, grid, gesture (bottom of the side nav) */
 .controls {
+  margin-top: auto;
+  display: grid;
+  gap: 10px;
+  width: 44px;
+}
+
+/* Top-right links: Resume, LinkedIn, Email (Kyson Dana's header) */
+.toplinks {
   position: fixed;
-  top: 24px;
+  top: 26px;
   right: var(--gutter);
   z-index: 45;
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  align-items: center;
+  gap: 26px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.toplinks a {
+  text-decoration: none;
+  color: var(--text);
+  transition: color 0.2s;
+}
+.toplinks a:hover {
+  color: var(--accent);
+}
+.pill {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font: 600 14px/1 var(--sans);
+  cursor: pointer;
+  transition: transform 0.25s var(--ease), filter 0.25s;
+}
+.pill:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
 }
 .ctl {
   width: 44px;
@@ -191,7 +225,7 @@ section[id] {
   background: color-mix(in srgb, var(--accent) 14%, var(--bg));
 }
 
-/* Color slider: a sun that drops down into a dotted track (Billy Sweeney) */
+/* Color slider: a sun that grows into a dotted track (Billy Sweeney) */
 .tone {
   position: relative;
   width: 44px;
@@ -205,7 +239,7 @@ section[id] {
 }
 .tone-track {
   position: absolute;
-  inset: 0 0 auto 0;
+  inset: auto 0 0 0;
   height: 100%;
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -298,6 +332,15 @@ html[data-grid='on'] .grid-overlay span {
 .grid-overlay span:nth-child(11) { --d: 300; }
 .grid-overlay span:nth-child(12) { --d: 330; }
 
+/* Display headings */
+.intro-title,
+.p-name,
+.head-title,
+.contact-title {
+  font-family: var(--display);
+  font-weight: 500;
+}
+
 /* ───────── Content column ───────── */
 .content {
   margin-left: var(--rail);
@@ -336,9 +379,8 @@ html[data-grid='on'] .grid-overlay span {
 .intro-title {
   margin-top: 22px;
   font-size: clamp(46px, 6.6vw, 104px);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  line-height: 1;
+  letter-spacing: -0.065em;
 }
 .intro-title .w {
   color: color-mix(in srgb, var(--text) 16%, var(--bg));
@@ -354,7 +396,9 @@ html[data-grid='on'] .grid-overlay span {
 .intro-title.is-filled em .w {
   color: var(--accent);
 }
-.intro-title em {
+.intro-title em,
+.contact-title em,
+.head-title em {
   letter-spacing: -0.02em;
 }
 .intro-title.is-settled .w {
@@ -438,9 +482,8 @@ html[data-grid='on'] .grid-overlay span {
 .p-name {
   margin-top: 10px;
   font-size: clamp(36px, 4.2vw, 64px);
-  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.06em;
 }
 .p-meta {
   margin-top: 12px;
@@ -550,9 +593,8 @@ html[data-grid='on'] .grid-overlay span {
 .head-title {
   margin-top: 12px;
   font-size: clamp(32px, 3.8vw, 54px);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
+  letter-spacing: -0.055em;
+  line-height: 1.02;
 }
 .lab-grid {
   margin-top: 44px;
@@ -659,9 +701,8 @@ html[data-grid='on'] .grid-overlay span {
 .contact-title {
   max-width: 15ch;
   font-size: clamp(40px, 5.4vw, 84px);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  line-height: 1;
+  letter-spacing: -0.065em;
 }
 .contact-actions {
   margin-top: 40px;
@@ -749,8 +790,8 @@ html[data-grid='on'] .grid-overlay span {
 }
 .gesture-panel {
   position: fixed;
-  top: 80px;
-  right: var(--gutter);
+  left: 84px;
+  bottom: 24px;
   z-index: 10000;
   width: 220px;
   padding: 12px;
@@ -839,13 +880,18 @@ html[data-dark='true'] .lab-media {
   :root {
     --rail: 0px;
   }
+  .rail {
+    inset: auto auto 16px 16px;
+    width: auto;
+    padding: 0;
+  }
   .rail-name,
   .rail-nav {
     display: none;
   }
   .controls {
-    top: 16px;
-    right: 16px;
+    grid-auto-flow: column;
+    width: auto;
   }
   .tone:hover,
   .tone:focus-within,
@@ -856,8 +902,13 @@ html[data-dark='true'] .lab-media {
     inset: 0;
   }
   .gesture-panel {
-    top: 72px;
+    left: 16px;
+    bottom: 72px;
+  }
+  .toplinks {
+    top: 16px;
     right: 16px;
+    gap: 18px;
   }
 }
 @media (max-width: 860px) {

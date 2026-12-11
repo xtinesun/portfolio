@@ -9,6 +9,8 @@ export function initHeadline(): void {
     return;
   }
   window.requestAnimationFrame(() => window.setTimeout(() => h.classList.add('is-filled'), 250));
+  // After the first fill, drop the stagger so color changes from the slider apply right away.
+  window.setTimeout(() => h.classList.add('is-settled'), 2400);
 }
 
 /** Sections rise in as they scroll into view; inside a project, text leads and the image follows (inspired by Robin Clediere's). */

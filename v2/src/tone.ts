@@ -11,13 +11,14 @@ interface Stop {
   accent: string;
 }
 
+// White and Black are true monochrome: their accent is the text color, so there's no terracotta.
 export const STOPS: Stop[] = [
-  { name: 'White', bg: '#ffffff', panel: '#f2f1ef', text: '#111111', muted: '#5f5f5f', line: '#e6e6e6', accent: '#a8432e' },
+  { name: 'White', bg: '#ffffff', panel: '#f2f2f2', text: '#111111', muted: '#5f5f5f', line: '#e6e6e6', accent: '#111111' },
   { name: 'Cream', bg: '#f8f6f1', panel: '#efe3da', text: '#1e1c19', muted: '#5c5952', line: '#e3dfd6', accent: '#a8432e' },
   { name: 'Sand', bg: '#eee4d4', panel: '#e3d3bd', text: '#241f1a', muted: '#62584c', line: '#d9cbb6', accent: '#9a3c28' },
   { name: 'Terracotta', bg: '#a8432e', panel: '#9c3c28', text: '#fdf5ef', muted: '#fbe6dd', line: '#bd6853', accent: '#ffe2d3' },
   { name: 'Charcoal', bg: '#1b1816', panel: '#2a2420', text: '#f3eee8', muted: '#a59d94', line: '#36302b', accent: '#e58a6e' },
-  { name: 'Black', bg: '#000000', panel: '#141414', text: '#f5f5f5', muted: '#9a9a9a', line: '#262626', accent: '#e58a6e' },
+  { name: 'Black', bg: '#000000', panel: '#141414', text: '#f5f5f5', muted: '#9a9a9a', line: '#262626', accent: '#f5f5f5' },
 ];
 
 /** Where the slider starts for a first-time visitor: Cream. */

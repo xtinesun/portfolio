@@ -349,6 +349,9 @@ html[data-grid='on'] .grid-overlay span {
 .intro-title em {
   letter-spacing: -0.02em;
 }
+.intro-title.is-settled .w {
+  transition: none;
+}
 .intro-foot {
   margin-top: 56px;
   display: flex;

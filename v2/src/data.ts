@@ -85,7 +85,7 @@ export const lab: LabItem[] = [
   {
     name: 'Open Loops',
     status: 'Live · Daily use · AI workflow',
-    hook: 'Catches every unfinished thread from Claude chats and vibe coding, so I can switch tasks without dropping anything.',
+    hook: 'Nothing falls through the cracks, even when your brain moves faster than your tools. When I’m vibe coding across several Claude chats, Open Loops catches every unanswered question and unfinished thread on its own, with the exact line where I stopped, so I can switch tasks and jump right back in. The rule I designed around: the best capture is no capture.',
     video: { src: 'assets/open-loops-reel.mp4', poster: 'assets/open-loops-reel-poster.jpg', alt: 'Open Loops catching unfinished threads' },
   },
   {

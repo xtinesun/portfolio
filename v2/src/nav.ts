@@ -1,5 +1,5 @@
-/** Left rail: highlights the section on screen (inspired by Billy Sweeney's nav). */
-export function initNav(): void {
+/** Side rail: highlights the section on screen (inspired by Billy Sweeney's nav). */
+export function initNav(first: string): void {
   const links = new Map<string, HTMLAnchorElement>();
   document.querySelectorAll<HTMLAnchorElement>('[data-nav]').forEach((a) => {
     if (a.dataset.nav) links.set(a.dataset.nav, a);
@@ -24,5 +24,5 @@ export function initNav(): void {
     const el = document.getElementById(id);
     if (el) io.observe(el);
   });
-  setActive('intro');
+  setActive(first);
 }

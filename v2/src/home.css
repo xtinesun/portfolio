@@ -1,28 +1,6 @@
 /* ─────────────────────────────────────────────────────────────
-   Portfolio 2.0 · Christine Noh
-   Colors come from the color slider (src/tone.ts). Defaults = Cream.
+   Portfolio 2.0 · homepage
    ───────────────────────────────────────────────────────────── */
-:root {
-  --bg: #f8f6f1;
-  --panel: #efe3da;
-  --text: #1e1c19;
-  --muted: #5c5952;
-  --line: #e3dfd6;
-  --accent: #a8432e;
-
-  --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --serif: 'Lora', Georgia, 'Times New Roman', serif;
-  /* Big headings: Inter Medium, set tight (Kyson Dana's headline style) */
-  --display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --rail: 232px;
-  --gutter: clamp(20px, 4.5vw, 64px);
-  --maxw: 1120px;
-  --radius: 18px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  /* The left nav's first item and the intro's first line share this top edge. */
-  --align-top: clamp(150px, 24vh, 260px);
-}
-
 /* ───────── Base ───────── */
 *,
 *::before,
@@ -94,243 +72,6 @@ section[id] {
   text-transform: uppercase;
   color: var(--muted);
 }
-
-/* ───────── Left rail (Billy Sweeney) ───────── */
-.rail {
-  position: fixed;
-  inset: 0 auto 0 0;
-  z-index: 40;
-  width: var(--rail);
-  display: flex;
-  flex-direction: column;
-  padding: 28px 28px 24px;
-}
-.rail-name {
-  font-weight: 700;
-  font-size: 15px;
-  line-height: 1.35;
-  text-decoration: none;
-}
-.rail-name span {
-  display: block;
-  font-weight: 400;
-  color: var(--muted);
-}
-.rail-nav {
-  position: absolute;
-  /* -4px lines up the text of "Intro" with the eyebrow text (different line heights). */
-  top: calc(var(--align-top) - 4px);
-  left: 28px;
-  display: grid;
-  gap: 2px;
-}
-.rail-nav a {
-  position: relative;
-  width: fit-content;
-  padding: 3px 0 3px 18px;
-  font-size: 14px;
-  color: var(--muted);
-  text-decoration: none;
-  transition: color 0.25s;
-}
-.rail-nav a::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 8px;
-  height: 1.5px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s var(--ease);
-}
-.rail-nav a:hover,
-.rail-nav a.is-active {
-  color: var(--text);
-}
-.rail-nav a.is-active::before {
-  transform: scaleX(1);
-}
-
-/* Controls stack: color slider, grid, gesture (bottom of the side nav) */
-.controls {
-  margin-top: auto;
-  display: grid;
-  gap: 10px;
-  width: 44px;
-}
-
-/* Top-right links: Resume, LinkedIn, Email (Kyson Dana's header) */
-.toplinks {
-  position: fixed;
-  top: 26px;
-  right: var(--gutter);
-  z-index: 45;
-  display: flex;
-  align-items: center;
-  gap: 26px;
-  font-size: 14px;
-  font-weight: 500;
-}
-.toplinks a {
-  text-decoration: none;
-  color: var(--text);
-  transition: color 0.2s;
-}
-.toplinks a:hover {
-  color: var(--accent);
-}
-.pill {
-  padding: 9px 16px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--bg);
-  font: 600 14px/1 var(--sans);
-  cursor: pointer;
-  transition: transform 0.25s var(--ease), filter 0.25s;
-}
-.pill:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.08);
-}
-.ctl {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 70%, var(--panel));
-  color: var(--text);
-  font: 600 18px/1 var(--sans);
-  cursor: pointer;
-  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
-}
-.ctl svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-}
-.ctl:hover,
-.ctl[aria-pressed='true'] {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-.ctl[aria-pressed='true'] {
-  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
-}
-
-/* Color slider: a sun that grows into a dotted track (Billy Sweeney) */
-.tone {
-  position: relative;
-  width: 44px;
-  height: 44px;
-  transition: height 0.45s var(--ease);
-}
-.tone:hover,
-.tone:focus-within,
-.tone.is-dragging {
-  height: 260px;
-}
-.tone-track {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 100%;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 70%, var(--panel));
-  cursor: ns-resize;
-  touch-action: none;
-}
-.tone-stops {
-  position: absolute;
-  inset: 22px 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  opacity: 0;
-  transition: opacity 0.3s;
-  background: radial-gradient(circle, var(--muted) 1px, transparent 1.4px) center / 4px 12px repeat-y;
-}
-.tone-stops i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--muted);
-}
-.tone:hover .tone-stops,
-.tone:focus-within .tone-stops,
-.tone.is-dragging .tone-stops {
-  opacity: 0.6;
-}
-.tone-thumb {
-  --pos: 0;
-  position: absolute;
-  left: -1px;
-  top: calc(var(--pos) * (100% - 44px));
-  margin: 0;
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--bg);
-  transition: top 0.45s var(--ease), background-color 0.2s;
-}
-.tone.is-dragging .tone-thumb {
-  transition: none;
-}
-.tone:not(:hover):not(:focus-within):not(.is-dragging) .tone-thumb {
-  top: 0;
-  border-color: var(--line);
-  color: var(--text);
-}
-
-/* Grid overlay (Billy Sweeney's lines, as Christine's layout grid) */
-.grid-overlay {
-  position: fixed;
-  inset: 0 0 0 var(--rail);
-  z-index: 30;
-  pointer-events: none;
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 24px;
-  padding-inline: var(--gutter);
-  max-width: calc(var(--maxw) + 2 * var(--gutter));
-  opacity: 0;
-  transition: opacity 0.4s var(--ease);
-}
-.grid-overlay span {
-  border-inline: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-  background: color-mix(in srgb, var(--accent) 4%, transparent);
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 0.7s var(--ease);
-}
-.grid-overlay span:nth-child(n) {
-  transition-delay: calc(var(--d, 0) * 1ms);
-}
-html[data-grid='on'] .grid-overlay {
-  opacity: 1;
-}
-html[data-grid='on'] .grid-overlay span {
-  transform: scaleY(1);
-}
-.grid-overlay span:nth-child(1) { --d: 0; }
-.grid-overlay span:nth-child(2) { --d: 30; }
-.grid-overlay span:nth-child(3) { --d: 60; }
-.grid-overlay span:nth-child(4) { --d: 90; }
-.grid-overlay span:nth-child(5) { --d: 120; }
-.grid-overlay span:nth-child(6) { --d: 150; }
-.grid-overlay span:nth-child(7) { --d: 180; }
-.grid-overlay span:nth-child(8) { --d: 210; }
-.grid-overlay span:nth-child(9) { --d: 240; }
-.grid-overlay span:nth-child(10) { --d: 270; }
-.grid-overlay span:nth-child(11) { --d: 300; }
-.grid-overlay span:nth-child(12) { --d: 330; }
 
 /* Display headings */
 .intro-title,
@@ -774,174 +515,12 @@ html[data-grid='on'] .grid-overlay span {
 .text-link:hover {
   border-color: var(--accent);
 }
-.footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 24px;
-  padding-block: 28px 36px;
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-  color: var(--muted);
-}
-.footer-a11y {
-  flex-basis: 100%;
-  font-size: 13px;
-}
-.footer time {
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
-}
-
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 28px;
-  z-index: 60;
-  translate: -50% 20px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: var(--text);
-  color: var(--bg);
-  font-size: 14px;
-  font-weight: 600;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s var(--ease), translate 0.3s var(--ease);
-}
-.toast.is-on {
-  opacity: 1;
-  translate: -50% 0;
-}
-
-/* ───────── Gesture mode (shared gestures.js) ───────── */
-.gesture-panel[hidden],
-.gesture-cursor[hidden] {
-  display: none !important;
-}
-.gesture-panel {
-  position: fixed;
-  left: 84px;
-  bottom: 24px;
-  z-index: 10000;
-  width: 220px;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--bg);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
-  pointer-events: none;
-}
-.gesture-panel-close {
-  position: absolute;
-  top: 6px;
-  right: 8px;
-  z-index: 2;
-  width: 26px;
-  height: 26px;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--muted);
-  font-size: 17px;
-  cursor: pointer;
-  pointer-events: auto;
-}
-.gesture-video {
-  width: 100%;
-  border-radius: 10px;
-  background: #111;
-  transform: scaleX(-1);
-}
-.gesture-status {
-  margin: 10px 0 8px;
-  font-size: 13px;
-  font-weight: 600;
-}
-.gesture-legend {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 8px;
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--muted);
-}
-.gesture-note {
-  font-size: 11px;
-  line-height: 1.4;
-  color: var(--muted);
-}
-.gesture-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 10001;
-  width: 36px;
-  height: 36px;
-  border: 2px solid var(--accent);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  pointer-events: none;
-  will-change: transform;
-}
-.gesture-cursor--pinch {
-  background: var(--accent);
-}
-.gesture-cursor-label {
-  position: absolute;
-  top: 42px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--text);
-  color: var(--bg);
-  font-size: 11px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
 /* ───────── Shadows read softer on dark tones ───────── */
 html[data-dark='true'] .lab-media {
   box-shadow: 0 30px 50px -20px rgba(0, 0, 0, 0.7);
 }
 
 /* ───────── Responsive ───────── */
-@media (max-width: 1080px) {
-  :root {
-    --rail: 0px;
-  }
-  .rail {
-    inset: auto auto 16px 16px;
-    width: auto;
-    padding: 0;
-  }
-  .rail-name,
-  .rail-nav {
-    display: none;
-  }
-  .controls {
-    grid-auto-flow: column;
-    width: auto;
-  }
-  .tone:hover,
-  .tone:focus-within,
-  .tone.is-dragging {
-    height: 44px;
-  }
-  .grid-overlay {
-    inset: 0;
-  }
-  .gesture-panel {
-    left: 16px;
-    bottom: 72px;
-  }
-  .toplinks {
-    top: 16px;
-    right: 16px;
-    gap: 18px;
-  }
-}
 @media (max-width: 860px) {
   .project,
   .about-top,
@@ -964,18 +543,6 @@ html[data-dark='true'] .lab-media {
   .intro-foot {
     justify-content: flex-start;
   }
-  .grid-overlay {
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .grid-overlay span:nth-child(n + 5) {
-    display: none;
-  }
-}
-/* Gesture mode is a desktop experience */
-@media (hover: none), (pointer: coarse), (max-width: 820px) {
-  .gesture-toggle {
-    display: none !important;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -992,5 +559,21 @@ html[data-dark='true'] .lab-media {
   .project .panel {
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+/* Projects (Robin Clediere): the device sits right on the page — no card behind it */
+.project .panel {
+  background: transparent;
+  overflow: visible;
+  border-radius: 0;
+}
+.project .peek {
+  display: none;
+}
+@media (hover: hover) {
+  .project .panel:hover .stage,
+  .project .panel:focus-visible .stage {
+    transform: translateY(-8px);
   }
 }

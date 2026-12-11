@@ -787,3 +787,21 @@ html.at-intro .rail-nav {
 .lab-link:hover {
   border-color: var(--accent);
 }
+
+/* Projects bleed off the right edge (Robin Clediere): the laptop runs to the window's edge,
+   the detail card sits on its left. */
+.project .panel {
+  /* Distance from the section's right edge to the window's right edge */
+  margin-right: calc(
+    -1 * (100vw - var(--rail) - var(--gutter) - min(var(--maxw), 100vw - var(--rail) - 2 * var(--gutter)))
+  );
+}
+html,
+body {
+  overflow-x: clip;
+}
+.project .stage {
+  display: block;
+  width: 100%;
+  height: auto;
+}

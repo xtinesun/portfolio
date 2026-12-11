@@ -424,9 +424,17 @@ html[data-grid='on'] .grid-overlay span {
   width: 40px;
   height: 40px;
 }
+.mail-corner,
+.mail-corner:hover {
+  border: 0;
+  background: transparent;
+}
+.mail-corner:hover {
+  color: var(--accent);
+}
 .mail-corner svg {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
 }
 
 /* ───────── Responsive ───────── */

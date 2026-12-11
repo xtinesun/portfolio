@@ -35,7 +35,7 @@ function projectHtml(p: Project, i: number): string {
 
 function labHtml(item: LabItem): string {
   const visual = item.video
-    ? `<video class="lab-media" muted loop playsinline preload="none" poster="${esc(item.video.poster)}" aria-label="${esc(item.video.alt)}" data-autoplay><source src="${esc(item.video.src)}" type="video/mp4" /></video>`
+    ? `<video class="lab-media${item.video.cover ? ' lab-media--cover' : ''}" muted loop playsinline preload="none" poster="${esc(item.video.poster)}" aria-label="${esc(item.video.alt)}" data-autoplay><source src="${esc(item.video.src)}" type="video/mp4" /></video>`
     : `<span class="lab-glyph" aria-hidden="true">${esc(item.glyph ?? '')}</span>`;
   return `
   <article class="lab-card" data-reveal>

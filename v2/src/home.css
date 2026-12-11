@@ -630,12 +630,24 @@ html.at-intro .rail-nav {
   }
 }
 
-/* Intro → first project: no full-screen gap */
+/* The intro fills the first screen on its own; the first project starts just below it */
 .intro {
-  min-height: auto;
+  min-height: 100svh;
   padding-bottom: clamp(40px, 6vw, 88px);
 }
 .work .project:first-of-type {
   min-height: auto;
   padding-top: clamp(24px, 3vw, 40px);
+}
+
+/* Lab videos made for the card (Audire, Gesture mode) fill it edge to edge, like a cover */
+.lab-card .lab-visual:has(.lab-media--cover) {
+  background: none;
+}
+.lab-card .lab-media--cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+  box-shadow: none;
 }

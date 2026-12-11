@@ -18,7 +18,8 @@ export interface LabItem {
   name: string;
   status: string;
   hook: string;
-  video?: { src: string; poster: string; alt: string };
+  /** cover: the video fills the card edge to edge (videos made at the card's 4:3 size). */
+  video?: { src: string; poster: string; alt: string; cover?: boolean };
   glyph?: string;
 }
 
@@ -79,7 +80,7 @@ export const lab: LabItem[] = [
     name: 'Audire',
     status: 'In progress · iOS · Voice AI',
     hook: 'Gives AI an ear and a voice through Siri, straight from the iPhone with no extra hardware. Say “Hey Siri, ask Claude,” speak, and hear Claude answer back.',
-    video: { src: 'assets/audire-reel.mp4', poster: 'assets/audire-reel-poster.jpg', alt: 'Audire: asking Claude a question through Siri and hearing the answer' },
+    video: { src: 'assets/audire-reel.mp4', poster: 'assets/audire-reel-poster.jpg', alt: 'Audire: asking Claude a question through Siri and hearing the answer', cover: true },
   },
   {
     name: 'Open Loops',
@@ -91,7 +92,7 @@ export const lab: LabItem[] = [
     name: 'Gesture mode',
     status: 'Live · On-device ML',
     hook: 'Browse this site with your hands: point to move, thumbs up to click, open palm and fist to scroll. Try the ✋ button at the bottom left.',
-    video: { src: 'assets/gesture-mode-reel.mp4', poster: 'assets/gesture-mode-reel-poster.jpg', alt: 'Gesture mode: a hand points, clicks and scrolls through this site' },
+    video: { src: 'assets/gesture-mode-reel.mp4', poster: 'assets/gesture-mode-reel-poster.jpg', alt: 'Gesture mode: a hand points, clicks and scrolls through this site', cover: true },
   },
 ];
 

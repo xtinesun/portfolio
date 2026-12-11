@@ -106,7 +106,7 @@ function page(): string {
     </section>
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title" class="contact-title" data-reveal>Got a <em>messy problem</em>? That’s my favorite part.</h2>
+      <h2 id="contact-title" class="contact-title" data-reveal>Let’s build something <em>together.</em></h2>
       <div class="contact-actions" data-reveal>
         <button class="btn" type="button" data-copy-email="${esc(contact.email)}">${esc(contact.email)} <span class="btn-tag">Copy</span></button>
         ${contact.links.map((l) => `<a class="text-link" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}

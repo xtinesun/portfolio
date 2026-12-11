@@ -100,3 +100,22 @@ body.page-case {
     padding-top: 88px;
   }
 }
+
+/* No hover effects on boxes: section boxes, decision cards and project-detail cards stay still.
+   Links and expandable images keep their hover. */
+.case-block:hover {
+  border-color: var(--border);
+  box-shadow: none;
+}
+.case-decision:hover {
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.case-exec-detail:hover {
+  transform: none;
+  border-color: var(--border);
+  box-shadow: none;
+}
+.case-exec-detail:hover dt::before {
+  transform: rotate(45deg);
+}

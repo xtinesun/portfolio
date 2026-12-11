@@ -686,12 +686,8 @@ html.at-intro .rail-nav {
 }
 .lab-actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: 18px;
-}
-.lab-actions .lab-note {
-  flex-basis: 100%;
+  flex-direction: column;
+  align-items: flex-start;
 }
 .lab-actions:empty {
   display: none;

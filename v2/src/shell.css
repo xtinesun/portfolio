@@ -39,6 +39,8 @@
   width: 44px;
   height: 44px;
   border-radius: 11px;
+  /* Inverted logo (light tile): a hairline keeps the tile's edge visible on light colors */
+  box-shadow: 0 0 0 1px color-mix(in srgb, #c95840 28%, transparent);
   transition: transform 0.35s var(--ease);
 }
 .rail-logo img {

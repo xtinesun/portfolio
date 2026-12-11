@@ -30,7 +30,7 @@ export function railHtml(items: NavItem[], opts: { nameHref: string; back?: { hr
     : '';
   return `
   <aside class="rail">
-    <a class="rail-logo" href="${esc(opts.nameHref)}" aria-label="Christine Noh, home"><img src="assets/favicon.svg" alt="" width="44" height="44" /></a>
+    <a class="rail-logo" href="${esc(opts.nameHref)}" aria-label="Christine Noh, home"><img src="assets/logo-inverse.svg" alt="" width="44" height="44" /></a>
     <nav class="rail-nav" aria-label="Sections">
       ${back}
       ${items.map((it) => `<a href="#${esc(it.id)}" data-nav="${esc(it.id)}">${esc(it.label)}</a>`).join('')}

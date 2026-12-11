@@ -82,6 +82,7 @@ function page(): string {
 
   <main class="content">
     <section class="intro" id="intro" aria-labelledby="intro-title">
+      <p class="eyebrow">Senior Product Designer</p>
       <h1 id="intro-title" class="intro-title" data-fill>${words(intro.lead, 0)} <em>${words(intro.accent, leadCount)}</em></h1>
       <div class="intro-foot">
         <a class="intro-arrow" href="#work" aria-label="Jump to work">↓</a>

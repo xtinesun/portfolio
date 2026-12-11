@@ -121,7 +121,7 @@ section[id] {
   color: var(--muted);
 }
 .intro-title {
-  margin-top: 0;
+  margin-top: 18px;
   font-size: clamp(46px, 7.8vw, 150px);
   line-height: 0.98;
   letter-spacing: -0.065em;

@@ -46,8 +46,22 @@ body.page-resume .case-wrap.container {
 }
 /* Download button sits at the resume's right edge */
 body.page-resume .resume-toolbar {
-  justify-content: flex-end;
+  justify-content: space-between;
   margin-bottom: 20px;
+}
+/* Back to the homepage, across from the Download button */
+body.page-resume .case-wrap .back-link {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+body.page-resume .case-wrap .back-link:hover {
+  color: var(--accent);
 }
 /* Secondary (outlined) button */
 body.page-resume .resume-download {

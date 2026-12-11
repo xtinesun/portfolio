@@ -1,0 +1,67 @@
+# Publishes christinenoh.com.
+# On every push to main: builds Portfolio 2.0 (v2/) and puts it on top of the rest of the site,
+# so pages 2.0 still links to (resume, colophon, presentation, older case studies) keep working.
+# One-time setup: GitHub repo → Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: v2/package-lock.json
+
+      - name: Turn v2/public links into real folders (shared assets, styles, scripts)
+        run: |
+          for f in v2/public/*; do
+            if [ -L "$f" ]; then
+              target="$(readlink -f "$f")"
+              rm "$f"
+              cp -R "$target" "$f"
+            fi
+          done
+
+      - name: Build Portfolio 2.0
+        working-directory: v2
+        run: |
+          npm ci
+          npm run build
+
+      - name: Put the site together
+        run: |
+          mkdir _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'v2' --exclude 'node_modules' --exclude '_site' ./ _site/
+          cp -R v2/dist/. _site/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

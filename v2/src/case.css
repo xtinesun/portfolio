@@ -1,0 +1,127 @@
+/* ─────────────────────────────────────────────────────────────
+   Portfolio 2.0 · case study pages
+   The case-study content keeps the main site's styles (public/styles.css).
+   This file maps those styles onto the 2.0 colors and fonts, and sets the layout.
+   ───────────────────────────────────────────────────────────── */
+
+/* Old style tokens → 2.0 color slider tokens */
+html:root {
+  --text-muted: var(--muted);
+  --text-subtle: var(--muted);
+  --border: var(--line);
+  --border-hover: color-mix(in srgb, var(--line) 65%, var(--text));
+  --accent-bold: var(--accent);
+  --accent-bold-hover: color-mix(in srgb, var(--accent) 85%, var(--text));
+  --bg-soft: var(--panel);
+  --bg-elevated: color-mix(in srgb, var(--bg) 55%, var(--panel));
+  --on-accent: var(--bg);
+  --font-sans: var(--sans);
+  --font-serif: var(--serif);
+
+}
+
+body.page-case {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* Layout */
+/* Full page width: from the side rail to the right edge */
+.case-wrap.container {
+  width: auto;
+  margin-left: calc(var(--rail) + var(--gutter));
+  margin-right: var(--gutter);
+  padding-top: var(--align-top);
+}
+.case-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+.case-wrap .back-link,
+.case-toolbar {
+  display: none;
+}
+/* Top links scroll away with the page so they never sit on top of the text */
+.toplinks {
+  position: absolute;
+}
+.case-toolbar {
+  justify-content: flex-end;
+}
+.case-footer {
+  margin: clamp(64px, 8vw, 120px) var(--gutter) 0 calc(var(--rail) + var(--gutter));
+}
+
+/* Header image: the homepage's laptop image, sitting right on the page (Robin Clediere) */
+.case-hero-stage {
+  margin: 0 0 clamp(24px, 4vw, 40px);
+}
+.case-hero-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* The image has breathing room above the laptop (7.5% of its width).
+     Pull it up so the laptop's top edge lines up with the first link in the side nav. */
+  margin-top: calc(-7.5% + var(--nav-nudge, 0px));
+}
+
+/* Headings in Inter, set tight (Kyson Dana) */
+.case-header h1 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 5vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+
+/* The old site's floating gesture button styles also match the rail button: undo them */
+.rail .gesture-toggle {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  padding: 0;
+  box-shadow: none;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 70%, var(--panel));
+  color: var(--text);
+  font: 600 18px/1 var(--sans);
+}
+.rail .gesture-toggle:hover,
+.rail .gesture-toggle[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--bg) 70%, var(--panel));
+}
+.gesture-panel {
+  right: auto;
+}
+
+@media (max-width: 1080px) {
+  .case-wrap.container {
+    padding-top: 88px;
+  }
+}
+
+/* No hover effects on boxes: section boxes, decision cards and project-detail cards stay still.
+   Links and expandable images keep their hover. */
+.case-block:hover {
+  border-color: var(--border);
+  box-shadow: none;
+}
+.case-decision:hover {
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.case-exec-detail:hover {
+  transform: none;
+  border-color: var(--border);
+  box-shadow: none;
+}
+.case-exec-detail:hover dt::before {
+  transform: rotate(45deg);
+}
+
+/* "What's next" (and other expandable rows): no separate white strip; the row shows its box's color */
+#future .case-accordion,
+.case-block .case-accordion {
+  background: transparent;
+}

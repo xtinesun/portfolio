@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Christine Noh · Senior Product Designer</title>
+    <meta name="description" content="Christine Noh is a senior product designer for Gen AI and 0→1 products. She led Kajabi’s first paid AI product from first question to launch." />
+    <link rel="icon" href="assets/favicon-32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <script>
+      // Paint the visitor's saved color and grid choice before the page shows, so nothing flashes.
+      try {
+        var v = JSON.parse(localStorage.getItem('cn-tone-vars') || 'null');
+        if (v) for (var k in v) document.documentElement.style.setProperty(k, v[k]);
+        var d = localStorage.getItem('cn-tone-dark');
+        if (d) document.documentElement.dataset.dark = d;
+        if (localStorage.getItem('cn-grid') === '1') document.documentElement.dataset.grid = 'on';
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="page-home">
+    <a class="skip" href="#work">Skip to work</a>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

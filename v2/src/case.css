@@ -119,3 +119,9 @@ body.page-case {
 .case-exec-detail:hover dt::before {
   transform: rotate(45deg);
 }
+
+/* "What's next" (and other expandable rows): no separate white strip; the row shows its box's color */
+#future .case-accordion,
+.case-block .case-accordion {
+  background: transparent;
+}

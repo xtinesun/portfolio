@@ -47,7 +47,7 @@ function labHtml(item: LabItem): string {
     ? `<a class="lab-link" href="${esc(item.link.href)}" target="_blank" rel="noopener">${esc(item.link.label)} <span aria-hidden="true">↗</span></a>`
     : '';
   const tryGesture = item.tryGesture
-    ? `<button type="button" class="lab-link lab-try" data-gesture-toggle aria-pressed="false" data-label-off="Try the beta" data-label-on="Turn off gesture mode"><span data-gesture-toggle-label>Try the beta</span></button>
+    ? `<button type="button" class="lab-switch" data-gesture-toggle aria-pressed="false" data-label-off="Try the beta" data-label-on="Gesture mode is on"><span class="lab-switch-track" aria-hidden="true"><span class="lab-switch-knob"></span></span><span data-gesture-toggle-label>Try the beta</span></button>
        <p class="lab-note lab-note--desktop">Uses your camera. Video stays on your device and is never uploaded. Press Esc to stop.</p>
        <p class="lab-note lab-note--mobile">Best on a laptop or desktop with a webcam. Open this page there to try it.</p>`
     : '';
@@ -96,7 +96,7 @@ function page(): string {
 
     <section class="lab" id="lab" aria-labelledby="lab-title">
       <div class="head" data-reveal>
-        <h2 id="lab-title" class="head-title">Lab: Building with <em>Claude</em>.</h2>
+        <h2 id="lab-title" class="head-title">Lab – Building with <em>Claude</em>.</h2>
       </div>
       <div class="lab-grid">${lab.map(labHtml).join('')}</div>
     </section>

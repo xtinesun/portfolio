@@ -37,7 +37,7 @@ export interface Principle {
 const SITE = 'https://christinenoh.com';
 
 export const intro = {
-  lead: 'Hi, I’m Christine — I design for complex products, from ambiguity to',
+  lead: 'Hi, I’m Christine – I design for complex products, from ambiguity to',
   accent: 'measurable outcomes.',
   sub: 'I led Creator Studio, Kajabi’s first paid AI product, from 0→1 through GA. Now I design AI products, and design with AI, in Figma and Claude.',
 };

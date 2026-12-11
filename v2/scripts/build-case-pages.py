@@ -95,6 +95,8 @@ def build(name: str) -> None:
         for marker, sid, _label in RESUME_SECTIONS:
             assert marker in html, marker
             html = html.replace(marker, marker[:-1] + f' id="{sid}">', 1)
+        assert "← Back home</a>" in html
+        html = html.replace("← Back home</a>", "← Back</a>", 1)
     else:
         html, nav = cut(html, r'\s*<nav class="case-nav"[^>]*>.*?</nav>')
     html, _ = cut(html, r'\s*<footer class="site-footer">.*?</footer>')

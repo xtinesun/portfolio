@@ -36,12 +36,13 @@ FONTS = (
     '&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />'
 )
 RESTORE = """<script>
-      // Paint the visitor's saved color and grid choice before the page shows, so nothing flashes.
+      // Case studies open in White. Paint the visitor's saved case-study color (or White) and grid
+      // choice before the page shows, so nothing flashes.
       try {
-        var v = JSON.parse(localStorage.getItem('cn-tone-vars') || 'null');
-        if (v) for (var k in v) document.documentElement.style.setProperty(k, v[k]);
-        var d = localStorage.getItem('cn-tone-dark');
-        if (d) document.documentElement.dataset.dark = d;
+        var v = JSON.parse(localStorage.getItem('cn-case-tone-vars') || 'null') ||
+          { '--bg': '#ffffff', '--panel': '#f2f2f2', '--text': '#111111', '--muted': '#5f5f5f', '--line': '#e6e6e6', '--accent': '#a8432e' };
+        for (var k in v) document.documentElement.style.setProperty(k, v[k]);
+        document.documentElement.dataset.dark = localStorage.getItem('cn-case-tone-dark') || 'false';
         if (localStorage.getItem('cn-grid') === '1') document.documentElement.dataset.grid = 'on';
       } catch (e) {}
     </script>"""

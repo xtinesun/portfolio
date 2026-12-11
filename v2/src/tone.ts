@@ -21,11 +21,14 @@ export const STOPS: Stop[] = [
   { name: 'Black', bg: '#000000', panel: '#141414', text: '#f5f5f5', muted: '#9a9a9a', line: '#262626', accent: '#f5f5f5' },
 ];
 
-/** Where the slider starts for a first-time visitor: Cream. */
-const DEFAULT_POS = 1 / (STOPS.length - 1);
+export interface ToneOptions {
+  /** Storage key prefix. Case study pages use their own, so they can start in a different color. */
+  prefix?: string;
+  /** Color a first-time visitor starts on. */
+  start?: string;
+}
 
 const KEYS: (keyof Omit<Stop, 'name'>)[] = ['bg', 'panel', 'text', 'muted', 'line', 'accent'];
-const POS_KEY = 'cn-tone-pos';
 
 const hex = (h: string): number[] => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const toHex = (c: number[]): string => '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('');
@@ -56,7 +59,7 @@ function nearestName(pos: number): string {
   return STOPS[Math.round(pos * (STOPS.length - 1))]!.name;
 }
 
-function apply(pos: number, save: boolean): void {
+function apply(pos: number, save: boolean, prefix: string): void {
   const vars = varsAt(pos);
   const root = document.documentElement;
   Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
@@ -64,16 +67,19 @@ function apply(pos: number, save: boolean): void {
   root.dataset.dark = dark;
   if (save) {
     try {
-      localStorage.setItem(POS_KEY, String(pos));
-      localStorage.setItem('cn-tone-vars', JSON.stringify(vars));
-      localStorage.setItem('cn-tone-dark', dark);
+      localStorage.setItem(`${prefix}-pos`, String(pos));
+      localStorage.setItem(`${prefix}-vars`, JSON.stringify(vars));
+      localStorage.setItem(`${prefix}-dark`, dark);
     } catch {
       /* storage blocked: still works for this visit */
     }
   }
 }
 
-export function initTone(): void {
+export function initTone(opts: ToneOptions = {}): void {
+  const prefix = opts.prefix ?? 'cn-tone';
+  const startIndex = Math.max(0, STOPS.findIndex((st) => st.name === (opts.start ?? 'Cream')));
+  const DEFAULT_POS = startIndex / (STOPS.length - 1);
   const control = document.querySelector<HTMLElement>('[data-tone]');
   const track = document.querySelector<HTMLElement>('[data-tone-track]');
   const thumb = document.querySelector<HTMLElement>('[data-tone-thumb]');
@@ -81,14 +87,14 @@ export function initTone(): void {
 
   let pos = DEFAULT_POS;
   try {
-    const saved = localStorage.getItem(POS_KEY);
+    const saved = localStorage.getItem(`${prefix}-pos`);
     if (saved !== null && !Number.isNaN(Number(saved))) pos = Number(saved);
   } catch {
     pos = DEFAULT_POS;
   }
 
   const render = (save: boolean): void => {
-    apply(pos, save);
+    apply(pos, save, prefix);
     thumb.style.setProperty('--pos', String(pos));
     thumb.setAttribute('aria-valuenow', String(Math.round(pos * 100)));
     thumb.setAttribute('aria-valuetext', nearestName(pos));

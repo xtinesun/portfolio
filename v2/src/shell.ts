@@ -2,6 +2,7 @@
 // side rail (name, section nav, color / grid / gesture buttons), footer, toast.
 import { contact } from './data';
 import { initTone, STOPS } from './tone';
+import type { ToneOptions } from './tone';
 import { initGestures, initGrid } from './controls';
 import { initClock } from './clock';
 import { initNav } from './nav';
@@ -110,8 +111,8 @@ function initCopyEmail(): void {
 }
 
 /** Wire up everything the shell renders. Call after the shell markup is in the page. */
-export function initShell(firstSection: string): void {
-  initTone();
+export function initShell(firstSection: string, tone: ToneOptions = {}): void {
+  initTone(tone);
   initGrid();
   initNav(firstSection);
   initClock(contact.timeZone);

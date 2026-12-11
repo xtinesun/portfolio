@@ -13,4 +13,5 @@ document.body.insertAdjacentHTML(
 document.querySelector('main')?.insertAdjacentHTML('afterend', footerHtml('case-footer'));
 document.body.insertAdjacentHTML('beforeend', overlaysHtml({ back: true }));
 
-initShell(sections[0]?.id ?? '');
+// Case studies open in White; their color choice is remembered separately from the homepage.
+initShell(sections[0]?.id ?? '', { prefix: 'cn-case-tone', start: 'White' });

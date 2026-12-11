@@ -34,7 +34,6 @@ export interface Principle {
   body: string;
 }
 
-const SITE = 'https://christinenoh.com';
 
 export const intro = {
   lead: 'Hi, I’m Christine – I design for complex products, from ambiguity to',
@@ -142,7 +141,7 @@ export const principles: Principle[] = [
 export const contact = {
   email: 'hi@christinenoh.com',
   links: [
-    { label: 'Resume', href: `${SITE}/resume.html` },
+    { label: 'Resume', href: './resume.html' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/xtinesun' },
   ],
   timeZone: 'America/Los_Angeles',

@@ -491,3 +491,15 @@ html[data-grid='on'] .grid-overlay span {
 .rail-back:hover {
   color: var(--accent);
 }
+
+/* Printing (e.g. the resume): only the page content */
+@media print {
+  .rail,
+  .grid-overlay,
+  .footer,
+  .toast,
+  .gesture-panel,
+  .gesture-cursor {
+    display: none !important;
+  }
+}

@@ -128,7 +128,13 @@ function page(): string {
       <h2 id="contact-title" class="contact-title" data-reveal>Let’s build something <em>together.</em></h2>
       <div class="contact-actions" data-reveal>
         <button class="btn" type="button" data-copy-email="${esc(contact.email)}">${esc(contact.email)} <span class="btn-tag">Copy</span></button>
-        ${contact.links.map((l) => `<a class="text-link" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}
+        ${contact.links
+          .map((l) =>
+            l.href.startsWith('http')
+              ? `<a class="text-link" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`
+              : `<a class="text-link" href="${esc(l.href)}">${esc(l.label)}</a>`,
+          )
+          .join('')}
       </div>
     </section>
 

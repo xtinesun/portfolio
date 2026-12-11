@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Builds the Portfolio 2.0 case-study pages from the main site's case studies.
+Builds the Portfolio 2.0 case-study pages and resume page from the main site's versions.
 
     cd v2 && python3 scripts/build-case-pages.py
 
@@ -20,7 +20,14 @@ from pathlib import Path
 
 V2 = Path(__file__).resolve().parent.parent
 ROOT = V2.parent
-PAGES = ["case-study-01.html", "case-study-02.html", "case-study-03.html"]
+PAGES = ["case-study-01.html", "case-study-02.html", "case-study-03.html", "resume.html"]
+
+# Resume sections get ids (handy for links), but the resume has no side-rail section nav.
+RESUME_SECTIONS = [
+    ('<div class="experience">', "experience", "Experience"),
+    ('<div class="skills-wide">', "skills", "Skills"),
+    ('<div class="bottom-col">', "education", "Education"),
+]
 SITE = "https://christinenoh.com"
 
 # Header image per case study: the homepage's laptop "stage" image (assets/stage/).
@@ -75,40 +82,43 @@ def build(name: str) -> None:
     html = (ROOT / name).read_text(encoding="utf-8")
 
     # Head: shared styles from public/, new fonts, color restore.
-    html = re.sub(r'\s*<link rel="stylesheet" href="\./(styles|mockups)\.css[^"]*" />', "", html)
+    # Shared styles from public/, kept in their original spot so page-specific styles still win.
+    html = re.sub(r'<link rel="stylesheet" href="\./(styles|mockups)\.css[^"]*" />', r'<link rel="stylesheet" href="/\1.css" />', html)
     html = re.sub(r'<link\s+href="https://fonts\.googleapis\.com/css2\?[^"]*"\s+rel="stylesheet"\s*/>', FONTS, html, flags=re.S)
-    html = html.replace(
-        "</head>",
-        '    <link rel="stylesheet" href="/styles.css" />\n    <link rel="stylesheet" href="/mockups.css" />\n    '
-        + RESTORE
-        + "\n  </head>",
-        1,
-    )
+    html = html.replace("</head>", "    " + RESTORE + "\n  </head>", 1)
 
     # Old shell pieces out.
     html, _ = cut(html, r'\s*<header class="site-header" data-header>.*?</header>')
-    html, nav = cut(html, r'\s*<nav class="case-nav"[^>]*>.*?</nav>')
+    is_resume = name == "resume.html"
+    if is_resume:
+        nav = ""
+        for marker, sid, _label in RESUME_SECTIONS:
+            assert marker in html, marker
+            html = html.replace(marker, marker[:-1] + f' id="{sid}">', 1)
+    else:
+        html, nav = cut(html, r'\s*<nav class="case-nav"[^>]*>.*?</nav>')
     html, _ = cut(html, r'\s*<footer class="site-footer">.*?</footer>')
     html, _ = cut(html, r'\s*<div class="gesture-ui">.*?<script type="module" src="\./gestures\.js[^"]*"></script>')
 
-    sections = [
+    sections = [] if is_resume else [
         {"id": m.group(1), "label": re.sub(r"<[^>]+>", "", m.group(2)).replace("&amp;", "&").replace("&#39;", "’").replace("'", "’").strip()}
         for m in re.finditer(r'<a href="#([^"]+)" data-nav-link>(.*?)</a>', nav, flags=re.S)
     ]
 
     # Header visual: the crisp laptop image, like the homepage.
-    img, alt = HEROES[name]
-    html = replace_element(
-        html,
-        "case-hero-mockup",
-        f'<figure class="case-hero-stage reveal" data-reveal><img src="./assets/stage/{img}" alt="{alt}" '
-        'width="2112" height="1320" decoding="async" fetchpriority="high" /></figure>',
-    )
+    img, alt = HEROES.get(name, (None, None))
+    if img:
+        html = replace_element(
+            html,
+            "case-hero-mockup",
+            f'<figure class="case-hero-stage reveal" data-reveal><img src="./assets/stage/{img}" alt="{alt}" '
+            'width="2112" height="1320" decoding="async" fetchpriority="high" /></figure>',
+        )
 
     # Scripts and links.
     html = re.sub(r'src="\./(script|media)\.js[^"]*"', r'src="/\1.js"', html)
     html = html.replace('href="./index.html#projects"', 'href="./index.html#work"')
-    for page in ("resume.html", "cs1-presentation.html", "colophon.html", "case-study-04.html", "case-study-05.html"):
+    for page in ("cs1-presentation.html", "colophon.html", "case-study-04.html", "case-study-05.html"):
         html = html.replace(f'href="./{page}"', f'href="{SITE}/{page}"')
     html = re.sub(r'\s*<li><a href="https://christinenoh\.com/case-study-0[45]\.html".*?</li>', "", html, flags=re.S)
 

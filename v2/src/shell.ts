@@ -58,7 +58,10 @@ export function railHtml(items: NavItem[], opts: { nameHref: string; back?: { hr
 export function toplinksHtml(): string {
   return `
   <nav class="toplinks" aria-label="Contact">
-    ${contact.links.map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
+    ${contact.links
+      .filter((l) => l.href.startsWith('http'))
+      .map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`)
+      .join('')}
     <button class="pill" type="button" data-copy-email="${esc(contact.email)}" aria-label="Copy my email address">Email</button>
   </nav>`;
 }

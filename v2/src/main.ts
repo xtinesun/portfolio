@@ -53,7 +53,6 @@ function page(): string {
   return `
   ${railHtml(
     [
-      { id: 'intro', label: 'Intro' },
       { id: 'work', label: 'Work' },
       { id: 'lab', label: 'Lab' },
       { id: 'about', label: 'About' },
@@ -135,7 +134,7 @@ function initIntroNav(): void {
 const app = document.querySelector<HTMLDivElement>('#app');
 if (app) {
   app.innerHTML = page();
-  initShell('intro');
+  initShell('work');
   initHeadline();
   initIntroNav();
   initReveal();

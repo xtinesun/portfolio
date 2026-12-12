@@ -152,29 +152,29 @@ export const voices = {
     },
   ] as Voice[],
   more: [
-    { quote: '“[Christine] killed it today during the Adobe meeting!”', name: 'Sean K.', role: 'President and Chief Product Officer, Kajabi' },
+    { quote: '“[Christine] killed it today during the Adobe meeting!”', name: 'Sean K.', role: 'President and Chief Product Officer @ Kajabi' },
     {
       quote:
         '“Her meticulous attention to detail and hero-first approach were instrumental in simplifying a highly complex feature into something truly usable… an indispensable asset to both the engineering and product teams.”',
       name: 'Brent T.',
-      role: 'Director of Product',
+      role: 'Director of Product @ Kajabi',
     },
     {
       quote:
         '“Your creativity and dedication to design have consistently impressed me. This level of rigour sets you apart from other designers I’ve worked with outside of Kajabi.”',
       name: 'David W.',
-      role: 'Senior Product Manager, Creator Tools',
+      role: 'Senior Product Manager, Creator Tools @ Kajabi',
     },
     {
       quote: '“She is an invaluable partner who enables our team to move quickly and thoughtfully.”',
       name: 'Sophia S.',
-      role: 'Senior Product Manager, Marketing Tools',
+      role: 'Senior Product Manager, Marketing Tools @ Kajabi',
     },
     {
       quote:
         '“Her approachable and professional demeanor creates a space where team members freely share ideas and feedback.”',
       name: 'Gabriel T.',
-      role: 'Senior Product Designer',
+      role: 'Senior Product Designer @ Kajabi',
     },
   ] as Voice[],
 };

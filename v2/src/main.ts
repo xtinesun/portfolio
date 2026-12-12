@@ -73,8 +73,8 @@ function page(): string {
   ${railHtml(
     [
       { id: 'work', label: 'Work' },
-      { id: 'words', label: 'In their words' },
       { id: 'lab', label: 'Lab' },
+      { id: 'words', label: 'In their words' },
       { id: 'about', label: 'About' },
       { id: 'how-i-work', label: 'How I work' },
       { id: 'contact', label: 'Contact' },
@@ -95,6 +95,13 @@ function page(): string {
     <section class="work" id="work" aria-labelledby="work-title">
       <h2 id="work-title" class="sr-only">Selected work</h2>
       ${projects.map(projectHtml).join('')}
+    </section>
+
+    <section class="lab" id="lab" aria-labelledby="lab-title">
+      <div class="head" data-reveal>
+        <h2 id="lab-title" class="head-title">Lab – Building with <em>Claude</em>.</h2>
+      </div>
+      <div class="lab-grid">${lab.map(labHtml).join('')}</div>
     </section>
 
     <section class="words" id="words" aria-labelledby="words-title">
@@ -129,13 +136,6 @@ function page(): string {
           <button type="button" class="ctl" data-words-next aria-label="More quotes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
         </div>
       </div>
-    </section>
-
-    <section class="lab" id="lab" aria-labelledby="lab-title">
-      <div class="head" data-reveal>
-        <h2 id="lab-title" class="head-title">Lab – Building with <em>Claude</em>.</h2>
-      </div>
-      <div class="lab-grid">${lab.map(labHtml).join('')}</div>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">

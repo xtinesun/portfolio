@@ -909,6 +909,18 @@ body {
 .words-more-link {
   margin-top: 32px;
 }
+/* Secondary (outlined) button */
+.btn--outline {
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--text);
+  text-decoration: none;
+  gap: 8px;
+}
+.btn--outline:hover {
+  background: var(--text);
+  color: var(--bg);
+}
 @media (max-width: 860px) {
   .words {
     padding-block: 96px 88px;

@@ -148,7 +148,7 @@ export const voices = {
       quote:
         '“Engineers lean on her expertise and love bouncing ideas off her. Her ability to lead collaborative sessions and take inputs from many people has earned her lots of trust with engineering and leaders across the team.”',
       name: 'Matt R.',
-      role: 'Senior Director of Engineering',
+      role: 'Senior Director of Engineering @ Kajabi',
     },
   ] as Voice[],
   more: [

@@ -120,16 +120,25 @@ function page(): string {
       <div class="head" data-reveal>
         <h2 id="words-title" class="head-title">In their <em>words</em>.</h2>
       </div>
-      <ul class="word-list">
-        ${[...voices.featured, ...voices.more]
-          .map(
-            (v) => `<li class="word-row" data-reveal>
-              <blockquote class="word-quote">${esc(v.quote)}</blockquote>
-              <p class="word-person"><strong>${esc(v.name)}</strong><span>${esc(v.role)}</span></p>
-            </li>`,
-          )
-          .join('')}
-      </ul>
+      <div class="qstack-wrap" data-reveal>
+        <div class="qstack" tabindex="0" role="region" aria-roledescription="card stack"
+          aria-label="Quotes. Drag the top card, or use the arrow keys.">
+          ${[...voices.featured, ...voices.more]
+            .map(
+              (v) => `<figure class="qcard">
+                <blockquote class="word-quote">${esc(v.quote)}</blockquote>
+                <figcaption class="word-person"><strong>${esc(v.name)}</strong><span>${esc(v.role)}</span></figcaption>
+              </figure>`,
+            )
+            .join('')}
+        </div>
+        <div class="qstack-bar">
+          <button type="button" class="ctl" data-q-prev aria-label="Previous quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <p class="qstack-count" aria-live="polite"><span data-q-count>1</span> / ${voices.featured.length + voices.more.length}</p>
+          <button type="button" class="ctl" data-q-next aria-label="Next quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          <span class="qstack-hint" aria-hidden="true">Drag to shuffle</span>
+        </div>
+      </div>
       <p class="words-more-link" data-reveal>
         <a class="more-link" href="${esc(voices.moreLink)}" target="_blank" rel="noopener" aria-label="More recommendations on LinkedIn">More <span aria-hidden="true">↗</span></a>
       </p>
@@ -192,6 +201,127 @@ function initIntroNav(): void {
   window.addEventListener('resize', sync);
 }
 
+/**
+ * Card stack (NyxUI): the top quote sits in front of a smaller, lower stack.
+ * Drag it past 120px and it flies off, then tucks in at the back; a short drag snaps back.
+ * Buttons and arrow keys do the same.
+ */
+function initQuoteStack(): void {
+  const stack = document.querySelector<HTMLElement>('.qstack');
+  if (!stack) return;
+  const cards = [...stack.querySelectorAll<HTMLElement>('.qcard')];
+  const count = document.querySelector<HTMLElement>('[data-q-count]');
+  const SHOW = 3; // top card + two behind
+  const OFFSET = 14; // px between cards
+  const SCALE = 0.06; // smaller per level
+  const THRESHOLD = 120; // px drag to fly off
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let order = cards.map((_c, i) => i);
+  let busy = false;
+
+  const place = (card: HTMLElement, depth: number): void => {
+    const d = Math.min(depth, SHOW - 1);
+    card.style.zIndex = String(cards.length - depth);
+    card.style.transform = `translateY(${d * OFFSET}px) scale(${1 - d * SCALE})`;
+    card.style.opacity = depth < SHOW ? '1' : '0';
+    card.setAttribute('aria-hidden', depth === 0 ? 'false' : 'true');
+  };
+  const layout = (): void => {
+    order.forEach((ci, depth) => place(cards[ci]!, depth));
+    if (count) count.textContent = String(order[0]! + 1);
+  };
+  const fit = (): void => {
+    const h = Math.max(...cards.map((c) => c.offsetHeight));
+    stack.style.height = `${h + OFFSET * (SHOW - 1)}px`;
+  };
+
+  /** Fly the top card off to one side, then send it to the back. */
+  const advance = (dir: 1 | -1, fromX = 0): void => {
+    if (busy) return;
+    busy = true;
+    const top = cards[order[0]!]!;
+    const out = (stack.offsetWidth * 0.9 + 120) * dir;
+    top.style.transition = reduce ? 'none' : 'transform 0.45s cubic-bezier(.2,.7,.3,1), opacity 0.45s';
+    top.style.transform = `translateX(${out}px) rotate(${dir * 14}deg)`;
+    top.style.opacity = '0';
+    order = [...order.slice(1), order[0]!];
+    order.slice(0, -1).forEach((ci, depth) => place(cards[ci]!, depth));
+    if (count) count.textContent = String(order[0]! + 1);
+    window.setTimeout(
+      () => {
+        top.style.transition = 'none';
+        place(top, order.length - 1);
+        void top.offsetWidth;
+        top.style.transition = '';
+        busy = false;
+      },
+      reduce ? 0 : 460,
+    );
+    void fromX;
+  };
+  /** Bring the last card back to the top. */
+  const back = (): void => {
+    if (busy) return;
+    order = [order[order.length - 1]!, ...order.slice(0, -1)];
+    const top = cards[order[0]!]!;
+    top.style.transition = 'none';
+    top.style.transform = 'translateX(-60px) rotate(-6deg)';
+    top.style.opacity = '0';
+    top.style.zIndex = String(cards.length + 1);
+    void top.offsetWidth;
+    top.style.transition = '';
+    layout();
+  };
+
+  // Drag the top card
+  let startX = 0;
+  let dx = 0;
+  let dragging = false;
+  stack.addEventListener('pointerdown', (e) => {
+    const top = cards[order[0]!]!;
+    if (busy || !top.contains(e.target as Node)) return;
+    dragging = true;
+    startX = e.clientX;
+    dx = 0;
+    top.setPointerCapture(e.pointerId);
+    top.style.transition = 'none';
+    stack.classList.add('is-dragging');
+  });
+  stack.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    dx = e.clientX - startX;
+    cards[order[0]!]!.style.transform = `translateX(${dx}px) rotate(${dx * 0.05}deg)`;
+  });
+  const end = (): void => {
+    if (!dragging) return;
+    dragging = false;
+    stack.classList.remove('is-dragging');
+    const top = cards[order[0]!]!;
+    top.style.transition = '';
+    if (Math.abs(dx) > THRESHOLD) advance(dx > 0 ? 1 : -1, dx);
+    else place(top, 0);
+  };
+  stack.addEventListener('pointerup', end);
+  stack.addEventListener('pointercancel', end);
+
+  document.querySelector('[data-q-next]')?.addEventListener('click', () => advance(1));
+  document.querySelector('[data-q-prev]')?.addEventListener('click', back);
+  stack.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      advance(1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      back();
+    }
+  });
+
+  layout();
+  fit();
+  window.addEventListener('resize', fit);
+  document.fonts?.ready.then(fit);
+}
+
 const app = document.querySelector<HTMLDivElement>('#app');
 if (app) {
   app.innerHTML = page();
@@ -200,4 +330,5 @@ if (app) {
   initIntroNav();
   initReveal();
   initVideos();
+  initQuoteStack();
 }

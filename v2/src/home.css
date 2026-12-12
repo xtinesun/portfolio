@@ -861,50 +861,84 @@ body {
   padding-block: 140px 120px;
   border-top: 1px solid var(--line);
 }
-.word-list {
-  list-style: none;
-  padding: 0;
-  margin: 56px 0 0;
-  columns: 2;
-  column-gap: 40px;
+/* Card stack (NyxUI): drag the top quote away to see the next */
+.qstack-wrap {
+  max-width: 680px;
+  margin-top: 56px;
 }
-/* Each quote is a soft blob that drifts and slowly changes shape */
-.word-row {
-  break-inside: avoid;
+.qstack {
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+  outline: none;
+}
+.qstack:focus-visible .qcard:first-child,
+.qstack:focus-visible {
+  outline: none;
+}
+.qstack:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 2px solid var(--accent);
+  border-radius: 30px;
+  pointer-events: none;
+}
+.qcard {
+  position: absolute;
+  inset: 0 0 auto 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  margin: 0 var(--mr, 0) 40px var(--ml, 0);
-  padding: 44px 46px 40px;
-  background: color-mix(in srgb, var(--text) 5%, var(--bg));
-  border-radius: 46% 54% 50% 50% / 30% 34% 36% 32%;
-  animation: blob-drift var(--dur, 16s) ease-in-out var(--delay, 0s) infinite alternate;
+  gap: 24px;
+  min-height: 260px;
+  padding: 40px 44px 36px;
+  background: color-mix(in srgb, var(--text) 4%, var(--bg));
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--text) 35%, transparent);
+  transform-origin: 50% 0;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1), opacity 0.35s;
+  cursor: grab;
   will-change: transform;
 }
-.word-row:nth-child(1) { --dur: 17s; --delay: -3s; --mr: 6%; }
-.word-row:nth-child(2) { --dur: 21s; --delay: -11s; --ml: 8%; }
-.word-row:nth-child(3) { --dur: 15s; --delay: -7s; --ml: 12%; }
-.word-row:nth-child(4) { --dur: 19s; --delay: -1s; --mr: 4%; }
-.word-row:nth-child(5) { --dur: 23s; --delay: -14s; --ml: 4%; --mr: 6%; }
-.word-row:nth-child(6) { --dur: 18s; --delay: -9s; --mr: 10%; }
-.word-row:nth-child(7) { --dur: 20s; --delay: -5s; --ml: 10%; }
-@keyframes blob-drift {
-  0% {
-    transform: translate(0, 0);
-    border-radius: 46% 54% 50% 50% / 30% 34% 36% 32%;
-  }
-  50% {
-    transform: translate(10px, -12px);
-    border-radius: 54% 46% 44% 56% / 36% 28% 34% 38%;
-  }
-  100% {
-    transform: translate(-8px, 8px);
-    border-radius: 50% 50% 56% 44% / 32% 38% 30% 36%;
-  }
+.qstack.is-dragging .qcard {
+  cursor: grabbing;
+}
+.qcard .word-person {
+  margin-top: auto;
+}
+.qstack-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+.qstack-bar .ctl svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.qstack-count {
+  margin: 0;
+  min-width: 44px;
+  text-align: center;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.qstack-hint {
+  margin-left: 8px;
+  font-size: 13px;
+  color: var(--muted);
 }
 @media (prefers-reduced-motion: reduce) {
-  .word-row {
-    animation: none;
+  .qcard {
+    transition: none;
   }
 }
 .word-person {
@@ -953,15 +987,12 @@ body {
   .words {
     padding-block: 96px 88px;
   }
-  .word-list {
-    columns: 1;
-  }
-  .word-row {
-    --ml: 0 !important;
-    --mr: 0 !important;
-    margin-bottom: 22px;
-    padding: 34px 30px 30px;
+  .qcard {
+    padding: 30px 26px 26px;
     gap: 18px;
+  }
+  .qstack-hint {
+    display: none;
   }
 }
 

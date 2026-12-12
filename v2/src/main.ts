@@ -111,7 +111,8 @@ function page(): string {
 
     <section class="lab" id="lab" aria-labelledby="lab-title">
       <div class="head" data-reveal>
-        <h2 id="lab-title" class="head-title">Lab – Building with <em>Claude</em>.</h2>
+        <p class="label">Lab</p>
+        <h2 id="lab-title" class="head-title">Building with <em>Claude</em>.</h2>
       </div>
       <div class="lab-grid">${lab.map(labHtml).join('')}</div>
     </section>
@@ -131,17 +132,20 @@ function page(): string {
               </figure>`,
             )
             .join('')}
+          <figure class="qcard qcard--more">
+            <a class="qcard-more" href="${esc(voices.moreLink)}" target="_blank" rel="noopener">
+              <span class="qcard-more-title">See more</span>
+              <span class="qcard-more-sub">More recommendations on LinkedIn <span aria-hidden="true">↗</span></span>
+            </a>
+          </figure>
         </div>
         <div class="qstack-bar">
           <button type="button" class="ctl" data-q-prev aria-label="Previous quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-          <p class="qstack-count" aria-live="polite"><span data-q-count>1</span> / ${voices.featured.length + voices.more.length}</p>
+          <p class="qstack-count" aria-live="polite"><span data-q-count>1</span> / ${voices.featured.length + voices.more.length + 1}</p>
           <button type="button" class="ctl" data-q-next aria-label="Next quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
           <span class="qstack-hint" aria-hidden="true">Drag to shuffle</span>
         </div>
       </div>
-      <p class="words-more-link" data-reveal>
-        <a class="more-link" href="${esc(voices.moreLink)}" target="_blank" rel="noopener" aria-label="More recommendations on LinkedIn">More <span aria-hidden="true">↗</span></a>
-      </p>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">
@@ -225,6 +229,7 @@ function initQuoteStack(): void {
     card.style.transform = `translateY(${d * OFFSET}px) scale(${1 - d * SCALE})`;
     card.style.opacity = depth < SHOW ? '1' : '0';
     card.setAttribute('aria-hidden', depth === 0 ? 'false' : 'true');
+    card.querySelectorAll('a').forEach((a) => (a.tabIndex = depth === 0 ? 0 : -1));
   };
   const layout = (): void => {
     order.forEach((ci, depth) => place(cards[ci]!, depth));
@@ -277,19 +282,27 @@ function initQuoteStack(): void {
   let startX = 0;
   let dx = 0;
   let dragging = false;
+  let captured = false;
+  let pointerId = 0;
   stack.addEventListener('pointerdown', (e) => {
     const top = cards[order[0]!]!;
     if (busy || !top.contains(e.target as Node)) return;
     dragging = true;
     startX = e.clientX;
     dx = 0;
-    top.setPointerCapture(e.pointerId);
+    pointerId = e.pointerId;
+    captured = false;
     top.style.transition = 'none';
     stack.classList.add('is-dragging');
   });
   stack.addEventListener('pointermove', (e) => {
     if (!dragging) return;
     dx = e.clientX - startX;
+    // Only take over the pointer once it's really a drag, so a plain click still opens links
+    if (!captured && Math.abs(dx) > 6) {
+      cards[order[0]!]!.setPointerCapture(pointerId);
+      captured = true;
+    }
     cards[order[0]!]!.style.transform = `translateX(${dx}px) rotate(${dx * 0.05}deg)`;
   });
   const end = (): void => {
@@ -302,6 +315,16 @@ function initQuoteStack(): void {
     else place(top, 0);
   };
   stack.addEventListener('pointerup', end);
+  stack.addEventListener(
+    'click',
+    (e) => {
+      if (Math.abs(dx) > 6) {
+        e.preventDefault();
+        dx = 0;
+      }
+    },
+    true,
+  );
   stack.addEventListener('pointercancel', end);
 
   document.querySelector('[data-q-next]')?.addEventListener('click', () => advance(1));

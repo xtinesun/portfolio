@@ -172,3 +172,16 @@ body.page-resume .resume-download:focus-visible {
 .case-block .case-accordion {
   background: transparent;
 }
+
+/* Case study text runs the full width of its box */
+.case-feedback-takeaway,
+.case-feedback-quote p {
+  max-width: none;
+}
+
+/* Header title + intro fill the full width (no balanced, shorter lines) */
+.case-header h1,
+.case-header .case-subtitle {
+  max-width: none;
+  text-wrap: pretty;
+}

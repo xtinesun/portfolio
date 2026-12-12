@@ -538,6 +538,7 @@ html[data-dark='true'] .lab-media {
   }
   .about-photo {
     max-width: 300px;
+    justify-self: center;
   }
   .lab-grid {
     grid-template-columns: 1fr;
@@ -872,18 +873,6 @@ body {
   user-select: none;
   outline: none;
 }
-.qstack:focus-visible .qcard:first-child,
-.qstack:focus-visible {
-  outline: none;
-}
-.qstack:focus-visible::after {
-  content: '';
-  position: absolute;
-  inset: -8px;
-  border: 2px solid var(--accent);
-  border-radius: 30px;
-  pointer-events: none;
-}
 .qcard {
   position: absolute;
   inset: 0 0 auto 0;
@@ -897,13 +886,24 @@ body {
   border: 1px solid var(--line);
   border-radius: 24px;
   box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--text) 35%, transparent);
-  transform-origin: 50% 0;
-  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1), opacity 0.35s;
-  cursor: grab;
+  transform-origin: 50% 100%;
   will-change: transform;
+  outline: none;
 }
-.qstack.is-dragging .qcard {
+/* Only the top card takes the pointer (NyxUI: cursor-grab, active:cursor-grabbing) */
+.qcard {
+  pointer-events: none;
+}
+.qcard[data-top] {
+  pointer-events: auto;
+  cursor: grab;
+}
+.qcard[data-top]:active {
   cursor: grabbing;
+}
+.qcard[data-top]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 .qcard .word-person {
   margin-top: auto;
@@ -970,11 +970,6 @@ body {
   font-size: 13px;
   color: var(--muted);
 }
-@media (prefers-reduced-motion: reduce) {
-  .qcard {
-    transition: none;
-  }
-}
 .word-person {
   margin: 0;
   display: flex;
@@ -1039,4 +1034,69 @@ body {
 .p-quote strong {
   color: var(--text);
   font-weight: 600;
+}
+
+/* ───────── Phone-only tweaks ───────── */
+.br-mobile {
+  display: none;
+}
+@media (max-width: 860px) {
+  /* Headline breaks after the dash */
+  .br-mobile {
+    display: inline;
+  }
+  /* A divider after each Lab project */
+  .lab-card:not(:last-child) {
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--line);
+  }
+  /* Contact: heading, email, Resume and LinkedIn all centered */
+  .contact-title {
+    margin-inline: auto;
+    text-align: center;
+  }
+  .contact-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+  }
+}
+
+/* Flip Text (NyxUI) on the intro eyebrow: 0.25s per letter, 25ms stagger, ease-in-out */
+.flip,
+.flip-inner {
+  display: inline-flex;
+}
+.flip {
+  cursor: default;
+}
+.flip-ch {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.25;
+}
+.flip-ch > span {
+  display: block;
+  transition: transform 0.25s ease-in-out;
+  transition-delay: calc(var(--i) * 25ms);
+}
+.flip-ch > span + span {
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+  color: var(--accent);
+}
+.eyebrow:hover .flip-ch > span:first-child,
+.flip.is-flipped .flip-ch > span:first-child {
+  transform: translateY(-100%);
+}
+.eyebrow:hover .flip-ch > span + span,
+.flip.is-flipped .flip-ch > span + span {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-ch > span {
+    transition: none;
+  }
 }

@@ -131,7 +131,7 @@ function page(): string {
           .join('')}
       </ul>
       <p class="words-more-link" data-reveal>
-        <a class="btn btn--outline" href="${esc(voices.moreLink)}" target="_blank" rel="noopener">More on LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--outline" href="${esc(voices.moreLink)}" target="_blank" rel="noopener" aria-label="More recommendations on LinkedIn">More <span aria-hidden="true">↗</span></a>
       </p>
     </section>
 

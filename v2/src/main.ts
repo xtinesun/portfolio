@@ -287,7 +287,8 @@ function initQuoteStack(): void {
   let pointerId = 0;
   stack.addEventListener('pointerdown', (e) => {
     const top = cards[order[0]!]!;
-    if (busy || !top.contains(e.target as Node)) return;
+    // A press anywhere on the stack (cards behind ignore the pointer) moves the top card
+    if (busy) return;
     dragging = true;
     startX = e.clientX;
     dx = 0;

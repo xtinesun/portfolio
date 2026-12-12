@@ -181,7 +181,7 @@ body.page-resume .resume-download:focus-visible {
   .m-back {
     position: fixed;
     top: 16px;
-    left: 16px;
+    left: 62px;
     z-index: 46;
     display: inline-flex;
     align-items: center;
@@ -198,4 +198,17 @@ body.page-resume .resume-download:focus-visible {
     font-weight: 600;
     text-decoration: none;
   }
+}
+
+/* Case study text runs the full width of its box */
+.case-feedback-takeaway,
+.case-feedback-quote p {
+  max-width: none;
+}
+
+/* Header title + intro fill the full width (no balanced, shorter lines) */
+.case-header h1,
+.case-header .case-subtitle {
+  max-width: none;
+  text-wrap: pretty;
 }

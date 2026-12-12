@@ -906,6 +906,13 @@ body {
 .qstack.is-dragging .qcard {
   cursor: grabbing;
 }
+/* Only the top card takes the pointer; cards behind it never move on their own */
+.qcard[aria-hidden='true'] {
+  pointer-events: none;
+}
+.qstack {
+  cursor: grab;
+}
 .qcard .word-person {
   margin-top: auto;
 }

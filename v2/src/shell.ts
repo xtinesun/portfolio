@@ -78,6 +78,7 @@ export function footerHtml(extraClass = ''): string {
 /** Gesture legend + cursor (read by gestures.js) and the copy toast. */
 export function overlaysHtml(opts: { back?: boolean } = {}): string {
   return `
+  <div class="m-topbar" aria-hidden="true"></div>
   <button class="ctl mail-corner" type="button" data-copy-email="${esc(contact.email)}"
     aria-label="Copy my email address, ${esc(contact.email)}" title="Copy email">${MAIL}</button>
   <div class="gesture-panel" data-gesture-panel hidden>

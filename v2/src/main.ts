@@ -11,7 +11,10 @@ const pad = (n: number): string => String(n).padStart(2, '0');
 function words(text: string, start: number): string {
   return text
     .split(' ')
-    .map((w, i) => `<span class="w" style="--i:${start + i}">${esc(w)}</span>`)
+    .map(
+      (w, i) =>
+        `<span class="w" style="--i:${start + i}">${esc(w)}</span>${w === '–' ? '<br class="br-mobile" />' : ''}`,
+    )
     .join(' ');
 }
 

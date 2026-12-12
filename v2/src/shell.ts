@@ -4,7 +4,6 @@ import { contact } from './data';
 import { initTone, STOPS } from './tone';
 import type { ToneOptions } from './tone';
 import { initGestures, initGrid } from './controls';
-import { initClock } from './clock';
 import { initNav } from './nav';
 
 export const esc = (s: string): string =>
@@ -70,8 +69,8 @@ export function toplinksHtml(): string {
 export function footerHtml(extraClass = ''): string {
   return `
   <footer class="footer ${extraClass}">
-    <p>Designed in Figma, built with Claude and Cursor in Irvine, CA.</p>
-    <p>It’s <time data-clock></time> here · © ${new Date().getFullYear()} Christine Noh</p>
+    <p>Built with Claude and Cursor, designed in Figma in Southern California.</p>
+    <p>© ${new Date().getFullYear()} Christine Noh</p>
     <p class="footer-a11y">Accessibility checked: WCAG 2.2 AA in every color.</p>
   </footer>`;
 }
@@ -124,7 +123,6 @@ export function initShell(firstSection: string, tone: ToneOptions = {}): void {
   initTone(tone);
   initGrid();
   initNav(firstSection);
-  initClock(contact.timeZone);
   initCopyEmail();
   initGestures();
 }

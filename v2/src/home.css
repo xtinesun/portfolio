@@ -1040,3 +1040,25 @@ body {
   color: var(--text);
   font-weight: 600;
 }
+
+/* ───────── Phone-only tweaks ───────── */
+.br-mobile {
+  display: none;
+}
+@media (max-width: 860px) {
+  /* Headline breaks after the dash */
+  .br-mobile {
+    display: inline;
+  }
+  /* A divider after each Lab project */
+  .lab-card:not(:last-child) {
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--line);
+  }
+  /* Contact: email, Resume and LinkedIn stacked and centered */
+  .contact-actions {
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+  }
+}

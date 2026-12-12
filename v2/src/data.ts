@@ -154,12 +154,6 @@ export const voices = {
   more: [
     { quote: '“[Christine] killed it today during the Adobe meeting!”', name: 'Sean K.', role: 'President and Chief Product Officer, Kajabi' },
     {
-      quote: '“The event emails have been AMAZING this past week. They added 10k in revenue for me!”',
-      name: 'Doulton',
-      role: 'creator',
-      tag: 'Event emails',
-    },
-    {
       quote:
         '“Her meticulous attention to detail and hero-first approach were instrumental in simplifying a highly complex feature into something truly usable… an indispensable asset to both the engineering and product teams.”',
       name: 'Brent T.',

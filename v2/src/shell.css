@@ -478,6 +478,13 @@ html[data-grid='on'] .grid-overlay span {
   }
 }
 @media (max-width: 860px) {
+  /* Phones: color + grid buttons stacked in the bottom-right corner */
+  .rail {
+    inset: auto 16px 16px auto;
+  }
+  .controls {
+    grid-auto-flow: row;
+  }
   .grid-overlay {
     grid-template-columns: repeat(4, 1fr);
   }

@@ -152,7 +152,7 @@ export const voices = {
     },
   ] as Voice[],
   more: [
-    { quote: '“[Christine] killed it today during the Adobe meeting!”', name: 'Sean K.', role: 'Chief Product Officer' },
+    { quote: '“[Christine] killed it today during the Adobe meeting!”', name: 'Sean K.', role: 'President and Chief Product Officer, Kajabi' },
     {
       quote: '“The event emails have been AMAZING this past week. They added 10k in revenue for me!”',
       name: 'Doulton',

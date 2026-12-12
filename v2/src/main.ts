@@ -133,10 +133,8 @@ function page(): string {
             )
             .join('')}
           <figure class="qcard qcard--more">
-            <a class="qcard-more" href="${esc(voices.moreLink)}" target="_blank" rel="noopener">
-              <span class="qcard-more-title">See more</span>
-              <span class="qcard-more-sub">More recommendations on LinkedIn <span aria-hidden="true">↗</span></span>
-            </a>
+            <a class="qcard-more-btn" href="${esc(voices.moreLink)}" target="_blank" rel="noopener"
+              aria-label="See more recommendations on LinkedIn">See more <span aria-hidden="true">↗</span></a>
           </figure>
         </div>
         <div class="qstack-bar">

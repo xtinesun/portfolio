@@ -972,3 +972,32 @@ body {
     margin-top: 44px;
   }
 }
+
+/* Quotes about a project, under its stats */
+.p-quotes {
+  display: grid;
+  gap: 22px;
+  margin-top: 32px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.p-quote {
+  margin: 0;
+}
+.p-quote blockquote {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.p-quote figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.p-quote strong {
+  color: var(--text);
+  font-weight: 600;
+}

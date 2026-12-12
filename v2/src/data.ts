@@ -12,6 +12,8 @@ export interface Project {
   /** Transparent "stage" image: screens + detail card, shadows baked in. The page paints the panel color. */
   stage: string;
   alt: string;
+  /** Quotes about this project, shown under its stats */
+  quotes?: { quote: string; name: string; role: string }[];
 }
 
 export interface LabItem {
@@ -53,6 +55,19 @@ export const projects: Project[] = [
     href: './case-study-01.html',
     stage: 'assets/stage/stage-cs-bleed.webp',
     alt: 'Creator Studio picking AI-suggested highlights from a video',
+    quotes: [
+      {
+        quote:
+          '“We would have 1 person to do the transcript, 1 for video editing, 1 for creating the Canva graphics and scheduling. Imagine how fast 1 person can do this now.”',
+        name: 'Beta creator',
+        role: 'on the team they used to need',
+      },
+      {
+        quote: '“Within probably 2 or 3 hours, I had created a year’s worth of blog posts.”',
+        name: 'Scott',
+        role: 'creator, after turning one webinar into content',
+      },
+    ],
   },
   {
     id: 'comment-to-dm',
@@ -137,13 +152,6 @@ export const voices = {
     },
   ] as Voice[],
   more: [
-    {
-      quote:
-        '“We would have 1 person to do the transcript, 1 for video editing, 1 for creating the Canva graphics and scheduling. Imagine how fast 1 person can do this now.”',
-      name: 'Beta creator',
-      role: 'on the team they used to need',
-      tag: 'Creator Studio',
-    },
     { quote: '“[Christine] killed it today during the Adobe meeting!”', name: 'Sean K.', role: 'Chief Product Officer' },
     {
       quote: '“The event emails have been AMAZING this past week. They added 10k in revenue for me!”',
@@ -156,12 +164,6 @@ export const voices = {
         '“Her meticulous attention to detail and hero-first approach were instrumental in simplifying a highly complex feature into something truly usable… an indispensable asset to both the engineering and product teams.”',
       name: 'Brent T.',
       role: 'Director of Product',
-    },
-    {
-      quote: '“Within probably 2 or 3 hours, I had created a year’s worth of blog posts.”',
-      name: 'Scott',
-      role: 'creator, after turning one webinar into content',
-      tag: 'Creator Studio',
     },
     {
       quote:

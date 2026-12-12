@@ -25,6 +25,18 @@ function projectHtml(p: Project, i: number): string {
       <p class="p-title">${esc(p.title)}</p>
       <p class="p-hook">${esc(p.hook)}</p>
       <ul class="p-stats">${p.stats.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+      ${
+        p.quotes?.length
+          ? `<div class="p-quotes">${p.quotes
+              .map(
+                (q) => `<figure class="p-quote">
+                  <blockquote>${esc(q.quote)}</blockquote>
+                  <figcaption><strong>${esc(q.name)}</strong> · ${esc(q.role)}</figcaption>
+                </figure>`,
+              )
+              .join('')}</div>`
+          : ''
+      }
     </div>
     <a class="panel" href="${esc(p.href)}" aria-label="Read the ${esc(p.name)} case study">
       <span class="peek" aria-hidden="true"><span>Read the story</span><span class="arrow">↗</span></span>

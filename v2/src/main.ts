@@ -1,6 +1,6 @@
 import './shell.css';
 import './home.css';
-import { about, contact, intro, lab, principles, projects } from './data';
+import { about, contact, intro, lab, principles, projects, voices } from './data';
 import type { LabItem, Project } from './data';
 import { esc, footerHtml, initShell, overlaysHtml, railHtml } from './shell';
 import { initHeadline, initReveal, initVideos } from './motion';
@@ -73,6 +73,7 @@ function page(): string {
   ${railHtml(
     [
       { id: 'work', label: 'Work' },
+      { id: 'words', label: 'In their words' },
       { id: 'lab', label: 'Lab' },
       { id: 'about', label: 'About' },
       { id: 'how-i-work', label: 'How I work' },
@@ -94,6 +95,40 @@ function page(): string {
     <section class="work" id="work" aria-labelledby="work-title">
       <h2 id="work-title" class="sr-only">Selected work</h2>
       ${projects.map(projectHtml).join('')}
+    </section>
+
+    <section class="words" id="words" aria-labelledby="words-title">
+      <div class="head" data-reveal>
+        <h2 id="words-title" class="head-title">In their <em>words</em>.</h2>
+        <p class="words-sub">Creators and teammates, on the work.</p>
+      </div>
+      <div class="words-featured">
+        ${voices.featured
+          .map(
+            (v) => `<figure class="word-feature" data-reveal>
+              <blockquote>${esc(v.quote)}</blockquote>
+              <figcaption><strong>${esc(v.name)}</strong> · ${esc(v.role)}</figcaption>
+            </figure>`,
+          )
+          .join('')}
+      </div>
+      <div class="words-more" data-reveal>
+        <ul class="words-track" tabindex="0" aria-label="More quotes. Scroll sideways or use the arrows.">
+          ${voices.more
+            .map(
+              (v) => `<li class="word-card">
+                <p class="word-text">${esc(v.quote)}</p>
+                <p class="word-who"><strong>${esc(v.name)}</strong> · ${esc(v.role)}</p>
+                ${v.tag ? `<span class="word-tag">${esc(v.tag)}</span>` : ''}
+              </li>`,
+            )
+            .join('')}
+        </ul>
+        <div class="words-nav">
+          <button type="button" class="ctl" data-words-prev aria-label="Previous quotes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" class="ctl" data-words-next aria-label="More quotes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+      </div>
     </section>
 
     <section class="lab" id="lab" aria-labelledby="lab-title">
@@ -160,6 +195,27 @@ function initIntroNav(): void {
   window.addEventListener('resize', sync);
 }
 
+/** Arrow buttons scroll the quotes row by about one card; they dim at either end. */
+function initWords(): void {
+  const track = document.querySelector<HTMLElement>('.words-track');
+  const prev = document.querySelector<HTMLButtonElement>('[data-words-prev]');
+  const next = document.querySelector<HTMLButtonElement>('[data-words-next]');
+  if (!track || !prev || !next) return;
+  const step = (): number => {
+    const card = track.querySelector<HTMLElement>('.word-card');
+    return card ? card.offsetWidth + 20 : track.clientWidth * 0.8;
+  };
+  const sync = (): void => {
+    prev.disabled = track.scrollLeft < 4;
+    next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+  };
+  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  track.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+}
+
 const app = document.querySelector<HTMLDivElement>('#app');
 if (app) {
   app.innerHTML = page();
@@ -168,4 +224,5 @@ if (app) {
   initIntroNav();
   initReveal();
   initVideos();
+  initWords();
 }

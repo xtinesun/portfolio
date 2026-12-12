@@ -113,6 +113,76 @@ export const lab: LabItem[] = [
   },
 ];
 
+export interface Voice {
+  quote: string;
+  name: string;
+  role: string;
+  tag?: string;
+}
+
+/** In their words: the same quotes as the 1.0 homepage, word for word. */
+export const voices = {
+  featured: [
+    {
+      quote:
+        '“Big shoutout to [Christine and the team] for pulling together an awesome presentation about ways for us and Adobe to work more closely.”',
+      name: 'Ahad K.',
+      role: 'CEO of Kajabi, after our Adobe partnership pitch',
+    },
+    {
+      quote:
+        '“Engineers lean on her expertise and love bouncing ideas off her. Her ability to lead collaborative sessions and take inputs from many people has earned her lots of trust with engineering and leaders across the team.”',
+      name: 'Matt R.',
+      role: 'Senior Director of Engineering',
+    },
+  ] as Voice[],
+  more: [
+    {
+      quote:
+        '“We would have 1 person to do the transcript, 1 for video editing, 1 for creating the Canva graphics and scheduling. Imagine how fast 1 person can do this now.”',
+      name: 'Beta creator',
+      role: 'on the team they used to need',
+      tag: 'Creator Studio',
+    },
+    { quote: '“[Christine] killed it today during the Adobe meeting!”', name: 'Sean K.', role: 'Chief Product Officer' },
+    {
+      quote: '“The event emails have been AMAZING this past week. They added 10k in revenue for me!”',
+      name: 'Doulton',
+      role: 'creator',
+      tag: 'Event emails',
+    },
+    {
+      quote:
+        '“Her meticulous attention to detail and hero-first approach were instrumental in simplifying a highly complex feature into something truly usable… an indispensable asset to both the engineering and product teams.”',
+      name: 'Brent T.',
+      role: 'Director of Product',
+    },
+    {
+      quote: '“Within probably 2 or 3 hours, I had created a year’s worth of blog posts.”',
+      name: 'Scott',
+      role: 'creator, after turning one webinar into content',
+      tag: 'Creator Studio',
+    },
+    {
+      quote:
+        '“Your creativity and dedication to design have consistently impressed me. This level of rigour sets you apart from other designers I’ve worked with outside of Kajabi.”',
+      name: 'David W.',
+      role: 'Senior Product Manager, Creator Tools',
+    },
+    {
+      quote: '“She is an invaluable partner who enables our team to move quickly and thoughtfully.”',
+      name: 'Sophia S.',
+      role: 'Senior Product Manager, Marketing Tools',
+    },
+    {
+      quote:
+        '“Her approachable and professional demeanor creates a space where team members freely share ideas and feedback.”',
+      name: 'Gabriel T.',
+      role: 'Senior Product Designer',
+    },
+  ] as Voice[],
+};
+
 export const about = {
   hello: 'Hi, I’m Christine.',
   photo: 'assets/christine-portrait.webp',

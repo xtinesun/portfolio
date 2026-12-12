@@ -120,33 +120,19 @@ function page(): string {
       <div class="head" data-reveal>
         <h2 id="words-title" class="head-title">In their <em>words</em>.</h2>
       </div>
-      <div class="words-featured">
-        ${voices.featured
+      <ul class="word-list">
+        ${[...voices.featured, ...voices.more]
           .map(
-            (v) => `<figure class="word-feature" data-reveal>
-              <blockquote>${esc(v.quote)}</blockquote>
-              <figcaption><strong>${esc(v.name)}</strong> · ${esc(v.role)}</figcaption>
-            </figure>`,
+            (v) => `<li class="word-row" data-reveal>
+              <p class="word-person"><strong>${esc(v.name)}</strong><span>${esc(v.role)}</span></p>
+              <blockquote class="word-quote">${esc(v.quote)}</blockquote>
+            </li>`,
           )
           .join('')}
-      </div>
-      <div class="words-more" data-reveal>
-        <ul class="words-track" tabindex="0" aria-label="More quotes. Scroll sideways or use the arrows.">
-          ${voices.more
-            .map(
-              (v) => `<li class="word-card">
-                <p class="word-text">${esc(v.quote)}</p>
-                <p class="word-who"><strong>${esc(v.name)}</strong> · ${esc(v.role)}</p>
-                ${v.tag ? `<span class="word-tag">${esc(v.tag)}</span>` : ''}
-              </li>`,
-            )
-            .join('')}
-        </ul>
-        <div class="words-nav">
-          <button type="button" class="ctl" data-words-prev aria-label="Previous quotes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-          <button type="button" class="ctl" data-words-next aria-label="More quotes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-        </div>
-      </div>
+      </ul>
+      <p class="words-more-link" data-reveal>
+        <a class="text-link" href="${esc(voices.moreLink)}" target="_blank" rel="noopener">More recommendations on LinkedIn ↗</a>
+      </p>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">
@@ -206,27 +192,6 @@ function initIntroNav(): void {
   window.addEventListener('resize', sync);
 }
 
-/** Arrow buttons scroll the quotes row by about one card; they dim at either end. */
-function initWords(): void {
-  const track = document.querySelector<HTMLElement>('.words-track');
-  const prev = document.querySelector<HTMLButtonElement>('[data-words-prev]');
-  const next = document.querySelector<HTMLButtonElement>('[data-words-next]');
-  if (!track || !prev || !next) return;
-  const step = (): number => {
-    const card = track.querySelector<HTMLElement>('.word-card');
-    return card ? card.offsetWidth + 20 : track.clientWidth * 0.8;
-  };
-  const sync = (): void => {
-    prev.disabled = track.scrollLeft < 4;
-    next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
-  };
-  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
-  track.addEventListener('scroll', sync, { passive: true });
-  window.addEventListener('resize', sync);
-  sync();
-}
-
 const app = document.querySelector<HTMLDivElement>('#app');
 if (app) {
   app.innerHTML = page();
@@ -235,5 +200,4 @@ if (app) {
   initIntroNav();
   initReveal();
   initVideos();
-  initWords();
 }

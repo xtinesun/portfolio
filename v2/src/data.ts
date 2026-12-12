@@ -137,6 +137,7 @@ export interface Voice {
 
 /** In their words: the same quotes as the 1.0 homepage, word for word. */
 export const voices = {
+  moreLink: 'https://www.linkedin.com/in/xtinesun/details/recommendations/?detailScreenTabIndex=0',
   featured: [
     {
       quote:

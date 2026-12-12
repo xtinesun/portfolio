@@ -12,6 +12,8 @@ export interface Project {
   /** Transparent "stage" image: screens + detail card, shadows baked in. The page paints the panel color. */
   stage: string;
   alt: string;
+  /** Quotes about this project, shown under its stats */
+  quotes?: { quote: string; name: string; role: string }[];
 }
 
 export interface LabItem {
@@ -53,6 +55,13 @@ export const projects: Project[] = [
     href: './case-study-01.html',
     stage: 'assets/stage/stage-cs-bleed.webp',
     alt: 'Creator Studio picking AI-suggested highlights from a video',
+    quotes: [
+      {
+        quote: '“Within probably 2 or 3 hours, I had created a year’s worth of blog posts.”',
+        name: 'Scott',
+        role: 'creator, after turning one webinar into content',
+      },
+    ],
   },
   {
     id: 'comment-to-dm',
@@ -112,6 +121,58 @@ export const lab: LabItem[] = [
     tryGesture: true,
   },
 ];
+
+export interface Voice {
+  quote: string;
+  name: string;
+  role: string;
+  tag?: string;
+}
+
+/** In their words: the same quotes as the 1.0 homepage, word for word. */
+export const voices = {
+  moreLink: 'https://www.linkedin.com/in/xtinesun/details/recommendations/?detailScreenTabIndex=0',
+  featured: [
+    {
+      quote:
+        '“Big shoutout to [Christine and the team] for pulling together an awesome presentation about ways for us and Adobe to work more closely.”',
+      name: 'Ahad K.',
+      role: 'CEO of Kajabi, after our Adobe partnership pitch',
+    },
+    {
+      quote:
+        '“Engineers lean on her expertise and love bouncing ideas off her. Her ability to lead collaborative sessions and take inputs from many people has earned her lots of trust with engineering and leaders across the team.”',
+      name: 'Matt R.',
+      role: 'Senior Director of Engineering @ Kajabi',
+    },
+  ] as Voice[],
+  more: [
+    { quote: '“[Christine] killed it today during the Adobe meeting!”', name: 'Sean K.', role: 'President and Chief Product Officer @ Kajabi' },
+    {
+      quote:
+        '“Her meticulous attention to detail and hero-first approach were instrumental in simplifying a highly complex feature into something truly usable… an indispensable asset to both the engineering and product teams.”',
+      name: 'Brent T.',
+      role: 'Director of Product @ Kajabi',
+    },
+    {
+      quote:
+        '“Your creativity and dedication to design have consistently impressed me. This level of rigour sets you apart from other designers I’ve worked with outside of Kajabi.”',
+      name: 'David W.',
+      role: 'Senior Product Manager, Creator Tools @ Kajabi',
+    },
+    {
+      quote: '“She is an invaluable partner who enables our team to move quickly and thoughtfully.”',
+      name: 'Sophia S.',
+      role: 'Senior Product Manager, Marketing Tools @ Kajabi',
+    },
+    {
+      quote:
+        '“Her approachable and professional demeanor creates a space where team members freely share ideas and feedback.”',
+      name: 'Gabriel T.',
+      role: 'Senior Product Designer @ Kajabi',
+    },
+  ] as Voice[],
+};
 
 export const about = {
   hello: 'Hi, I’m Christine.',

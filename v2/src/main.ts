@@ -1,6 +1,6 @@
 import './shell.css';
 import './home.css';
-import { about, contact, intro, lab, principles, projects } from './data';
+import { about, contact, intro, lab, principles, projects, voices } from './data';
 import type { LabItem, Project } from './data';
 import { esc, footerHtml, initShell, overlaysHtml, railHtml } from './shell';
 import { initHeadline, initReveal, initVideos } from './motion';
@@ -25,6 +25,18 @@ function projectHtml(p: Project, i: number): string {
       <p class="p-title">${esc(p.title)}</p>
       <p class="p-hook">${esc(p.hook)}</p>
       <ul class="p-stats">${p.stats.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+      ${
+        p.quotes?.length
+          ? `<div class="p-quotes">${p.quotes
+              .map(
+                (q) => `<figure class="p-quote">
+                  <blockquote>${esc(q.quote)}</blockquote>
+                  <figcaption><strong>${esc(q.name)}</strong> · ${esc(q.role)}</figcaption>
+                </figure>`,
+              )
+              .join('')}</div>`
+          : ''
+      }
     </div>
     <a class="panel" href="${esc(p.href)}" aria-label="Read the ${esc(p.name)} case study">
       <span class="peek" aria-hidden="true"><span>Read the story</span><span class="arrow">↗</span></span>
@@ -74,6 +86,7 @@ function page(): string {
     [
       { id: 'work', label: 'Work' },
       { id: 'lab', label: 'Lab' },
+      { id: 'words', label: 'In their words' },
       { id: 'about', label: 'About' },
       { id: 'how-i-work', label: 'How I work' },
       { id: 'contact', label: 'Contact' },
@@ -98,9 +111,39 @@ function page(): string {
 
     <section class="lab" id="lab" aria-labelledby="lab-title">
       <div class="head" data-reveal>
-        <h2 id="lab-title" class="head-title">Lab – Building with <em>Claude</em>.</h2>
+        <p class="label">Lab</p>
+        <h2 id="lab-title" class="head-title">Building with <em>Claude</em>.</h2>
       </div>
       <div class="lab-grid">${lab.map(labHtml).join('')}</div>
+    </section>
+
+    <section class="words" id="words" aria-labelledby="words-title">
+      <div class="head" data-reveal>
+        <h2 id="words-title" class="head-title">In their <em>words</em>.</h2>
+      </div>
+      <div class="qstack-wrap" data-reveal>
+        <div class="qstack" tabindex="0" role="region" aria-roledescription="card stack"
+          aria-label="Quotes. Drag the top card, or use the arrow keys.">
+          ${[...voices.featured, ...voices.more]
+            .map(
+              (v) => `<figure class="qcard">
+                <blockquote class="word-quote">${esc(v.quote)}</blockquote>
+                <figcaption class="word-person"><strong>${esc(v.name)}</strong><span>${esc(v.role)}</span></figcaption>
+              </figure>`,
+            )
+            .join('')}
+          <figure class="qcard qcard--more">
+            <a class="qcard-more-btn" href="${esc(voices.moreLink)}" target="_blank" rel="noopener"
+              aria-label="See more recommendations on LinkedIn">See more <span aria-hidden="true">↗</span></a>
+          </figure>
+        </div>
+        <div class="qstack-bar">
+          <button type="button" class="ctl" data-q-prev aria-label="Previous quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <p class="qstack-count" aria-live="polite"><span data-q-count>1</span> / ${voices.featured.length + voices.more.length + 1}</p>
+          <button type="button" class="ctl" data-q-next aria-label="Next quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          <span class="qstack-hint" aria-hidden="true">Drag to shuffle</span>
+        </div>
+      </div>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">
@@ -160,6 +203,146 @@ function initIntroNav(): void {
   window.addEventListener('resize', sync);
 }
 
+/**
+ * Card stack (NyxUI): the top quote sits in front of a smaller, lower stack.
+ * Drag it past 120px and it flies off, then tucks in at the back; a short drag snaps back.
+ * Buttons and arrow keys do the same.
+ */
+function initQuoteStack(): void {
+  const stack = document.querySelector<HTMLElement>('.qstack');
+  if (!stack) return;
+  const cards = [...stack.querySelectorAll<HTMLElement>('.qcard')];
+  const count = document.querySelector<HTMLElement>('[data-q-count]');
+  const SHOW = 3; // top card + two behind
+  const OFFSET = 14; // px between cards
+  const SCALE = 0.06; // smaller per level
+  const THRESHOLD = 120; // px drag to fly off
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let order = cards.map((_c, i) => i);
+  let busy = false;
+
+  const place = (card: HTMLElement, depth: number): void => {
+    const d = Math.min(depth, SHOW - 1);
+    card.style.zIndex = String(cards.length - depth);
+    card.style.transform = `translateY(${d * OFFSET}px) scale(${1 - d * SCALE})`;
+    card.style.opacity = depth < SHOW ? '1' : '0';
+    card.setAttribute('aria-hidden', depth === 0 ? 'false' : 'true');
+    card.querySelectorAll('a').forEach((a) => (a.tabIndex = depth === 0 ? 0 : -1));
+  };
+  const layout = (): void => {
+    order.forEach((ci, depth) => place(cards[ci]!, depth));
+    if (count) count.textContent = String(order[0]! + 1);
+  };
+  const fit = (): void => {
+    const h = Math.max(...cards.map((c) => c.offsetHeight));
+    stack.style.height = `${h + OFFSET * (SHOW - 1)}px`;
+  };
+
+  /** Fly the top card off to one side, then send it to the back. */
+  const advance = (dir: 1 | -1, fromX = 0): void => {
+    if (busy) return;
+    busy = true;
+    const top = cards[order[0]!]!;
+    const out = (stack.offsetWidth * 0.9 + 120) * dir;
+    top.style.transition = reduce ? 'none' : 'transform 0.45s cubic-bezier(.2,.7,.3,1), opacity 0.45s';
+    top.style.transform = `translateX(${out}px) rotate(${dir * 14}deg)`;
+    top.style.opacity = '0';
+    order = [...order.slice(1), order[0]!];
+    order.slice(0, -1).forEach((ci, depth) => place(cards[ci]!, depth));
+    if (count) count.textContent = String(order[0]! + 1);
+    window.setTimeout(
+      () => {
+        top.style.transition = 'none';
+        place(top, order.length - 1);
+        void top.offsetWidth;
+        top.style.transition = '';
+        busy = false;
+      },
+      reduce ? 0 : 460,
+    );
+    void fromX;
+  };
+  /** Bring the last card back to the top. */
+  const back = (): void => {
+    if (busy) return;
+    order = [order[order.length - 1]!, ...order.slice(0, -1)];
+    const top = cards[order[0]!]!;
+    top.style.transition = 'none';
+    top.style.transform = 'translateX(-60px) rotate(-6deg)';
+    top.style.opacity = '0';
+    top.style.zIndex = String(cards.length + 1);
+    void top.offsetWidth;
+    top.style.transition = '';
+    layout();
+  };
+
+  // Drag the top card
+  let startX = 0;
+  let dx = 0;
+  let dragging = false;
+  let captured = false;
+  let pointerId = 0;
+  stack.addEventListener('pointerdown', (e) => {
+    const top = cards[order[0]!]!;
+    if (busy || !top.contains(e.target as Node)) return;
+    dragging = true;
+    startX = e.clientX;
+    dx = 0;
+    pointerId = e.pointerId;
+    captured = false;
+    top.style.transition = 'none';
+    stack.classList.add('is-dragging');
+  });
+  stack.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    dx = e.clientX - startX;
+    // Only take over the pointer once it's really a drag, so a plain click still opens links
+    if (!captured && Math.abs(dx) > 6) {
+      cards[order[0]!]!.setPointerCapture(pointerId);
+      captured = true;
+    }
+    cards[order[0]!]!.style.transform = `translateX(${dx}px) rotate(${dx * 0.05}deg)`;
+  });
+  const end = (): void => {
+    if (!dragging) return;
+    dragging = false;
+    stack.classList.remove('is-dragging');
+    const top = cards[order[0]!]!;
+    top.style.transition = '';
+    if (Math.abs(dx) > THRESHOLD) advance(dx > 0 ? 1 : -1, dx);
+    else place(top, 0);
+  };
+  stack.addEventListener('pointerup', end);
+  stack.addEventListener(
+    'click',
+    (e) => {
+      if (Math.abs(dx) > 6) {
+        e.preventDefault();
+        dx = 0;
+      }
+    },
+    true,
+  );
+  stack.addEventListener('pointercancel', end);
+
+  document.querySelector('[data-q-next]')?.addEventListener('click', () => advance(1));
+  document.querySelector('[data-q-prev]')?.addEventListener('click', back);
+  stack.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      advance(1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      back();
+    }
+  });
+
+  layout();
+  fit();
+  window.addEventListener('resize', fit);
+  document.fonts?.ready.then(fit);
+}
+
 const app = document.querySelector<HTMLDivElement>('#app');
 if (app) {
   app.innerHTML = page();
@@ -168,4 +351,5 @@ if (app) {
   initIntroNav();
   initReveal();
   initVideos();
+  initQuoteStack();
 }

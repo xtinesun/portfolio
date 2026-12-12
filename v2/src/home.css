@@ -865,22 +865,47 @@ body {
   list-style: none;
   padding: 0;
   margin: 56px 0 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  columns: 2;
+  column-gap: 40px;
 }
+/* Each quote is a soft blob that drifts and slowly changes shape */
 .word-row {
+  break-inside: avoid;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 28px;
-  padding: 32px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
+  gap: 22px;
+  margin: 0 var(--mr, 0) 40px var(--ml, 0);
+  padding: 44px 46px 40px;
+  background: color-mix(in srgb, var(--text) 5%, var(--bg));
+  border-radius: 46% 54% 50% 50% / 30% 34% 36% 32%;
+  animation: blob-drift var(--dur, 16s) ease-in-out var(--delay, 0s) infinite alternate;
+  will-change: transform;
 }
-/* An odd last box spans the full row */
-.word-row:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
+.word-row:nth-child(1) { --dur: 17s; --delay: -3s; --mr: 6%; }
+.word-row:nth-child(2) { --dur: 21s; --delay: -11s; --ml: 8%; }
+.word-row:nth-child(3) { --dur: 15s; --delay: -7s; --ml: 12%; }
+.word-row:nth-child(4) { --dur: 19s; --delay: -1s; --mr: 4%; }
+.word-row:nth-child(5) { --dur: 23s; --delay: -14s; --ml: 4%; --mr: 6%; }
+.word-row:nth-child(6) { --dur: 18s; --delay: -9s; --mr: 10%; }
+.word-row:nth-child(7) { --dur: 20s; --delay: -5s; --ml: 10%; }
+@keyframes blob-drift {
+  0% {
+    transform: translate(0, 0);
+    border-radius: 46% 54% 50% 50% / 30% 34% 36% 32%;
+  }
+  50% {
+    transform: translate(10px, -12px);
+    border-radius: 54% 46% 44% 56% / 36% 28% 34% 38%;
+  }
+  100% {
+    transform: translate(-8px, 8px);
+    border-radius: 50% 50% 56% 44% / 32% 38% 30% 36%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .word-row {
+    animation: none;
+  }
 }
 .word-person {
   margin: 0;
@@ -929,12 +954,14 @@ body {
     padding-block: 96px 88px;
   }
   .word-list {
-    grid-template-columns: 1fr;
-    gap: 14px;
+    columns: 1;
   }
   .word-row {
-    padding: 24px;
-    gap: 20px;
+    --ml: 0 !important;
+    --mr: 0 !important;
+    margin-bottom: 22px;
+    padding: 34px 30px 30px;
+    gap: 18px;
   }
 }
 

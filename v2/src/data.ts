@@ -174,7 +174,7 @@ export const voices = {
     {
       quote: '“She is an invaluable partner who enables our team to move quickly and thoughtfully.”',
       name: 'Sophia S.',
-      role: 'Principal PM @ Microsoft AI',
+      role: 'Senior Product Manager, Marketing Tools',
     },
     {
       quote:

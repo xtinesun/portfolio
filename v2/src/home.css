@@ -898,7 +898,7 @@ body {
   border: 1px solid var(--line);
   border-radius: 24px;
   box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--text) 35%, transparent);
-  transform-origin: 50% 0;
+  transform-origin: 50% 100%;
   transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1), opacity 0.35s;
   cursor: grab;
   will-change: transform;

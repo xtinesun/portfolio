@@ -236,8 +236,11 @@ function initQuoteStack(): void {
     order.forEach((ci, depth) => place(cards[ci]!, depth));
     if (count) count.textContent = String(order[0]! + 1);
   };
+  /** Every card gets the tallest card's height, so the ones behind peek out evenly below. */
   const fit = (): void => {
+    cards.forEach((c) => (c.style.height = 'auto'));
     const h = Math.max(...cards.map((c) => c.offsetHeight));
+    cards.forEach((c) => (c.style.height = `${h}px`));
     stack.style.height = `${h + OFFSET * (SHOW - 1)}px`;
   };
 

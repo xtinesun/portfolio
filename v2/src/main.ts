@@ -124,8 +124,8 @@ function page(): string {
         ${[...voices.featured, ...voices.more]
           .map(
             (v) => `<li class="word-row" data-reveal>
-              <p class="word-person"><strong>${esc(v.name)}</strong><span>${esc(v.role)}</span></p>
               <blockquote class="word-quote">${esc(v.quote)}</blockquote>
+              <p class="word-person"><strong>${esc(v.name)}</strong><span>${esc(v.role)}</span></p>
             </li>`,
           )
           .join('')}

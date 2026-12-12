@@ -865,14 +865,22 @@ body {
   list-style: none;
   padding: 0;
   margin: 56px 0 0;
-  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 .word-row {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 24px;
-  padding-block: 30px;
-  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+/* An odd last box spans the full row */
+.word-row:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 .word-person {
   margin: 0;
@@ -905,9 +913,13 @@ body {
   .words {
     padding-block: 96px 88px;
   }
-  .word-row {
+  .word-list {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 14px;
+  }
+  .word-row {
+    padding: 24px;
+    gap: 20px;
   }
 }
 

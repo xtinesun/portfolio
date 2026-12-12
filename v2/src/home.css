@@ -538,6 +538,7 @@ html[data-dark='true'] .lab-media {
   }
   .about-photo {
     max-width: 300px;
+    justify-self: center;
   }
   .lab-grid {
     grid-template-columns: 1fr;
@@ -1055,7 +1056,11 @@ body {
     padding-bottom: 36px;
     border-bottom: 1px solid var(--line);
   }
-  /* Contact: email, Resume and LinkedIn stacked and centered */
+  /* Contact: heading, email, Resume and LinkedIn all centered */
+  .contact-title {
+    margin-inline: auto;
+    text-align: center;
+  }
   .contact-actions {
     flex-direction: column;
     align-items: center;

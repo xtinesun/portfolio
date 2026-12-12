@@ -57,12 +57,6 @@ export const projects: Project[] = [
     alt: 'Creator Studio picking AI-suggested highlights from a video',
     quotes: [
       {
-        quote:
-          '“We would have 1 person to do the transcript, 1 for video editing, 1 for creating the Canva graphics and scheduling. Imagine how fast 1 person can do this now.”',
-        name: 'Beta creator',
-        role: 'on the team they used to need',
-      },
-      {
         quote: '“Within probably 2 or 3 hours, I had created a year’s worth of blog posts.”',
         name: 'Scott',
         role: 'creator, after turning one webinar into content',

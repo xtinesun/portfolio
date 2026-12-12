@@ -119,7 +119,6 @@ function page(): string {
     <section class="words" id="words" aria-labelledby="words-title">
       <div class="head" data-reveal>
         <h2 id="words-title" class="head-title">In their <em>words</em>.</h2>
-        <p class="words-sub">Creators and teammates, on the work.</p>
       </div>
       <div class="words-featured">
         ${voices.featured

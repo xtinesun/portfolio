@@ -7,6 +7,17 @@ import { initHeadline, initReveal, initVideos } from './motion';
 
 const pad = (n: number): string => String(n).padStart(2, '0');
 
+/** Flip Text (NyxUI): each letter has two layers; on hover the top rolls up and a copy flips in from below. */
+function flipText(text: string): string {
+  const chars = [...text]
+    .map((c, i) => {
+      const ch = c === ' ' ? '&nbsp;' : esc(c);
+      return `<span class="flip-ch" style="--i:${i}"><span>${ch}</span><span>${ch}</span></span>`;
+    })
+    .join('');
+  return `<span class="flip" aria-label="${esc(text)}"><span aria-hidden="true" class="flip-inner">${chars}</span></span>`;
+}
+
 /** Wraps each word so the headline can fill in one word at a time. */
 function words(text: string, start: number): string {
   return text
@@ -99,7 +110,7 @@ function page(): string {
 
   <main class="content">
     <section class="intro" id="intro" aria-labelledby="intro-title">
-      <p class="eyebrow"><svg class="eyebrow-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C8.6 4.6 11.4 7.4 16 8 11.4 8.6 8.6 11.4 8 16 7.4 11.4 4.6 8.6 0 8 4.6 7.4 7.4 4.6 8 0Z"/></svg>Senior Product Designer</p>
+      <p class="eyebrow"><svg class="eyebrow-mark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C8.6 4.6 11.4 7.4 16 8 11.4 8.6 8.6 11.4 8 16 7.4 11.4 4.6 8.6 0 8 4.6 7.4 7.4 4.6 8 0Z"/></svg>${flipText('Senior Product Designer')}</p>
       <h1 id="intro-title" class="intro-title" data-fill>${words(intro.lead, 0)} <em>${words(intro.accent, leadCount)}</em></h1>
       <div class="intro-foot">
         <a class="intro-arrow" href="#work" aria-label="Jump to work">↓</a>
@@ -350,6 +361,16 @@ function initQuoteStack(): void {
   document.fonts?.ready.then(fit);
 }
 
+/** Plays the eyebrow flip once on load (phones have no hover). */
+function initFlip(): void {
+  const flip = document.querySelector<HTMLElement>('.eyebrow .flip');
+  if (!flip || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  window.setTimeout(() => {
+    flip.classList.add('is-flipped');
+    window.setTimeout(() => flip.classList.remove('is-flipped'), 1400);
+  }, 2600);
+}
+
 const app = document.querySelector<HTMLDivElement>('#app');
 if (app) {
   app.innerHTML = page();
@@ -359,4 +380,5 @@ if (app) {
   initReveal();
   initVideos();
   initQuoteStack();
+  initFlip();
 }

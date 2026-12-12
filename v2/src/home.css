@@ -1074,3 +1074,42 @@ body {
     gap: 22px;
   }
 }
+
+/* Flip Text (NyxUI) on the intro eyebrow: 0.25s per letter, 25ms stagger, ease-in-out */
+.flip,
+.flip-inner {
+  display: inline-flex;
+}
+.flip {
+  cursor: default;
+}
+.flip-ch {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.25;
+}
+.flip-ch > span {
+  display: block;
+  transition: transform 0.25s ease-in-out;
+  transition-delay: calc(var(--i) * 25ms);
+}
+.flip-ch > span + span {
+  position: absolute;
+  inset: 0;
+  transform: translateY(100%);
+  color: var(--accent);
+}
+.eyebrow:hover .flip-ch > span:first-child,
+.flip.is-flipped .flip-ch > span:first-child {
+  transform: translateY(-100%);
+}
+.eyebrow:hover .flip-ch > span + span,
+.flip.is-flipped .flip-ch > span + span {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .flip-ch > span {
+    transition: none;
+  }
+}

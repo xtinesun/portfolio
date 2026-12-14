@@ -76,8 +76,7 @@ body.page-resume .resume-download:hover {
 body.page-resume .resume-download:focus-visible {
   outline-color: var(--accent);
 }
-.case-wrap .back-link,
-.case-toolbar {
+.case-wrap .back-link {
   display: none;
 }
 /* Top links scroll away with the page so they never sit on top of the text */
@@ -86,6 +85,17 @@ body.page-resume .resume-download:focus-visible {
 }
 .case-toolbar {
   justify-content: flex-end;
+  /* Sit above the hero image, which is pulled up with a negative margin, so the whole button is clickable */
+  position: relative;
+  z-index: 5;
+}
+.case-toolbar .btn--deck {
+  position: relative;
+  z-index: 1;
+  cursor: pointer;
+}
+.case-toolbar .btn--deck * {
+  pointer-events: none;
 }
 .case-footer {
   margin: clamp(64px, 8vw, 120px) var(--gutter) 0 calc(var(--rail) + var(--gutter));
